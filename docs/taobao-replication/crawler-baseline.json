@@ -1,0 +1,4 @@
+{
+  "searchResult.filter.clear": "复核为预期:未勾选任何筛选时点清空,无状态可清,无变化属正常",
+  "orders.tab.select.target": "复核为疑似误报:漫游时已在目标tab上再点同tab无变化;人工验证tab切换正常"
+}

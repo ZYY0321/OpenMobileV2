@@ -1,0 +1,640 @@
+[
+  {
+    "nodeId": "home.feed",
+    "element": "搜索栏",
+    "evidence": "IMG_8690",
+    "matchedId": "home.search.open"
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "频道Tab",
+    "evidence": "IMG_8690",
+    "matchedId": "home.channelTab.select.target"
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "瀑布流商品卡",
+    "evidence": "IMG_8690",
+    "matchedId": "home.item-open"
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "金刚区图标×10",
+    "evidence": "IMG_8690",
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "消费券横幅领取",
+    "evidence": "IMG_8690",
+    "matchedId": "home.couponBanner.claim"
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "二楼小黑盒入口",
+    "evidence": "IMG_8697",
+    "matchedId": "home.heybox-open"
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "搜索栏内扫码图标",
+    "evidence": "IMG_8690",
+    "guessedBehavior": "扫一扫(摄像头)",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "home.feed",
+    "element": "618三栏卡片(直播/百亿补贴/秒杀)",
+    "evidence": "IMG_8690",
+    "guessedBehavior": "进对应会场",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "搜索输入框",
+    "evidence": "IMG_8699",
+    "matchedId": "search.input.type"
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "搜索按钮",
+    "evidence": "IMG_8699",
+    "matchedId": "search.submit"
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "历史词chip",
+    "evidence": "IMG_8699",
+    "matchedId": "search.submit"
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "历史删除垃圾桶",
+    "evidence": "IMG_8699",
+    "matchedId": "search.history.deleteMode.toggle"
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "猜你想搜/搜索发现词",
+    "evidence": "IMG_8721",
+    "matchedId": "search.submit"
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "联想词行",
+    "evidence": "IMG_8700",
+    "matchedId": "search.submit"
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "输入框内相机(拍立淘)",
+    "evidence": "IMG_8700",
+    "guessedBehavior": "拍照搜同款(摄像头)",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "search.landing",
+    "element": "淘宝热榜入口",
+    "evidence": "IMG_8699",
+    "guessedBehavior": "热榜页",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "search.result",
+    "element": "排序项(综合/销量/价格)",
+    "evidence": "IMG_8701",
+    "matchedId": "searchResult.sort.select.option"
+  },
+  {
+    "nodeId": "search.result",
+    "element": "筛选按钮+抽屉",
+    "evidence": "IMG_8702",
+    "matchedId": "searchResult.filter.open"
+  },
+  {
+    "nodeId": "search.result",
+    "element": "商品卡",
+    "evidence": "IMG_8701",
+    "matchedId": "searchResult.item-open"
+  },
+  {
+    "nodeId": "search.result",
+    "element": "品牌卡进店",
+    "evidence": "IMG_8701",
+    "matchedId": "searchResult.shop-open"
+  },
+  {
+    "nodeId": "search.result",
+    "element": "顶部搜索框(回显词,点击改词)",
+    "evidence": "IMG_8701",
+    "guessedBehavior": "返回中间页修改关键词",
+    "matchedId": "system.back"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "加入购物车/立即购买",
+    "evidence": "IMG_8705",
+    "matchedId": "detail.sku.openForCart"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "评价区入口",
+    "evidence": "IMG_8705",
+    "matchedId": "detail.reviews.open"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "店铺卡/底栏店铺",
+    "evidence": "IMG_8705",
+    "matchedId": "detail.shop-open"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "底栏客服",
+    "evidence": "IMG_8705",
+    "matchedId": "detail.chat-open"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "底栏收藏",
+    "evidence": "IMG_8695",
+    "matchedId": "detail.favorite.toggle"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "顶部购物车图标(带角标)",
+    "evidence": "IMG_8709",
+    "guessedBehavior": "跳转购物车",
+    "matchedId": "detail.cart-open"
+  },
+  {
+    "nodeId": "detail.main",
+    "element": "顶部分享图标",
+    "evidence": "IMG_8709",
+    "guessedBehavior": "分享面板",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "detail.skuPanel",
+    "element": "规格chip/数量/确认/关闭",
+    "evidence": "IMG_8707",
+    "matchedId": "sku.option.select.value"
+  },
+  {
+    "nodeId": "detail.reviewsPanel",
+    "element": "标签过滤/关闭",
+    "evidence": "IMG_8706",
+    "matchedId": "reviews.filter.select.tag"
+  },
+  {
+    "nodeId": "detail.reviewsPanel",
+    "element": "AI总结「有用/没用」",
+    "evidence": "IMG_8706",
+    "guessedBehavior": "反馈投票",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "关注按钮",
+    "evidence": "IMG_8703",
+    "matchedId": "shop.follow.toggle"
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "店铺Tab×4",
+    "evidence": "IMG_8703",
+    "matchedId": "shop.tab.select.target"
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "商品卡",
+    "evidence": "IMG_8703",
+    "matchedId": "shop.item-open"
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "右上更多面板",
+    "evidence": "IMG_8712",
+    "matchedId": "shop.more.open"
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "入会按钮",
+    "evidence": "IMG_8711",
+    "matchedId": "shop.member.join"
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "店内搜索框",
+    "evidence": "IMG_8703",
+    "guessedBehavior": "搜索店内宝贝",
+    "matchedId": "shop.search.input"
+  },
+  {
+    "nodeId": "shop.home",
+    "element": "面板11个入口(消息/回首页/分享…)",
+    "evidence": "IMG_8712",
+    "guessedBehavior": "各自跳转",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "cart.main",
+    "element": "勾选/全选/步进器/结算/管理/左滑/明细",
+    "evidence": "IMG_8698",
+    "matchedId": "cart.item.select.toggle"
+  },
+  {
+    "nodeId": "cart.main",
+    "element": "顶栏搜索图标",
+    "evidence": "IMG_8698",
+    "guessedBehavior": "购物车内搜索商品",
+    "matchedId": "cart.search.open"
+  },
+  {
+    "nodeId": "cart.main",
+    "element": "顶栏「对比」",
+    "evidence": "IMG_8698",
+    "guessedBehavior": "商品对比",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "cart.main",
+    "element": "筛选条chips(消费券/降价/分组/常购)",
+    "evidence": "IMG_8698",
+    "guessedBehavior": "列表过滤",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "cart.main",
+    "element": "失效商品「重选」",
+    "evidence": "IMG_8698",
+    "guessedBehavior": "打开SKU重选",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "cart.sharePanel",
+    "element": "分享渠道按钮",
+    "evidence": "IMG_8723",
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "cart.pricePanel",
+    "element": "提醒我",
+    "evidence": "IMG_8720",
+    "matchedId": "cart.priceAlert.set"
+  },
+  {
+    "nodeId": "order.confirm",
+    "element": "地址卡/支付方式/备注/立即支付",
+    "evidence": "IMG_8725",
+    "matchedId": "orderConfirm.address.change"
+  },
+  {
+    "nodeId": "order.confirm",
+    "element": "买给自己/送给朋友Tab",
+    "evidence": "IMG_8725",
+    "guessedBehavior": "切换送礼模式",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "order.confirm",
+    "element": "顺手买「换一换」",
+    "evidence": "IMG_8725",
+    "guessedBehavior": "换推荐",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "order.confirm",
+    "element": "省钱卡价按钮(¥xx去支付)",
+    "evidence": "IMG_8725",
+    "guessedBehavior": "开通省钱卡",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "order.payPanel",
+    "element": "渠道切换/密码键盘/关闭",
+    "evidence": "IMG_8746",
+    "matchedId": "pay.password.input"
+  },
+  {
+    "nodeId": "orders.list",
+    "element": "状态Tab/订单卡/确认收货/查看物流/延长收货",
+    "evidence": "IMG_8730",
+    "matchedId": "orders.tab.select.target"
+  },
+  {
+    "nodeId": "orders.list",
+    "element": "顶部搜索订单框",
+    "evidence": "IMG_8728",
+    "guessedBehavior": "按关键词过滤订单",
+    "matchedId": "orders.search.input"
+  },
+  {
+    "nodeId": "orders.list",
+    "element": "AI助手入口",
+    "evidence": "IMG_8728",
+    "guessedBehavior": "跳AI购物助手",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "orders.list",
+    "element": "筛选/管理图标",
+    "evidence": "IMG_8728",
+    "guessedBehavior": "订单筛选/批量管理",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "orders.list",
+    "element": "退款条目「钱款去向/联系商家」",
+    "evidence": "IMG_8741",
+    "guessedBehavior": "查看退款流向/转客服",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "orders.detail",
+    "element": "继续付款/申请售后/确认收货/复制/再买一单/服务保障",
+    "evidence": "IMG_8737",
+    "matchedId": "orderDetail.pay.open"
+  },
+  {
+    "nodeId": "orders.detail",
+    "element": "交易快照行",
+    "evidence": "IMG_8738",
+    "guessedBehavior": "查看快照",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "orders.detail",
+    "element": "待付款单地址「修改」",
+    "evidence": "IMG_8747",
+    "guessedBehavior": "改收货地址",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "orders.refundTypePanel",
+    "element": "类型单选/下一步",
+    "evidence": "IMG_8743",
+    "matchedId": "refund.type.select.option"
+  },
+  {
+    "nodeId": "orders.refundForm",
+    "element": "原因选择/提交",
+    "evidence": "qa:Q2",
+    "matchedId": "refund.form.submit"
+  },
+  {
+    "nodeId": "orders.reviewCenter",
+    "element": "去评价",
+    "evidence": "IMG_8729",
+    "matchedId": "reviewCenter.write-open"
+  },
+  {
+    "nodeId": "orders.reviewCenter",
+    "element": "问答Tab/差中好评快捷",
+    "evidence": "IMG_8729",
+    "guessedBehavior": "切换问答/快捷评价",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "orders.reviewWrite",
+    "element": "标签/发布",
+    "evidence": "IMG_8745",
+    "matchedId": "review.form.submit"
+  },
+  {
+    "nodeId": "orders.reviewWrite",
+    "element": "图/视频上传",
+    "evidence": "IMG_8745",
+    "guessedBehavior": "相册选图(OS API)",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "订单五入口/设置/收藏/足迹/券/地址",
+    "evidence": "IMG_8727",
+    "matchedId": "mine.orders-open"
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "官方客服",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "打开官方客服会话",
+    "matchedId": "message.chat-open"
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "头像/昵称区",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "个人资料页",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "会员中心卡/88VIP",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "会员页",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "天猫积分/充值金格",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "对应资产页",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "快递格(1件已签收)",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "跳物流/订单",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "关注店铺格",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "关注店铺列表",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "领券中心「去使用」",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "领券/用券",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.main",
+    "element": "应用宫格(芭芭农场等)",
+    "evidence": "IMG_8727",
+    "guessedBehavior": "小游戏(范围外)",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "message.list",
+    "element": "会话行/左滑/搜索/+菜单/活动优惠",
+    "evidence": "IMG_8716",
+    "matchedId": "message.chat-open"
+  },
+  {
+    "nodeId": "message.list",
+    "element": "「清除未读」",
+    "evidence": "IMG_8716",
+    "guessedBehavior": "一键全部已读",
+    "matchedId": "message.unread.clearAll"
+  },
+  {
+    "nodeId": "message.list",
+    "element": "+菜单「发起群聊/批量删除/营销消息管理」",
+    "evidence": "IMG_8716",
+    "guessedBehavior": "群聊/批量/营销管理",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "message.chat",
+    "element": "发送/地址确认/商品卡发送",
+    "evidence": "IMG_8744",
+    "matchedId": "chat.message.send"
+  },
+  {
+    "nodeId": "message.chat",
+    "element": "地址卡「修改地址」",
+    "evidence": "IMG_8744",
+    "guessedBehavior": "进地址选择",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "message.chat",
+    "element": "语音/表情/+面板",
+    "evidence": "IMG_8744",
+    "guessedBehavior": "多媒体输入",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.coupons",
+    "element": "分类筛选/使用",
+    "evidence": "IMG_8731",
+    "matchedId": "coupons.filter.select.scope"
+  },
+  {
+    "nodeId": "mine.coupons",
+    "element": "资产Tab(红包/卡/充值金/店铺权益)",
+    "evidence": "IMG_8731",
+    "guessedBehavior": "切换资产类型",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.favorites",
+    "element": "收藏卡/长按/左滑",
+    "evidence": "IMG_8748",
+    "matchedId": "favorites.item-open"
+  },
+  {
+    "nodeId": "mine.favorites",
+    "element": "管理按钮",
+    "evidence": "IMG_8748",
+    "guessedBehavior": "批量管理",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.favorites",
+    "element": "降价提醒/找相似chips",
+    "evidence": "IMG_8748",
+    "guessedBehavior": "提醒/相似推荐",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "mine.footprints",
+    "element": "足迹卡",
+    "evidence": "IMG_8749",
+    "matchedId": "footprints.item-open"
+  },
+  {
+    "nodeId": "mine.footprints",
+    "element": "管理/筛选浏览时间/类型Tab",
+    "evidence": "IMG_8749",
+    "guessedBehavior": "批量删除/筛选",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "address.list",
+    "element": "新增/编辑/管理/默认勾选/选择确认",
+    "evidence": "IMG_8733",
+    "matchedId": "address.new-open"
+  },
+  {
+    "nodeId": "address.list",
+    "element": "顶栏搜索图标",
+    "evidence": "IMG_8733",
+    "guessedBehavior": "搜索地址",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "address.edit",
+    "element": "地区选择/标签/保存",
+    "evidence": "IMG_8734",
+    "matchedId": "address.region.open"
+  },
+  {
+    "nodeId": "address.edit",
+    "element": "定位卡「使用」",
+    "evidence": "IMG_8734",
+    "guessedBehavior": "采用定位地址",
+    "matchedId": "address.locate.use"
+  },
+  {
+    "nodeId": "address.edit",
+    "element": "「导入已有地址」",
+    "evidence": "IMG_8734",
+    "guessedBehavior": "从历史导入",
+    "matchedId": null,
+    "wontfixDeclared": true
+  },
+  {
+    "nodeId": "settings.main",
+    "element": "收货地址行",
+    "evidence": "IMG_8736",
+    "matchedId": "settings.address-open"
+  },
+  {
+    "nodeId": "settings.main",
+    "element": "其余设置行/切换账号/退出登录",
+    "evidence": "IMG_8736",
+    "wontfixDeclared": true
+  }
+]

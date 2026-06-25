@@ -1,0 +1,38 @@
+# ===== 依赖与构建产物（任意层级，体积大且可重新生成）=====
+**/node_modules/
+**/dist/
+**/build/
+**/.gradle/
+**/.vite/
+*.log
+
+# ===== 旧路线 / 下载来的参考项目（不是本项目成果）=====
+self_built_apps/
+trial_apps/bilibili-mobile/
+trial_apps/fake-store-andro/
+trial_apps/flutter-shopping-app/
+trial_apps/jd_mall_flutter/
+trial_apps/socialite/
+deliverables/
+
+# ===== mobilegym 自带的 git 历史（已禁用，不并入主仓库）=====
+trial_apps/mobilegym/.git_disabled/
+
+# ===== 演示/教学材料（本地自用，不公开）=====
+演示教学/
+
+# ===== 我自己的工作笔记 / 旧方案（不公开；[ 需转义）=====
+docs/\[260602\]mock_app构建进展汇报.md
+docs/MobileWorld先行落地方案.md
+docs/mock_app_apk落地执行清单.md
+docs/browser_host_app复刻工程化流程.md
+docs/pipeline-doc-rewrite-brief.md
+docs/移动端mock应用项目调用.md
+docs/项目试跑记录.md
+
+# ===== Claude / 本地工具 / 系统文件 =====
+.claude/
+.tools/
+.DS_Store
+Thumbs.db
+*.tmp

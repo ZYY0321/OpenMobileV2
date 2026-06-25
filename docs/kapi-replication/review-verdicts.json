@@ -1,0 +1,425 @@
+{
+  "chrome.recordBar::0": {
+    "v": "ok"
+  },
+  "chrome.recordBar::1": {
+    "v": "ok"
+  },
+  "chrome.recordBar::2": {
+    "v": "wrong",
+    "n": "会有一个弹窗，但是跟手动记账不一样，就是一个白屏，一行灰色小字“用一句话，记录账单，心情，或待办”，底部是“按住说话”的按键"
+  },
+  "chrome.recordBar::3": {
+    "v": "ok"
+  },
+  "home.feed::0": {
+    "v": "ok"
+  },
+  "home.feed::1": {
+    "v": "ok"
+  },
+  "home.feed::2": {
+    "v": "ok"
+  },
+  "home.feed::3": {
+    "v": "ok"
+  },
+  "home.feed::4": {
+    "v": "ok"
+  },
+  "home.feed::5": {
+    "v": "ok"
+  },
+  "home.feed::6": {
+    "v": "ok"
+  },
+  "home.feed::7": {
+    "v": "ok"
+  },
+  "home.feed::8": {
+    "v": "ok"
+  },
+  "home.feed::9": {
+    "v": "ok"
+  },
+  "home.feed::10": {
+    "v": "ok"
+  },
+  "home.feed::11": {
+    "v": "ok"
+  },
+  "home.feed::12": {
+    "v": "ok"
+  },
+  "home.feed::13": {
+    "v": "ok"
+  },
+  "ai.chat::0": {
+    "v": "ok"
+  },
+  "ai.chat::1": {
+    "v": "ok"
+  },
+  "ai.chat::2": {
+    "v": "ok"
+  },
+  "ai.chat::3": {
+    "v": "ok"
+  },
+  "ai.chat::4": {
+    "v": "ok"
+  },
+  "ai.chat::5": {
+    "v": "ok"
+  },
+  "ai.chat::6": {
+    "v": "ok"
+  },
+  "record.input::0": {
+    "v": "ok"
+  },
+  "record.input::1": {
+    "v": "ok"
+  },
+  "record.input::2": {
+    "v": "wrong",
+    "n": "他是会把目前的弹窗上拉至全屏，显示更多类别"
+  },
+  "record.input::3": {
+    "v": "wrong",
+    "n": "还是一个日期弹窗"
+  },
+  "record.input::4": {
+    "v": "wrong",
+    "n": "都是弹窗从下方弹上来"
+  },
+  "record.input::5": {
+    "v": "wrong",
+    "n": "弹窗"
+  },
+  "record.input::6": {
+    "v": "wrong",
+    "n": "弹窗"
+  },
+  "record.input::7": {
+    "v": "ok"
+  },
+  "record.input::8": {
+    "v": "ok"
+  },
+  "record.input::9": {
+    "v": "ok"
+  },
+  "record.input::10": {
+    "v": "ok"
+  },
+  "record.input::11": {
+    "v": "ok"
+  },
+  "record.input::12": {
+    "v": "ok"
+  },
+  "record.input::13": {
+    "v": "ok"
+  },
+  "record.category::0": {
+    "v": "ok"
+  },
+  "record.category::1": {
+    "v": "ok"
+  },
+  "record.category::2": {
+    "v": "ok"
+  },
+  "category.edit::0": {
+    "v": "ok"
+  },
+  "category.edit::1": {
+    "v": "ok"
+  },
+  "category.edit::2": {
+    "v": "ok"
+  },
+  "category.addRule::0": {
+    "v": "ok"
+  },
+  "category.addRule::1": {
+    "v": "ok"
+  },
+  "category.addRule::2": {
+    "v": "ok"
+  },
+  "category.detail::0": {
+    "v": "ok"
+  },
+  "category.detail::1": {
+    "v": "ok"
+  },
+  "category.detail::2": {
+    "v": "ok"
+  },
+  "category.detail::3": {
+    "v": "ok"
+  },
+  "category.detail::4": {
+    "v": "ok"
+  },
+  "stats.overview::0": {
+    "v": "ok"
+  },
+  "stats.overview::1": {
+    "v": "ok"
+  },
+  "stats.overview::2": {
+    "v": "ok"
+  },
+  "stats.overview::3": {
+    "v": "ok"
+  },
+  "stats.overview::4": {
+    "v": "ok"
+  },
+  "stats.overview::5": {
+    "v": "ok"
+  },
+  "stats.overview::6": {
+    "v": "ok"
+  },
+  "stats.overview::7": {
+    "v": "ok"
+  },
+  "stats.overview::8": {
+    "v": "ok"
+  },
+  "stats.overview::9": {
+    "v": "ok"
+  },
+  "calendar.month::0": {
+    "v": "ok"
+  },
+  "calendar.month::1": {
+    "v": "ok"
+  },
+  "calendar.month::2": {
+    "v": "ok"
+  },
+  "calendar.month::3": {
+    "v": "ok"
+  },
+  "calendar.month::4": {
+    "v": "ok"
+  },
+  "calendar.month::5": {
+    "v": "ok"
+  },
+  "calendar.month::6": {
+    "v": "ok"
+  },
+  "bill.detail::0": {
+    "v": "ok"
+  },
+  "bill.detail::1": {
+    "v": "ok"
+  },
+  "bill.detail::2": {
+    "v": "ok"
+  },
+  "bill.detail::3": {
+    "v": "ok"
+  },
+  "bill.detail::4": {
+    "v": "ok"
+  },
+  "bill.detail::5": {
+    "v": "ok"
+  },
+  "bill.detail::6": {
+    "v": "ok"
+  },
+  "bill.detail::7": {
+    "v": "ok"
+  },
+  "bill.detail::8": {
+    "v": "ok"
+  },
+  "bill.detail::9": {
+    "v": "ok"
+  },
+  "bill.detail::10": {
+    "v": "ok"
+  },
+  "bill.detail::11": {
+    "v": "ok"
+  },
+  "bill.detail::12": {
+    "v": "ok"
+  },
+  "bill.detail::13": {
+    "v": "ok"
+  },
+  "bill.payee::0": {
+    "v": "ok"
+  },
+  "bill.payee::1": {
+    "v": "ok"
+  },
+  "bill.discount::0": {
+    "v": "ok"
+  },
+  "bill.discount::1": {
+    "v": "ok"
+  },
+  "bill.refund::0": {
+    "v": "ok"
+  },
+  "bill.refund::1": {
+    "v": "ok"
+  },
+  "bill.refund::2": {
+    "v": "ok"
+  },
+  "bill.share::0": {
+    "v": "ok"
+  },
+  "bill.share::1": {
+    "v": "ok"
+  },
+  "bill.share::2": {
+    "v": "ok"
+  },
+  "bill.ledgerPick::0": {
+    "v": "ok"
+  },
+  "bill.datePick::0": {
+    "v": "ok"
+  },
+  "bill.datePick::1": {
+    "v": "ok"
+  },
+  "bill.accountPick::0": {
+    "v": "ok"
+  },
+  "bill.accountPick::1": {
+    "v": "ok"
+  },
+  "budget.manage::0": {
+    "v": "ok"
+  },
+  "budget.manage::1": {
+    "v": "ok"
+  },
+  "budget.manage::2": {
+    "v": "ok"
+  },
+  "budget.manage::3": {
+    "v": "ok"
+  },
+  "budget.manage::4": {
+    "v": "ok"
+  },
+  "budget.addCategory::0": {
+    "v": "ok"
+  },
+  "budget.addCategory::1": {
+    "v": "ok"
+  },
+  "budget.editDay::0": {
+    "v": "ok"
+  },
+  "asset.main::0": {
+    "v": "ok"
+  },
+  "asset.main::1": {
+    "v": "ok"
+  },
+  "asset.addAccount::0": {
+    "v": "ok"
+  },
+  "asset.accountForm::0": {
+    "v": "ok"
+  },
+  "asset.accountForm::1": {
+    "v": "ok"
+  },
+  "asset.accountForm::2": {
+    "v": "ok"
+  },
+  "ledger.switch::0": {
+    "v": "ok"
+  },
+  "ledger.switch::1": {
+    "v": "ok"
+  },
+  "ledger.create::0": {
+    "v": "ok"
+  },
+  "ledger.create::1": {
+    "v": "ok"
+  },
+  "ledger.create::2": {
+    "v": "ok"
+  },
+  "ledger.create::3": {
+    "v": "ok"
+  },
+  "search.landing::0": {
+    "v": "ok"
+  },
+  "search.landing::1": {
+    "v": "ok"
+  },
+  "search.result::0": {
+    "v": "ok"
+  },
+  "search.result::1": {
+    "v": "ok"
+  },
+  "search.result::2": {
+    "v": "ok"
+  },
+  "more.drawer::0": {
+    "v": "ok"
+  },
+  "more.drawer::1": {
+    "v": "ok"
+  },
+  "more.drawer::2": {
+    "v": "ok"
+  },
+  "more.drawer::3": {
+    "v": "ok"
+  },
+  "more.drawer::4": {
+    "v": "ok"
+  },
+  "more.drawer::5": {
+    "v": "ok"
+  },
+  "more.drawer::7": {
+    "v": "ok"
+  },
+  "profile.about::0": {
+    "v": "ok"
+  },
+  "profile.about::1": {
+    "v": "ok"
+  },
+  "profile.about::2": {
+    "v": "ok"
+  },
+  "settings.main::0": {
+    "v": "ok"
+  },
+  "settings.main::1": {
+    "v": "ok"
+  },
+  "settings.main::2": {
+    "v": "ok"
+  },
+  "settings.main::3": {
+    "v": "ok"
+  },
+  "settings.main::4": {
+    "v": "ok"
+  }
+}

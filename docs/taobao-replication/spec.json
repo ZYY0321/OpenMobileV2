@@ -1,0 +1,2928 @@
+{
+  "app": "taobao",
+  "specVersion": "1.2.0",
+  "changelog": "0.2.0: 写入第1轮答疑(Q1-Q12); 1.0.0: Gate2 人工审阅通过(126对/0错/8不确定),冻结。不确定项:order.paySuccess 与 orders.refundForm 为 inferred 页,留待 Gate4 模拟器实测验收;home.feed 4 条有截图背书,维持原判 | 1.0.1: 实现期 id 归并(mine.orders-open.switch -> mine.orders-open; orderDetail.logistics-open -> orders.logistics-open(多from复用); search.suggest.show(transition) -> search.input.type(action)),语义不变 | 1.0.2: actionId 合规化重命名(官方 actions 合同:select 枚举格式/最少3段),语义不变 | 1.1.0: 迭代#1 元素普查(渠道②)44项缺失处置:8项新交互(搜索×3/清未读/官方客服/详情页购物车入口/二楼/定位使用)+36项显式wontfix | 1.2.0: 迭代#3(Gate4走查驱动):领券中心/快递格/关注店铺页/评价Tab/收藏管理与降价提醒/618三栏可点/主图轮播;铁律①静默死区全部加反馈;铁律③移除找相似",
+  "frozen": true,
+  "viewport": {
+    "w": 360,
+    "h": 800
+  },
+  "evidenceRoot": "taobao_images/iPhone18,1的相册/最近项目/2026-06/",
+  "sourceLegend": {
+    "IMG_xxxx": "真实截图证据",
+    "qa:Qn": "疑问清单第 n 题的人工回答",
+    "inferred": "AI 按设计规范/品类惯例外推,审计时高亮"
+  },
+  "scope": {
+    "targetPageCount": "35~45",
+    "wontfix": [
+      {
+        "feature": "视频 Tab(短视频流)",
+        "reason": "视频资产无法 mock 出真实感;TabBar 保留入口,落静态占位页"
+      },
+      {
+        "feature": "闪购整条外卖/到店链路",
+        "reason": "体量等于再做一个美团,且 mobilegym 已有 Meituan 覆盖外卖域;顶部 Tab 保留+一屏静态展示"
+      },
+      {
+        "feature": "国补/飞猪/穿搭等首页频道 Tab",
+        "reason": "独立业务域,展示 Tab 但不实现页面或仅静态"
+      },
+      {
+        "feature": "淘宝直播/逛逛/拍立淘/芭芭农场/斗地主等",
+        "reason": "视频流/摄像头/小游戏,与电商任务无关"
+      },
+      {
+        "feature": "二楼小黑盒下拉动效",
+        "reason": "下拉转场动效成本高;保留 P2 静态页,入口手势 wontfix"
+      },
+      {
+        "feature": "真实支付",
+        "reason": "App 内模拟支付密码弹层替代,密码任意 6 位即成功"
+      }
+    ]
+  },
+  "chrome": [
+    {
+      "id": "chrome.tabbar",
+      "kind": "component",
+      "priority": "P0",
+      "evidence": [
+        "IMG_8690"
+      ],
+      "desc": "底部 TabBar:首页/视频/消息(角标)/购物车/我的淘宝;消息角标=未读会话数",
+      "interactions": [
+        {
+          "element": "首页 Tab",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "home.feed",
+          "transitionId": "tabbar.home-open",
+          "source": "IMG_8690",
+          "priority": "P0"
+        },
+        {
+          "element": "视频 Tab",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "video.stub",
+          "transitionId": "tabbar.video-open",
+          "source": "IMG_8690",
+          "priority": "P2"
+        },
+        {
+          "element": "消息 Tab",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.list",
+          "transitionId": "tabbar.message-open",
+          "source": "IMG_8690",
+          "priority": "P0"
+        },
+        {
+          "element": "购物车 Tab",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "cart.main",
+          "transitionId": "tabbar.cart-open",
+          "source": "IMG_8690",
+          "priority": "P0"
+        },
+        {
+          "element": "我的淘宝 Tab",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "mine.main",
+          "transitionId": "tabbar.mine-open",
+          "source": "IMG_8690",
+          "priority": "P0"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "home.feed",
+      "kind": "page",
+      "route": "/",
+      "priority": "P0",
+      "title": "首页",
+      "evidence": [
+        "IMG_8690",
+        "IMG_8691",
+        "IMG_8692",
+        "IMG_8693",
+        "IMG_8694",
+        "IMG_8697"
+      ],
+      "uiStates": [
+        {
+          "id": "tab.recommend",
+          "desc": "推荐(默认),完整实现",
+          "priority": "P0",
+          "evidence": [
+            "IMG_8690"
+          ]
+        },
+        {
+          "id": "tab.follow",
+          "desc": "关注:商家动态卡片流,轻实现",
+          "priority": "P1",
+          "evidence": [
+            "IMG_8691"
+          ]
+        },
+        {
+          "id": "tab.flash",
+          "desc": "闪购:一屏静态展示,交互 wontfix",
+          "priority": "P2",
+          "evidence": [
+            "IMG_8692"
+          ]
+        },
+        {
+          "id": "tab.gov",
+          "desc": "国补:静态展示",
+          "priority": "P2",
+          "evidence": [
+            "IMG_8693"
+          ]
+        },
+        {
+          "id": "tab.618",
+          "desc": "618:静态展示(券卡片可领取,见 D1)",
+          "priority": "P2",
+          "evidence": [
+            "IMG_8694"
+          ]
+        }
+      ],
+      "regions": [
+        "顶部频道Tab条(关注/推荐/闪购/国补/618/飞猪/穿搭)",
+        "胶囊搜索栏(扫码图标+placeholder轮播+搜索按钮)",
+        "金刚区宫格2行(芭芭农场/省钱卡/淘宝闪购/天猫国际/菜鸟驿站/红包签到/试用领取/淘工厂/活动日历/充值中心)",
+        "618三栏(直播/百亿补贴/秒杀)",
+        "品类周消费券卡",
+        "双列瀑布流",
+        "底部消费券领取横幅"
+      ],
+      "interactions": [
+        {
+          "element": "搜索栏",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "search.landing",
+          "transitionId": "home.search.open",
+          "source": "IMG_8690",
+          "priority": "P0"
+        },
+        {
+          "element": "频道 Tab",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "切换 uiState(searchParam tab=)",
+          "actionId": "home.channelTab.select.target",
+          "source": "IMG_8690",
+          "priority": "P1"
+        },
+        {
+          "element": "瀑布流商品卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "home.item-open",
+          "params": [
+            "itemId"
+          ],
+          "source": "IMG_8690",
+          "priority": "P0"
+        },
+        {
+          "element": "金刚区图标",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:无响应",
+          "source": "IMG_8690",
+          "priority": "wontfix"
+        },
+        {
+          "element": "消费券横幅「领250元」",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "coupons 入账,横幅消失",
+          "actionId": "home.couponBanner.claim",
+          "source": "IMG_8690",
+          "priority": "P1"
+        },
+        {
+          "element": "二楼入口条",
+          "gesture": "tap",
+          "effect": "nav",
+          "transitionId": "home.heybox-open",
+          "target": "home.heybox",
+          "source": "IMG_8697",
+          "priority": "P2"
+        },
+        {
+          "element": "搜索栏扫码图标",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:依赖摄像头 OS API",
+          "source": "IMG_8690",
+          "priority": "wontfix"
+        },
+        {
+          "element": "618三栏商品卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "home.item-open",
+          "source": "IMG_8690",
+          "priority": "P1",
+          "note": "迭代#3:Gate4走查升级为可点"
+        }
+      ],
+      "links": [
+        "search.landing",
+        "detail.main",
+        "home.heybox"
+      ]
+    },
+    {
+      "id": "home.heybox",
+      "kind": "page",
+      "route": "/heybox",
+      "priority": "P2",
+      "title": "天猫小黑盒(二楼)",
+      "evidence": [
+        "IMG_8696",
+        "IMG_8697"
+      ],
+      "regions": [
+        "全屏活动视觉",
+        "右侧抽屉把手"
+      ],
+      "interactions": [
+        {
+          "element": "返回",
+          "gesture": "back",
+          "effect": "nav",
+          "target": "home.feed",
+          "transitionId": "system.back",
+          "source": "IMG_8696",
+          "priority": "P2"
+        }
+      ],
+      "links": [
+        "home.feed"
+      ],
+      "note": "入口手势(首页下拉)wontfix,从 launcher 调试入口可达即可"
+    },
+    {
+      "id": "video.stub",
+      "kind": "page",
+      "route": "/video",
+      "priority": "P2",
+      "title": "视频 Tab(静态占位)",
+      "evidence": [
+        "inferred"
+      ],
+      "regions": [
+        "静态占位:深色背景+居中提示"
+      ],
+      "interactions": [],
+      "links": []
+    },
+    {
+      "id": "search.landing",
+      "kind": "page",
+      "route": "/search",
+      "priority": "P0",
+      "title": "搜索中间页",
+      "evidence": [
+        "IMG_8699",
+        "IMG_8721"
+      ],
+      "uiStates": [
+        {
+          "id": "default",
+          "desc": "历史搜索+猜你想搜+搜索发现(键盘自动弹起)",
+          "evidence": [
+            "IMG_8699"
+          ]
+        },
+        {
+          "id": "discoverExpanded",
+          "desc": "搜索发现展开为双列列表",
+          "evidence": [
+            "IMG_8721"
+          ]
+        }
+      ],
+      "regions": [
+        "返回+输入框(相机图标+搜索按钮)",
+        "历史搜索 chips(可删)",
+        "猜你想搜双列词表",
+        "淘宝热榜入口",
+        "底部分类 chips"
+      ],
+      "interactions": [
+        {
+          "element": "输入框",
+          "gesture": "type",
+          "effect": "state",
+          "target": "search.suggest",
+          "source": "IMG_8700",
+          "priority": "P0",
+          "note": "输入非空即切换联想态",
+          "actionId": "search.input.type",
+          "stateChange": "输入非空进入联想态(q searchParam, replace)"
+        },
+        {
+          "element": "历史/猜你想搜词",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "search.result",
+          "transitionId": "search.submit",
+          "params": [
+            "q"
+          ],
+          "source": "IMG_8699",
+          "priority": "P0"
+        },
+        {
+          "element": "搜索按钮",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "search.result",
+          "transitionId": "search.submit",
+          "params": [
+            "q"
+          ],
+          "source": "IMG_8699",
+          "priority": "P0"
+        },
+        {
+          "element": "历史搜索-垃圾桶",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "进入删除态:每个历史词出现 X",
+          "actionId": "search.history.deleteMode.toggle",
+          "source": "qa:Q3",
+          "priority": "P1"
+        },
+        {
+          "element": "历史词的 X",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "searchHistory 移除该词",
+          "actionId": "search.history.item.delete",
+          "source": "qa:Q3",
+          "priority": "P1"
+        },
+        {
+          "element": "返回",
+          "gesture": "back",
+          "effect": "nav",
+          "target": "home.feed",
+          "transitionId": "system.back",
+          "source": "IMG_8699",
+          "priority": "P0"
+        },
+        {
+          "element": "输入框相机(拍立淘)",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:依赖摄像头",
+          "source": "IMG_8700",
+          "priority": "wontfix"
+        },
+        {
+          "element": "淘宝热榜入口",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:热榜页范围外",
+          "source": "IMG_8699",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "search.suggest",
+        "search.result"
+      ]
+    },
+    {
+      "id": "search.suggest",
+      "kind": "uiState-of:search.landing",
+      "route": "/search?q=*",
+      "priority": "P0",
+      "title": "搜索联想",
+      "evidence": [
+        "IMG_8700"
+      ],
+      "regions": [
+        "联想词列表(前缀高亮)"
+      ],
+      "interactions": [
+        {
+          "element": "联想词行",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "search.result",
+          "transitionId": "search.submit",
+          "params": [
+            "q"
+          ],
+          "source": "IMG_8700",
+          "priority": "P0"
+        }
+      ],
+      "links": [
+        "search.result"
+      ]
+    },
+    {
+      "id": "search.result",
+      "kind": "page",
+      "route": "/search/result?q=",
+      "priority": "P0",
+      "title": "搜索结果页",
+      "evidence": [
+        "IMG_8701",
+        "IMG_8702",
+        "IMG_8750"
+      ],
+      "uiStates": [
+        {
+          "id": "base",
+          "desc": "品牌官方卡(命中品牌词时)+排序栏+商品流",
+          "evidence": [
+            "IMG_8701"
+          ]
+        },
+        {
+          "id": "filterDrawer",
+          "desc": "全部筛选右侧抽屉(searchParam panel=filter)",
+          "evidence": [
+            "IMG_8702"
+          ]
+        },
+        {
+          "id": "noResult",
+          "desc": "无匹配时:不显示空态插画,直接展示推荐商品流",
+          "evidence": [
+            "IMG_8750"
+          ]
+        }
+      ],
+      "regions": [
+        "顶部搜索框(回显词)",
+        "排序栏:综合/销量/价格(可二态)/全部/天猫/店铺/上新",
+        "筛选 chips",
+        "品牌官方进店卡",
+        "双列商品卡流"
+      ],
+      "interactions": [
+        {
+          "element": "排序项",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "结果重排(searchParam sort=)",
+          "actionId": "searchResult.sort.select.option",
+          "params": [
+            "sort"
+          ],
+          "source": "IMG_8701",
+          "priority": "P0"
+        },
+        {
+          "element": "筛选按钮",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开筛选抽屉(panel=filter)",
+          "actionId": "searchResult.filter.open",
+          "source": "IMG_8702",
+          "priority": "P1"
+        },
+        {
+          "element": "筛选-确定",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "应用筛选条件并关抽屉",
+          "actionId": "searchResult.filter.apply",
+          "source": "IMG_8702",
+          "priority": "P1"
+        },
+        {
+          "element": "筛选-清空选择",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "清空已选条件",
+          "actionId": "searchResult.filter.clear",
+          "source": "IMG_8702",
+          "priority": "P1"
+        },
+        {
+          "element": "商品卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "searchResult.item-open",
+          "params": [
+            "itemId"
+          ],
+          "source": "IMG_8701",
+          "priority": "P0"
+        },
+        {
+          "element": "品牌卡「进店」",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "shop.home",
+          "transitionId": "searchResult.shop-open",
+          "params": [
+            "shopId"
+          ],
+          "source": "IMG_8701",
+          "priority": "P1"
+        },
+        {
+          "element": "顶部搜索框(回显词)",
+          "gesture": "tap",
+          "effect": "nav",
+          "transitionId": "system.back",
+          "target": "返回搜索中间页改词",
+          "source": "IMG_8701",
+          "priority": "P1"
+        }
+      ],
+      "links": [
+        "detail.main",
+        "shop.home"
+      ]
+    },
+    {
+      "id": "detail.main",
+      "kind": "page",
+      "route": "/item/:itemId",
+      "priority": "P0",
+      "title": "商品详情页",
+      "evidence": [
+        "IMG_8695",
+        "IMG_8705",
+        "IMG_8708",
+        "IMG_8709"
+      ],
+      "uiStates": [
+        {
+          "id": "base",
+          "desc": "默认",
+          "evidence": [
+            "IMG_8705"
+          ]
+        },
+        {
+          "id": "added",
+          "desc": "加购成功:toast + 购物车角标+1",
+          "evidence": [
+            "IMG_8708",
+            "IMG_8709"
+          ]
+        }
+      ],
+      "regions": [
+        "主图轮播(可带活动皮肤)",
+        "价格区(券后价/划线价/618标)",
+        "标题+收藏数",
+        "优惠信息条(红包/券)",
+        "保障条(48小时发货/退货宝/假一赔四)",
+        "单品购买/组合套装切换",
+        "评价区入口(数量+AI标签)",
+        "店铺卡片(进店)",
+        "详情长图",
+        "底部操作栏:店铺/客服/收藏/加入购物车/立即购买"
+      ],
+      "interactions": [
+        {
+          "element": "加入购物车",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开 SKU 面板(panel=sku&mode=cart)",
+          "actionId": "detail.sku.openForCart",
+          "source": "IMG_8705",
+          "priority": "P0"
+        },
+        {
+          "element": "立即购买",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开 SKU 面板(panel=sku&mode=buy)",
+          "actionId": "detail.sku.openForBuy",
+          "source": "IMG_8705",
+          "priority": "P0"
+        },
+        {
+          "element": "评价区入口",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开评价弹层(panel=reviews)",
+          "actionId": "detail.reviews.open",
+          "source": "IMG_8706",
+          "priority": "P1"
+        },
+        {
+          "element": "店铺卡片/底栏店铺",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "shop.home",
+          "transitionId": "detail.shop-open",
+          "params": [
+            "shopId"
+          ],
+          "source": "IMG_8705",
+          "priority": "P0"
+        },
+        {
+          "element": "底栏客服",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.chat",
+          "transitionId": "detail.chat-open",
+          "params": [
+            "shopId"
+          ],
+          "source": "IMG_8705",
+          "priority": "P1"
+        },
+        {
+          "element": "收藏(底栏)",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "favorites 增删,图标实心切换",
+          "actionId": "detail.favorite.toggle",
+          "source": "IMG_8695",
+          "priority": "P0"
+        },
+        {
+          "element": "返回",
+          "gesture": "back",
+          "effect": "nav",
+          "target": "(上一页)",
+          "transitionId": "system.back",
+          "source": "IMG_8695",
+          "priority": "P0"
+        },
+        {
+          "element": "顶部购物车图标(带角标)",
+          "gesture": "tap",
+          "effect": "nav",
+          "transitionId": "detail.cart-open",
+          "target": "cart.main",
+          "source": "IMG_8709",
+          "priority": "P1"
+        },
+        {
+          "element": "顶部分享图标",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:外部分享无真实后果",
+          "source": "IMG_8709",
+          "priority": "wontfix"
+        },
+        {
+          "element": "主图轮播(左右滑)",
+          "gesture": "swipe-left",
+          "effect": "state",
+          "stateChange": "切换 gallery 图片,角标 n/m 更新",
+          "source": "IMG_8695",
+          "priority": "P1",
+          "note": "迭代#3:gallery 多图(主图+角度图),详情区另有场景长图"
+        }
+      ],
+      "links": [
+        "detail.skuPanel",
+        "detail.reviewsPanel",
+        "shop.home",
+        "message.chat"
+      ]
+    },
+    {
+      "id": "detail.skuPanel",
+      "kind": "panel",
+      "route": "/item/:itemId?panel=sku&mode=cart|buy",
+      "priority": "P0",
+      "title": "SKU 选择面板",
+      "evidence": [
+        "IMG_8707"
+      ],
+      "regions": [
+        "商品缩略图+价格+已选规格",
+        "规格组(版本/香味等,单选 chips)",
+        "数量步进器(限购提示)",
+        "确认按钮(加入购物车 或 立即购买,随 mode)"
+      ],
+      "interactions": [
+        {
+          "element": "规格 chip",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "选中规格,价格联动",
+          "actionId": "sku.option.select.value",
+          "params": [
+            "specId",
+            "optionId"
+          ],
+          "source": "IMG_8707",
+          "priority": "P0"
+        },
+        {
+          "element": "数量 +/-",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "数量增减,受限购约束",
+          "actionId": "sku.qty.change",
+          "source": "IMG_8707",
+          "priority": "P0"
+        },
+        {
+          "element": "加入购物车(mode=cart)",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "cart.items 新增/合并,关面板,toast,角标+1",
+          "actionId": "sku.addToCart.confirm",
+          "source": "IMG_8707",
+          "priority": "P0",
+          "judge": "cart.items 含该 itemId+sku,数量正确"
+        },
+        {
+          "element": "立即购买(mode=buy)",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "order.confirm",
+          "transitionId": "sku.buyNow.confirm",
+          "source": "qa:Q4",
+          "priority": "P0"
+        },
+        {
+          "element": "遮罩/X",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "关闭面板(back)",
+          "actionId": "sku.panel.close",
+          "source": "IMG_8707",
+          "priority": "P0"
+        }
+      ],
+      "links": [
+        "order.confirm"
+      ]
+    },
+    {
+      "id": "detail.reviewsPanel",
+      "kind": "panel",
+      "route": "/item/:itemId?panel=reviews",
+      "priority": "P1",
+      "title": "评价弹层",
+      "evidence": [
+        "IMG_8706"
+      ],
+      "regions": [
+        "标签条:全部/买家秀/图视频/追评/5-4星/3星及以下/回头客",
+        "评价AI总结卡(包装设计/整体印象)",
+        "评价列表(头像/昵称/VIP标/规格/文字/图片)"
+      ],
+      "interactions": [
+        {
+          "element": "标签 chip",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "评价列表过滤",
+          "actionId": "reviews.filter.select.tag",
+          "params": [
+            "tag"
+          ],
+          "source": "IMG_8706",
+          "priority": "P1"
+        },
+        {
+          "element": "X/遮罩",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "关闭弹层",
+          "actionId": "reviews.panel.close",
+          "source": "IMG_8706",
+          "priority": "P1"
+        },
+        {
+          "element": "AI总结有用/没用投票",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:反馈无状态语义",
+          "source": "IMG_8706",
+          "priority": "wontfix"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "shop.home",
+      "kind": "page",
+      "route": "/shop/:shopId?tab=home",
+      "priority": "P1",
+      "title": "店铺页",
+      "evidence": [
+        "IMG_8703",
+        "IMG_8704",
+        "IMG_8710",
+        "IMG_8711",
+        "IMG_8712"
+      ],
+      "uiStates": [
+        {
+          "id": "tab.home",
+          "desc": "首页:头图+新品+会场入口",
+          "evidence": [
+            "IMG_8703",
+            "IMG_8704"
+          ]
+        },
+        {
+          "id": "tab.items",
+          "desc": "宝贝:商品列表(综合/销量/价格排序)",
+          "evidence": [
+            "inferred"
+          ],
+          "note": "宝贝Tab列表未拍,按搜索结果卡片样式推"
+        },
+        {
+          "id": "tab.posts",
+          "desc": "晒单:笔记/直播/讲解 + 买家秀瀑布流",
+          "evidence": [
+            "IMG_8710"
+          ]
+        },
+        {
+          "id": "tab.member",
+          "desc": "会员:入会卡+优先购",
+          "evidence": [
+            "IMG_8711"
+          ]
+        },
+        {
+          "id": "morePanel",
+          "desc": "右上更多面板(panel=more)",
+          "evidence": [
+            "IMG_8712"
+          ]
+        }
+      ],
+      "regions": [
+        "店铺头:logo/名称/天猫标/评分/粉丝数/关注按钮",
+        "店内搜索框",
+        "店铺底部TabBar:首页/宝贝/晒单/会员"
+      ],
+      "interactions": [
+        {
+          "element": "关注按钮",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "followedShops 增删,按钮变「已关注」",
+          "actionId": "shop.follow.toggle",
+          "source": "IMG_8703",
+          "priority": "P0",
+          "judge": "followedShops 含 shopId"
+        },
+        {
+          "element": "店铺Tab",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "切换 tab searchParam",
+          "actionId": "shop.tab.select.target",
+          "params": [
+            "tab"
+          ],
+          "source": "IMG_8703",
+          "priority": "P1"
+        },
+        {
+          "element": "商品卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "shop.item-open",
+          "params": [
+            "itemId"
+          ],
+          "source": "IMG_8703",
+          "priority": "P1"
+        },
+        {
+          "element": "右上更多",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开 morePanel",
+          "actionId": "shop.more.open",
+          "source": "IMG_8712",
+          "priority": "P2"
+        },
+        {
+          "element": "会员-立即加入",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "memberShops 增加",
+          "actionId": "shop.member.join",
+          "source": "IMG_8711",
+          "priority": "P2"
+        },
+        {
+          "element": "店内搜索框",
+          "gesture": "type",
+          "effect": "state",
+          "actionId": "shop.search.input",
+          "stateChange": "按关键词过滤店内宝贝(切到宝贝Tab)",
+          "source": "IMG_8703",
+          "priority": "P1"
+        },
+        {
+          "element": "更多面板11个入口",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:演示入口,toast 反馈",
+          "source": "IMG_8712",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "detail.main",
+        "message.chat"
+      ]
+    },
+    {
+      "id": "cart.main",
+      "kind": "page",
+      "route": "/cart",
+      "priority": "P0",
+      "title": "购物车",
+      "evidence": [
+        "IMG_8698",
+        "IMG_8719",
+        "IMG_8722",
+        "IMG_8724"
+      ],
+      "uiStates": [
+        {
+          "id": "default",
+          "desc": "店铺分组列表+结算栏",
+          "evidence": [
+            "IMG_8698"
+          ]
+        },
+        {
+          "id": "selected",
+          "desc": "勾选后:合计金额/结算(n) 联动,凑单提示",
+          "evidence": [
+            "IMG_8719",
+            "IMG_8724"
+          ]
+        },
+        {
+          "id": "manage",
+          "desc": "管理模式:分享/移入收藏/删除底栏",
+          "evidence": [
+            "IMG_8722"
+          ]
+        },
+        {
+          "id": "empty",
+          "desc": "空购物车",
+          "evidence": [
+            "inferred"
+          ],
+          "note": "空态未拍,按通用空态插画推"
+        }
+      ],
+      "regions": [
+        "标题(购物车(n))+对比/管理",
+        "筛选条:消费券/官方立减/降价/分组/常购",
+        "店铺分组(店铺名+进店箭头+勾选框)",
+        "商品行(勾选/图/标题/SKU/价格/数量步进器)",
+        "失效商品行(款式缺货-重选)",
+        "底部结算栏(全选/合计/优惠明细/结算(n))"
+      ],
+      "interactions": [
+        {
+          "element": "商品勾选框",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "selected 集合增删,合计重算",
+          "actionId": "cart.item.select.toggle",
+          "params": [
+            "cartItemId"
+          ],
+          "source": "IMG_8719",
+          "priority": "P0",
+          "judge": "合计金额=Σ选中项"
+        },
+        {
+          "element": "店铺勾选框",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "该店全选/取消",
+          "actionId": "cart.shop.select.toggle",
+          "source": "IMG_8719",
+          "priority": "P1"
+        },
+        {
+          "element": "全选",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "全部勾选/取消",
+          "actionId": "cart.selectAll.toggle",
+          "source": "IMG_8698",
+          "priority": "P0"
+        },
+        {
+          "element": "数量步进器",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "数量增减,合计重算",
+          "actionId": "cart.item.qty.change",
+          "source": "IMG_8698",
+          "priority": "P0"
+        },
+        {
+          "element": "结算按钮",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "order.confirm",
+          "transitionId": "cart.checkout.open",
+          "source": "IMG_8724",
+          "priority": "P0",
+          "note": "无勾选时禁用"
+        },
+        {
+          "element": "管理",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "进入/退出管理模式",
+          "actionId": "cart.manage.toggle",
+          "source": "IMG_8722",
+          "priority": "P1"
+        },
+        {
+          "element": "管理-删除",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "选中项从 cart.items 移除",
+          "actionId": "cart.item.delete",
+          "source": "IMG_8722",
+          "priority": "P0",
+          "judge": "cart.items 不含该项"
+        },
+        {
+          "element": "管理-移入收藏",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "移出购物车,favorites 增加",
+          "actionId": "cart.item.moveToFavorites",
+          "source": "IMG_8722",
+          "priority": "P1"
+        },
+        {
+          "element": "管理-分享",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开分享弹层(panel=share)",
+          "actionId": "cart.share.open",
+          "source": "IMG_8723",
+          "priority": "P2"
+        },
+        {
+          "element": "商品行",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "cart.item-open",
+          "params": [
+            "itemId"
+          ],
+          "source": "qa:Q5",
+          "priority": "P1"
+        },
+        {
+          "element": "商品行左滑",
+          "gesture": "swipe-left",
+          "effect": "state",
+          "stateChange": "露出按钮组:更多/移入收藏/加入分组/找同款/删除",
+          "actionId": "cart.item.swipeActions",
+          "source": "qa:Q6",
+          "priority": "P1"
+        },
+        {
+          "element": "左滑-删除",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "cart.items 移除该项",
+          "actionId": "cart.item.swipe.delete",
+          "source": "qa:Q6",
+          "priority": "P1",
+          "judge": "cart.items 不含该项"
+        },
+        {
+          "element": "左滑-移入收藏",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "移出购物车,favorites 增加",
+          "actionId": "cart.item.swipe.moveToFavorites",
+          "source": "qa:Q6",
+          "priority": "P1"
+        },
+        {
+          "element": "左滑-加入分组/找同款/更多",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "P2:toast 或浅实现",
+          "source": "qa:Q6",
+          "priority": "P2"
+        },
+        {
+          "element": "商品行「明细」",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开价格走势弹层(panel=price)",
+          "actionId": "cart.pricePanel.open",
+          "source": "qa:Q7",
+          "priority": "P2"
+        },
+        {
+          "element": "顶栏搜索图标",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "cart.search.open",
+          "stateChange": "展开购物车内搜索输入框",
+          "source": "IMG_8698",
+          "priority": "P1"
+        },
+        {
+          "element": "搜索输入框",
+          "gesture": "type",
+          "effect": "state",
+          "actionId": "cart.search.input",
+          "stateChange": "按关键词过滤购物车商品",
+          "source": "IMG_8698",
+          "priority": "P1"
+        },
+        {
+          "element": "顶栏「对比」",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:对比功能范围外",
+          "source": "IMG_8698",
+          "priority": "wontfix"
+        },
+        {
+          "element": "筛选条chips",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:列表过滤装饰,P2范围外",
+          "source": "IMG_8698",
+          "priority": "wontfix"
+        },
+        {
+          "element": "失效商品「重选」",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:缺货SKU重选语义复杂,本轮不做",
+          "source": "IMG_8698",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "order.confirm",
+        "detail.main",
+        "cart.sharePanel",
+        "cart.pricePanel"
+      ]
+    },
+    {
+      "id": "cart.sharePanel",
+      "kind": "panel",
+      "route": "/cart?panel=share",
+      "priority": "P2",
+      "title": "购物车分享弹层",
+      "evidence": [
+        "IMG_8723"
+      ],
+      "regions": [
+        "分享预览卡(xx的购物车)",
+        "渠道行:复制链接/保存画报/当面扫码/微信/QQ",
+        "二维码",
+        "取消"
+      ],
+      "interactions": [
+        {
+          "element": "渠道按钮",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:外部分享无真实后果,toast 提示",
+          "source": "IMG_8723",
+          "priority": "wontfix"
+        },
+        {
+          "element": "取消/遮罩",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "关闭",
+          "actionId": "cart.share.close",
+          "source": "IMG_8723",
+          "priority": "P2"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "cart.pricePanel",
+      "kind": "panel",
+      "route": "/cart?panel=price&item=",
+      "priority": "P2",
+      "title": "价格走势弹层",
+      "evidence": [
+        "IMG_8720"
+      ],
+      "regions": [
+        "商品摘要+当前价",
+        "价格走势图(3个月)",
+        "降价提醒按钮"
+      ],
+      "interactions": [
+        {
+          "element": "提醒我",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "priceAlerts 增加,按钮变已设置",
+          "actionId": "cart.priceAlert.set",
+          "source": "IMG_8720",
+          "priority": "P2"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "order.confirm",
+      "kind": "page",
+      "route": "/order/confirm",
+      "priority": "P0",
+      "title": "确认订单",
+      "evidence": [
+        "IMG_8725",
+        "IMG_8726"
+      ],
+      "uiStates": [
+        {
+          "id": "base",
+          "desc": "默认",
+          "evidence": [
+            "IMG_8725"
+          ]
+        },
+        {
+          "id": "detailExpanded",
+          "desc": "价格明细+支付方式展开(向上滚动或点明细)",
+          "evidence": [
+            "IMG_8726"
+          ]
+        }
+      ],
+      "regions": [
+        "保障头条(7天无理由·极速退款·不符包赔)",
+        "买给自己/送给朋友 Tab",
+        "地址卡(姓名/脱敏手机号/地址,可点更换)",
+        "店铺+商品卡(SKU/价格/数量)",
+        "选购服务",
+        "配送方式(快递包邮+预计送达)",
+        "退货权益/赠品/备注",
+        "顺手买推荐",
+        "价格明细(商品总价/店铺优惠/平台优惠/红包/合计)",
+        "支付方式单选(支付宝/分期/花呗/找朋友帮忙付)",
+        "底部双价支付栏(省钱卡价/原价 立即支付)"
+      ],
+      "interactions": [
+        {
+          "element": "地址卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "address.list",
+          "transitionId": "orderConfirm.address.change",
+          "source": "IMG_8725",
+          "priority": "P0",
+          "note": "选择模式,选中后返回并替换地址"
+        },
+        {
+          "element": "支付方式单选",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "payMethod 切换",
+          "actionId": "orderConfirm.payMethod.select.option",
+          "source": "IMG_8726",
+          "priority": "P1"
+        },
+        {
+          "element": "立即支付",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开支付密码弹层(panel=pay)",
+          "actionId": "orderConfirm.pay.open",
+          "source": "IMG_8725",
+          "priority": "P0"
+        },
+        {
+          "element": "备注",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "备注输入(订单字段)",
+          "actionId": "orderConfirm.note.edit",
+          "source": "IMG_8725",
+          "priority": "P2"
+        },
+        {
+          "element": "返回",
+          "gesture": "back",
+          "effect": "nav",
+          "target": "(上一页)",
+          "transitionId": "system.back",
+          "source": "IMG_8725",
+          "priority": "P0"
+        },
+        {
+          "element": "买给自己/送给朋友Tab",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:送礼链路范围外",
+          "source": "IMG_8725",
+          "priority": "wontfix"
+        },
+        {
+          "element": "顺手买「换一换」",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:推荐轮换无状态语义",
+          "source": "IMG_8725",
+          "priority": "wontfix"
+        },
+        {
+          "element": "省钱卡价按钮",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:省钱卡业务范围外",
+          "source": "IMG_8725",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "address.list",
+        "order.payPanel"
+      ]
+    },
+    {
+      "id": "order.payPanel",
+      "kind": "panel",
+      "route": "/order/confirm?panel=pay",
+      "priority": "P0",
+      "title": "支付密码弹层(模拟)",
+      "evidence": [
+        "IMG_8746"
+      ],
+      "regions": [
+        "金额大字",
+        "绿色能量提示",
+        "支付渠道切换(储蓄卡/花呗/亲情卡)",
+        "6格密码框",
+        "数字键盘"
+      ],
+      "interactions": [
+        {
+          "element": "数字键",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "密码格填充;满6位→订单创建(状态待发货),清空购物车选中项,跳支付成功页",
+          "actionId": "pay.password.input",
+          "source": "IMG_8746",
+          "priority": "P0",
+          "judge": "orders 新增记录且状态正确,cart 选中项被移除",
+          "note": "模拟:任意6位即成功"
+        },
+        {
+          "element": "支付渠道",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "渠道选中切换",
+          "actionId": "pay.channel.select.option",
+          "source": "IMG_8746",
+          "priority": "P2"
+        },
+        {
+          "element": "X",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "关闭弹层,订单留在待付款",
+          "actionId": "pay.panel.close",
+          "source": "IMG_8746",
+          "priority": "P0",
+          "judge": "orders 新增待付款记录"
+        }
+      ],
+      "links": [
+        "order.paySuccess"
+      ]
+    },
+    {
+      "id": "order.paySuccess",
+      "kind": "page",
+      "route": "/order/success/:orderId",
+      "priority": "P1",
+      "title": "支付成功页",
+      "evidence": [
+        "inferred"
+      ],
+      "regions": [
+        "成功图标+金额",
+        "查看订单/返回首页按钮",
+        "推荐流"
+      ],
+      "interactions": [
+        {
+          "element": "查看订单",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.detail",
+          "transitionId": "paySuccess.order-open",
+          "source": "inferred",
+          "priority": "P1"
+        },
+        {
+          "element": "返回首页",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "home.feed",
+          "transitionId": "paySuccess.home-open",
+          "source": "inferred",
+          "priority": "P1"
+        }
+      ],
+      "links": [
+        "orders.detail",
+        "home.feed"
+      ],
+      "note": "未拍到(支付瞬间难截屏),整页 inferred,样式按支付宝成功页惯例"
+    },
+    {
+      "id": "orders.list",
+      "kind": "page",
+      "route": "/orders?tab=",
+      "priority": "P0",
+      "title": "我的订单",
+      "evidence": [
+        "IMG_8728",
+        "IMG_8730",
+        "IMG_8741",
+        "IMG_8742"
+      ],
+      "uiStates": [
+        {
+          "id": "tab.all|pending|shipped|receiving|review",
+          "desc": "状态 Tab:全部/待付款/待发货/待收货/(待)评价",
+          "evidence": [
+            "IMG_8728",
+            "IMG_8730"
+          ]
+        },
+        {
+          "id": "tab.refund",
+          "desc": "退款/售后 Tab:退款条目卡",
+          "evidence": [
+            "IMG_8741"
+          ]
+        },
+        {
+          "id": "empty",
+          "desc": "空态:插画+「您还没有相关的订单」+推荐流",
+          "evidence": [
+            "IMG_8728"
+          ]
+        },
+        {
+          "id": "confirmReceiptPanel",
+          "desc": "确认收货弹层(panel=confirmReceipt)",
+          "evidence": [
+            "IMG_8742"
+          ]
+        }
+      ],
+      "regions": [
+        "搜索订单框+AI助手/筛选/管理",
+        "业务 Tab:全部订单/购物/闪购/飞猪",
+        "状态 Tab",
+        "订单卡(店铺名/状态/商品图文/价格/数量/操作按钮组)"
+      ],
+      "interactions": [
+        {
+          "element": "状态 Tab",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "列表过滤(searchParam tab=)",
+          "actionId": "orders.tab.select.target",
+          "params": [
+            "tab"
+          ],
+          "source": "IMG_8730",
+          "priority": "P0"
+        },
+        {
+          "element": "订单卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.detail",
+          "transitionId": "orders.detail-open",
+          "params": [
+            "orderId"
+          ],
+          "source": "IMG_8730",
+          "priority": "P0"
+        },
+        {
+          "element": "确认收货",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开确认收货弹层",
+          "actionId": "orders.confirmReceipt.open",
+          "source": "IMG_8742",
+          "priority": "P0"
+        },
+        {
+          "element": "弹层-确认收货",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "订单状态→交易成功(待评价)",
+          "actionId": "orders.confirmReceipt.confirm",
+          "source": "IMG_8742",
+          "priority": "P0",
+          "judge": "order.status === 'completed'"
+        },
+        {
+          "element": "查看物流",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.logistics",
+          "transitionId": "orders.logistics-open",
+          "params": [
+            "orderId"
+          ],
+          "source": "IMG_8730",
+          "priority": "P1"
+        },
+        {
+          "element": "延长收货",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "自动确认时间+3天,toast",
+          "actionId": "orders.receipt.extend",
+          "source": "IMG_8730",
+          "priority": "P2"
+        },
+        {
+          "element": "退款条目-删除记录",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "refunds 移除该条",
+          "actionId": "orders.refund.deleteRecord",
+          "source": "IMG_8741",
+          "priority": "P2"
+        },
+        {
+          "element": "顶部搜索订单框",
+          "gesture": "type",
+          "effect": "state",
+          "actionId": "orders.search.input",
+          "stateChange": "按商品标题关键词过滤订单",
+          "source": "IMG_8728",
+          "priority": "P1"
+        },
+        {
+          "element": "AI助手入口",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:由消息Tab会话覆盖",
+          "source": "IMG_8728",
+          "priority": "wontfix"
+        },
+        {
+          "element": "筛选/管理图标",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:批量管理范围外",
+          "source": "IMG_8728",
+          "priority": "wontfix"
+        },
+        {
+          "element": "退款条目钱款去向/联系商家",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:信息性提示,toast 反馈",
+          "source": "IMG_8741",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "orders.detail",
+        "orders.logistics"
+      ]
+    },
+    {
+      "id": "orders.detail",
+      "kind": "page",
+      "route": "/orders/:orderId",
+      "priority": "P0",
+      "title": "订单详情",
+      "evidence": [
+        "IMG_8747",
+        "IMG_8737",
+        "IMG_8739",
+        "IMG_8740"
+      ],
+      "uiStates": [
+        {
+          "id": "pendingPayment",
+          "desc": "待付款:需付款金额+继续付款+支付倒计时",
+          "evidence": [
+            "IMG_8747"
+          ]
+        },
+        {
+          "id": "shipped",
+          "desc": "已发货:自动确认倒计时+延长收货/查看物流/确认收货",
+          "evidence": [
+            "IMG_8737"
+          ]
+        },
+        {
+          "id": "completed",
+          "desc": "交易成功:查看物流/加入购物车/再买一单",
+          "evidence": [
+            "IMG_8739"
+          ]
+        },
+        {
+          "id": "servicePanel",
+          "desc": "服务保障弹层(panel=service)",
+          "evidence": [
+            "IMG_8740"
+          ]
+        }
+      ],
+      "regions": [
+        "状态头(状态名+倒计时/说明)",
+        "物流摘要条",
+        "地址卡(号码保护标)",
+        "店铺+商品行(加入购物车/申请售后按钮)",
+        "赠品行",
+        "价格汇总(商品总价/优惠/运费/实付款)",
+        "订单信息(编号复制/支付方式/交易快照/各时间戳)",
+        "服务保障",
+        "底部操作栏(随状态变化)"
+      ],
+      "interactions": [
+        {
+          "element": "继续付款",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开支付密码弹层",
+          "actionId": "orderDetail.pay.open",
+          "source": "IMG_8747",
+          "priority": "P0"
+        },
+        {
+          "element": "申请售后",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "打开售后类型弹层(panel=refundType)",
+          "actionId": "orderDetail.refund.open",
+          "source": "IMG_8737",
+          "priority": "P0"
+        },
+        {
+          "element": "确认收货",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "确认收货弹层→状态流转",
+          "actionId": "orderDetail.receipt.confirm",
+          "source": "IMG_8737",
+          "priority": "P0"
+        },
+        {
+          "element": "查看物流",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.logistics",
+          "transitionId": "orders.logistics-open",
+          "source": "IMG_8737",
+          "priority": "P1"
+        },
+        {
+          "element": "订单编号-复制",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "写入 OS 剪贴板,toast",
+          "actionId": "orderDetail.orderNo.copy",
+          "source": "IMG_8738",
+          "priority": "P1",
+          "judge": "ClipboardService 内容=订单号"
+        },
+        {
+          "element": "再买一单",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "商品加入购物车并跳购物车",
+          "actionId": "orderDetail.order.buyAgain",
+          "source": "IMG_8739",
+          "priority": "P1"
+        },
+        {
+          "element": "服务保障-查看更多",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "服务保障弹层",
+          "actionId": "orderDetail.service.open",
+          "source": "IMG_8740",
+          "priority": "P2"
+        },
+        {
+          "element": "交易快照行",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:快照页范围外",
+          "source": "IMG_8738",
+          "priority": "wontfix"
+        },
+        {
+          "element": "待付款单地址修改",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:下单后改址链路本轮不做",
+          "source": "IMG_8747",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "order.payPanel",
+        "orders.refundTypePanel",
+        "orders.logistics",
+        "cart.main"
+      ]
+    },
+    {
+      "id": "orders.logistics",
+      "kind": "page",
+      "route": "/orders/:orderId/logistics",
+      "priority": "P1",
+      "title": "物流详情",
+      "evidence": [
+        "IMG_8738",
+        "qa:Q1"
+      ],
+      "regions": [
+        "顶部地图区(静态图)",
+        "状态+时间",
+        "物流节点时间轴(最新在上:已签收/派送中/运输中/已发货/已揽收)",
+        "送至地址",
+        "客服/包裹入口"
+      ],
+      "interactions": [
+        {
+          "element": "返回",
+          "gesture": "back",
+          "effect": "nav",
+          "target": "orders.detail",
+          "transitionId": "system.back",
+          "source": "IMG_8738",
+          "priority": "P1"
+        }
+      ],
+      "links": [],
+      "note": "时间轴结构经 qa:Q1 确认(地图顶部+最新在上);虚拟商品显示「无需物流」特例(IMG_8738)"
+    },
+    {
+      "id": "orders.refundTypePanel",
+      "kind": "panel",
+      "route": "/orders/:orderId?panel=refundType",
+      "priority": "P0",
+      "title": "选择售后类型弹层",
+      "evidence": [
+        "IMG_8743"
+      ],
+      "regions": [
+        "商品摘要卡(已签收标)",
+        "本单享退货宝条",
+        "类型单选:退货/退款、换货、补寄、价保",
+        "下一步按钮"
+      ],
+      "interactions": [
+        {
+          "element": "类型单选",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "refundType 选中",
+          "actionId": "refund.type.select.option",
+          "source": "IMG_8743",
+          "priority": "P0"
+        },
+        {
+          "element": "下一步",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.refundForm",
+          "transitionId": "refund.form-open",
+          "source": "IMG_8743",
+          "priority": "P0"
+        }
+      ],
+      "links": [
+        "orders.refundForm"
+      ]
+    },
+    {
+      "id": "orders.refundForm",
+      "kind": "page",
+      "route": "/orders/:orderId/refund",
+      "priority": "P0",
+      "title": "退款申请表单",
+      "evidence": [
+        "qa:Q2"
+      ],
+      "regions": [
+        "商品摘要",
+        "退款原因(列表选择,唯一必填)",
+        "退款金额(默认实付,只读展示)",
+        "提交按钮"
+      ],
+      "interactions": [
+        {
+          "element": "原因选择",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "reason 选中(必填)",
+          "actionId": "refund.reason.select.option",
+          "source": "qa:Q2",
+          "priority": "P0"
+        },
+        {
+          "element": "提交",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "refunds 新增(状态:处理中→模拟秒批为退款成功),订单移入退款/售后",
+          "actionId": "refund.form.submit",
+          "source": "qa:Q2",
+          "priority": "P0",
+          "judge": "refunds 含该订单且金额正确"
+        }
+      ],
+      "links": [
+        "orders.list"
+      ],
+      "note": "字段经 qa:Q2 确认:仅退款原因必填;页面布局样式仍为 inferred"
+    },
+    {
+      "id": "orders.reviewCenter",
+      "kind": "page",
+      "route": "/review-center",
+      "priority": "P1",
+      "title": "评价中心",
+      "evidence": [
+        "IMG_8729"
+      ],
+      "regions": [
+        "评价/问答 Tab",
+        "数据条(被浏览/被点赞/被评论)",
+        "状态 Tab:待评价/可追评/已评价",
+        "待评价卡(商品+去评价按钮)"
+      ],
+      "interactions": [
+        {
+          "element": "去评价",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.reviewWrite",
+          "transitionId": "reviewCenter.write-open",
+          "params": [
+            "orderId"
+          ],
+          "source": "IMG_8729",
+          "priority": "P1"
+        },
+        {
+          "element": "状态Tab(待评价/可追评/已评价)",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "reviewCenter.tab.select.target",
+          "stateChange": "切换列表(已评价读 myReviews)",
+          "source": "IMG_8729",
+          "priority": "P1"
+        },
+        {
+          "element": "问答Tab/差中好评快捷",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:问答模块范围外(点击有 toast 反馈)",
+          "source": "IMG_8729",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "orders.reviewWrite"
+      ]
+    },
+    {
+      "id": "orders.reviewWrite",
+      "kind": "page",
+      "route": "/review/write/:orderId",
+      "priority": "P1",
+      "title": "评价填写",
+      "evidence": [
+        "IMG_8745"
+      ],
+      "regions": [
+        "商品摘要+规格",
+        "描述相符标签区(猜你想说 chips)",
+        "问答卡(质量咋样?很好/不好)",
+        "文字输入(还差15字+1图提示)",
+        "图/视频上传",
+        "公开开关",
+        "发布按钮"
+      ],
+      "interactions": [
+        {
+          "element": "标签 chip",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "文字框追加标签词",
+          "actionId": "review.tag.append",
+          "source": "IMG_8745",
+          "priority": "P2"
+        },
+        {
+          "element": "发布",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "reviews 新增,订单移入已评价",
+          "actionId": "review.form.submit",
+          "source": "IMG_8745",
+          "priority": "P1",
+          "judge": "reviews 含该订单评价文本"
+        },
+        {
+          "element": "图/视频上传",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:依赖相册 OS API",
+          "source": "IMG_8745",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "orders.reviewCenter"
+      ]
+    },
+    {
+      "id": "mine.main",
+      "kind": "page",
+      "route": "/me",
+      "priority": "P0",
+      "title": "我的淘宝",
+      "evidence": [
+        "IMG_8727",
+        "IMG_8732"
+      ],
+      "uiStates": [
+        {
+          "id": "expanded",
+          "desc": "默认全景",
+          "evidence": [
+            "IMG_8727"
+          ]
+        },
+        {
+          "id": "scrolled",
+          "desc": "下滑收起态+猜你喜欢/我的收藏/好友动态切换",
+          "evidence": [
+            "IMG_8732"
+          ]
+        }
+      ],
+      "regions": [
+        "头部(头像/昵称/会员等级/88VIP)",
+        "地址/官方客服/设置入口行",
+        "省钱卡片",
+        "资产四格(红包/优惠券/天猫积分/充值金)",
+        "我的订单五入口(待付款/待发货/待收货/待评价/退款售后,带角标)",
+        "快递/收藏/关注店铺/足迹四格",
+        "领券中心",
+        "应用宫格(芭芭农场等,wontfix)",
+        "猜你喜欢瀑布流"
+      ],
+      "interactions": [
+        {
+          "element": "我的订单-全部",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.list",
+          "transitionId": "mine.orders-open",
+          "source": "IMG_8727",
+          "priority": "P0"
+        },
+        {
+          "element": "订单状态入口",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.list",
+          "transitionId": "mine.orders-open",
+          "params": [
+            "tab"
+          ],
+          "source": "IMG_8727",
+          "priority": "P0"
+        },
+        {
+          "element": "待评价入口",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.reviewCenter",
+          "transitionId": "mine.reviewCenter-open",
+          "source": "IMG_8729",
+          "priority": "P1"
+        },
+        {
+          "element": "设置",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "settings.main",
+          "transitionId": "mine.settings-open",
+          "source": "IMG_8736",
+          "priority": "P0"
+        },
+        {
+          "element": "收藏格",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "mine.favorites",
+          "transitionId": "mine.favorites-open",
+          "source": "IMG_8748",
+          "priority": "P1"
+        },
+        {
+          "element": "足迹格",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "mine.footprints",
+          "transitionId": "mine.footprints-open",
+          "source": "IMG_8749",
+          "priority": "P1"
+        },
+        {
+          "element": "优惠券格",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "mine.coupons",
+          "transitionId": "mine.coupons-open",
+          "source": "IMG_8731",
+          "priority": "P1"
+        },
+        {
+          "element": "地址入口",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "address.list",
+          "transitionId": "mine.address-open",
+          "source": "IMG_8733",
+          "priority": "P0"
+        },
+        {
+          "element": "官方客服",
+          "gesture": "tap",
+          "effect": "nav",
+          "transitionId": "message.chat-open",
+          "target": "message.chat(AI助手)",
+          "source": "IMG_8727",
+          "priority": "P1",
+          "params": [
+            "chatId"
+          ]
+        },
+        {
+          "element": "头像/昵称区",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:个人资料页范围外",
+          "source": "IMG_8727",
+          "priority": "wontfix"
+        },
+        {
+          "element": "会员中心卡/88VIP",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:会员体系范围外",
+          "source": "IMG_8727",
+          "priority": "wontfix"
+        },
+        {
+          "element": "天猫积分/充值金格",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:资产子页范围外",
+          "source": "IMG_8727",
+          "priority": "wontfix"
+        },
+        {
+          "element": "应用宫格(小游戏)",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:范围外(scope.wontfix)",
+          "source": "IMG_8727",
+          "priority": "wontfix"
+        },
+        {
+          "element": "领券中心券卡「领取」",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "mine.couponCenter.claim",
+          "stateChange": "coupons+1(按标题幂等),按钮变已领取",
+          "source": "IMG_8727",
+          "priority": "P1",
+          "judge": "coupons 含该标题券"
+        },
+        {
+          "element": "快递格",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "orders.list(tab=shipped)",
+          "transitionId": "mine.orders-open",
+          "params": [
+            "tab"
+          ],
+          "source": "IMG_8727",
+          "priority": "P1"
+        },
+        {
+          "element": "关注店铺格",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "mine.followShops",
+          "transitionId": "mine.followShops-open",
+          "source": "IMG_8727",
+          "priority": "P1"
+        }
+      ],
+      "links": [
+        "orders.list",
+        "orders.reviewCenter",
+        "settings.main",
+        "mine.favorites",
+        "mine.footprints",
+        "mine.coupons",
+        "address.list"
+      ]
+    },
+    {
+      "id": "mine.coupons",
+      "kind": "page",
+      "route": "/me/coupons",
+      "priority": "P1",
+      "title": "我的权益(券)",
+      "evidence": [
+        "IMG_8731"
+      ],
+      "regions": [
+        "顶部资产 Tab:券/红包/卡/充值金/店铺权益",
+        "分类筛选:全部/购物/闪购/外卖/飞猪/历史记录",
+        "券列表(面额/门槛/有效期/使用按钮)"
+      ],
+      "interactions": [
+        {
+          "element": "分类 Tab",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "券列表过滤",
+          "actionId": "coupons.filter.select.scope",
+          "source": "IMG_8731",
+          "priority": "P1"
+        },
+        {
+          "element": "使用按钮",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "search.result",
+          "transitionId": "coupons.use-open",
+          "source": "qa:Q8",
+          "priority": "P2",
+          "note": "qa:Q8 确认:跳对应活动/搜索结果页"
+        },
+        {
+          "element": "资产Tab(红包/卡/充值金)",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:静态展示",
+          "source": "IMG_8731",
+          "priority": "wontfix"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "mine.favorites",
+      "kind": "page",
+      "route": "/me/favorites",
+      "priority": "P1",
+      "title": "我的收藏",
+      "evidence": [
+        "IMG_8748"
+      ],
+      "regions": [
+        "业务 Tab:全部/购物/闪购/飞猪",
+        "筛选行:有降价/宝贝分类/宝贝状态",
+        "收藏卡(降价提醒/找相似按钮,收藏后降提示)",
+        "为你推荐流"
+      ],
+      "interactions": [
+        {
+          "element": "收藏卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "favorites.item-open",
+          "params": [
+            "itemId"
+          ],
+          "source": "IMG_8748",
+          "priority": "P1"
+        },
+        {
+          "element": "收藏卡长按",
+          "gesture": "long-press",
+          "effect": "state",
+          "stateChange": "弹出操作菜单(含取消收藏)",
+          "actionId": "favorites.item.menu.open",
+          "source": "qa:Q9",
+          "priority": "P1"
+        },
+        {
+          "element": "收藏卡左滑",
+          "gesture": "swipe-left",
+          "effect": "state",
+          "stateChange": "露出操作按钮(含取消收藏)——与长按等效",
+          "actionId": "favorites.item.swipeActions",
+          "source": "qa:Q9",
+          "priority": "P2"
+        },
+        {
+          "element": "取消收藏(菜单/左滑内)",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "favorites 移除该项",
+          "actionId": "favorites.item.remove",
+          "source": "qa:Q9",
+          "priority": "P1",
+          "judge": "favorites 不含该项"
+        },
+        {
+          "element": "管理按钮",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "favorites.manage.toggle",
+          "stateChange": "编辑态:卡片出现取消收藏按钮",
+          "source": "IMG_8748",
+          "priority": "P1"
+        },
+        {
+          "element": "降价提醒chip",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "favorites.priceAlert.set",
+          "stateChange": "priceAlerts+=itemId",
+          "source": "IMG_8748",
+          "priority": "P2",
+          "judge": "priceAlerts 含 itemId"
+        },
+        {
+          "element": "找相似",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "已按铁律③从 UI 移除(做错不如不做)",
+          "source": "IMG_8748",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "detail.main"
+      ]
+    },
+    {
+      "id": "mine.footprints",
+      "kind": "page",
+      "route": "/me/footprints",
+      "priority": "P1",
+      "title": "我的足迹",
+      "evidence": [
+        "IMG_8749"
+      ],
+      "regions": [
+        "类型 Tab:宝贝/店铺/直播/图文/视频",
+        "筛选浏览时间",
+        "按日期分组(今天/昨天/具体日期)的三列宫格"
+      ],
+      "interactions": [
+        {
+          "element": "足迹卡",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "detail.main",
+          "transitionId": "footprints.item-open",
+          "params": [
+            "itemId"
+          ],
+          "source": "IMG_8749",
+          "priority": "P1"
+        },
+        {
+          "element": "管理/筛选/类型Tab",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:批量与筛选范围外",
+          "source": "IMG_8749",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "detail.main"
+      ]
+    },
+    {
+      "id": "address.list",
+      "kind": "page",
+      "route": "/me/address?mode=manage|select",
+      "priority": "P0",
+      "title": "收货地址",
+      "evidence": [
+        "IMG_8733",
+        "qa:Q10",
+        "qa:Q11"
+      ],
+      "uiStates": [
+        {
+          "id": "view",
+          "desc": "默认浏览/选择",
+          "evidence": [
+            "IMG_8733"
+          ]
+        },
+        {
+          "id": "manage",
+          "desc": "管理模式:每条地址左下角出现「默认地址」勾选框",
+          "evidence": [
+            "qa:Q11"
+          ]
+        }
+      ],
+      "regions": [
+        "搜索/管理/新增地址",
+        "地址行(地区灰字/详细地址/姓名+脱敏手机/默认及家、学校标签/编辑笔)"
+      ],
+      "interactions": [
+        {
+          "element": "新增地址",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "address.edit",
+          "transitionId": "address.new-open",
+          "source": "IMG_8733",
+          "priority": "P0"
+        },
+        {
+          "element": "编辑笔",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "address.edit",
+          "transitionId": "address.edit-open",
+          "params": [
+            "addressId"
+          ],
+          "source": "IMG_8733",
+          "priority": "P0"
+        },
+        {
+          "element": "管理",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "进入/退出管理模式",
+          "actionId": "address.manage.toggle",
+          "source": "qa:Q11",
+          "priority": "P0"
+        },
+        {
+          "element": "管理态-默认地址勾选框",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "isDefault 切换(全局唯一)",
+          "actionId": "address.default.set",
+          "source": "qa:Q11",
+          "priority": "P0",
+          "judge": "唯一 isDefault"
+        },
+        {
+          "element": "地址行(select 模式)",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "弹确认对话框",
+          "actionId": "address.select.confirmDialog.open",
+          "source": "qa:Q10",
+          "priority": "P0"
+        },
+        {
+          "element": "确认对话框-确定",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "order.confirm",
+          "transitionId": "address.select.confirm",
+          "source": "qa:Q10",
+          "priority": "P0",
+          "judge": "order.confirm 地址卡更新"
+        },
+        {
+          "element": "顶栏搜索图标",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:地址条数少,搜索价值低",
+          "source": "IMG_8733",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "address.edit",
+        "order.confirm"
+      ]
+    },
+    {
+      "id": "address.edit",
+      "kind": "page",
+      "route": "/me/address/edit/:addressId?",
+      "priority": "P0",
+      "title": "新增/编辑地址",
+      "evidence": [
+        "IMG_8734",
+        "IMG_8735"
+      ],
+      "regions": [
+        "顶部地图定位卡(附近地点+使用按钮)",
+        "搜索地址",
+        "表单:所在地区(选择器)/详细地址与门牌号(导入已有)/收件人/+86手机号",
+        "地址标签:家/公司/学校/父母/朋友/自定义",
+        "(编辑态)设为默认/删除",
+        "保存地址按钮"
+      ],
+      "interactions": [
+        {
+          "element": "所在地区",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "省市区选择器弹层",
+          "actionId": "address.region.open",
+          "source": "IMG_8734",
+          "priority": "P0"
+        },
+        {
+          "element": "标签 chip",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "tag 单选",
+          "actionId": "address.tag.select.option",
+          "source": "IMG_8734",
+          "priority": "P1"
+        },
+        {
+          "element": "保存地址",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "address.list",
+          "transitionId": "address.save",
+          "source": "IMG_8734",
+          "priority": "P0",
+          "judge": "addresses 新增/更新且字段正确"
+        },
+        {
+          "element": "定位卡「使用」",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "address.locate.use",
+          "stateChange": "采用定位地址填充表单",
+          "source": "IMG_8734",
+          "priority": "P2"
+        },
+        {
+          "element": "导入已有地址",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:导入语义与编辑重复",
+          "source": "IMG_8734",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "address.list"
+      ]
+    },
+    {
+      "id": "message.list",
+      "kind": "page",
+      "route": "/messages",
+      "priority": "P0",
+      "title": "消息",
+      "evidence": [
+        "IMG_8716"
+      ],
+      "uiStates": [
+        {
+          "id": "base",
+          "desc": "会话列表",
+          "evidence": [
+            "IMG_8716"
+          ]
+        },
+        {
+          "id": "plusMenu",
+          "desc": "右上+菜单:发起群聊/添加好友/会话批量删除/营销消息管理/消息设置",
+          "evidence": [
+            "IMG_8716"
+          ]
+        }
+      ],
+      "regions": [
+        "标题(消息(n))+清除未读",
+        "系统聚合行(交易物流/售后保障/活动优惠/服务提醒)",
+        "店铺会话行(头像/名称/摘要/时间/未读角标)"
+      ],
+      "interactions": [
+        {
+          "element": "店铺会话行",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.chat",
+          "transitionId": "message.chat-open",
+          "params": [
+            "chatId"
+          ],
+          "source": "IMG_8744",
+          "priority": "P0"
+        },
+        {
+          "element": "活动优惠行",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.activity",
+          "transitionId": "message.activity-open",
+          "source": "IMG_8718",
+          "priority": "P2"
+        },
+        {
+          "element": "搜索图标",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.search",
+          "transitionId": "message.search-open",
+          "source": "IMG_8714",
+          "priority": "P2"
+        },
+        {
+          "element": "+菜单-消息设置",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.settings",
+          "transitionId": "message.settings-open",
+          "source": "IMG_8716",
+          "priority": "P2"
+        },
+        {
+          "element": "+菜单-添加好友",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "message.contacts",
+          "transitionId": "message.contacts-open",
+          "source": "IMG_8715",
+          "priority": "P2"
+        },
+        {
+          "element": "会话行左滑",
+          "gesture": "swipe-left",
+          "effect": "state",
+          "stateChange": "露出按钮组:设置/置顶/删除",
+          "actionId": "message.item.swipeActions",
+          "source": "qa:Q12",
+          "priority": "P2"
+        },
+        {
+          "element": "左滑-置顶",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "会话 isSticky 切换,列表重排",
+          "actionId": "message.item.sticky.toggle",
+          "source": "qa:Q12",
+          "priority": "P2"
+        },
+        {
+          "element": "左滑-删除",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "会话从列表移除",
+          "actionId": "message.item.delete",
+          "source": "qa:Q12",
+          "priority": "P2"
+        },
+        {
+          "element": "清除未读",
+          "gesture": "tap",
+          "effect": "state",
+          "actionId": "message.unread.clearAll",
+          "stateChange": "全部会话未读清零",
+          "source": "IMG_8716",
+          "priority": "P1"
+        },
+        {
+          "element": "+菜单发起群聊/批量删除/营销管理",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:群聊与批量管理范围外",
+          "source": "IMG_8716",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "message.chat",
+        "message.activity",
+        "message.search",
+        "message.settings",
+        "message.contacts",
+        "message.aiChat"
+      ]
+    },
+    {
+      "id": "message.chat",
+      "kind": "page",
+      "route": "/messages/chat/:chatId",
+      "priority": "P0",
+      "title": "店铺客服会话",
+      "evidence": [
+        "IMG_8744"
+      ],
+      "regions": [
+        "店铺名+评分头部",
+        "消息流:机器人地址确认卡(修改地址/确认)、文字气泡、商品卡",
+        "「你可能想咨询该订单」浮卡(商品+发送)",
+        "输入框+语音/表情/+"
+      ],
+      "interactions": [
+        {
+          "element": "输入+发送",
+          "gesture": "type+tap",
+          "effect": "state",
+          "stateChange": "chat.messages 新增用户消息;机器人回复脚本化",
+          "actionId": "chat.message.send",
+          "source": "IMG_8744",
+          "priority": "P0",
+          "judge": "last_message.sender==='me'"
+        },
+        {
+          "element": "地址卡-确认",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "卡片置灰+回执消息",
+          "actionId": "chat.addressCard.confirm",
+          "source": "IMG_8744",
+          "priority": "P1"
+        },
+        {
+          "element": "商品浮卡-发送",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "消息流新增商品卡消息",
+          "actionId": "chat.itemCard.send",
+          "source": "IMG_8744",
+          "priority": "P1"
+        },
+        {
+          "element": "地址卡修改地址",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:会话内改址链路本轮不做",
+          "source": "IMG_8744",
+          "priority": "wontfix"
+        },
+        {
+          "element": "语音/表情/+面板",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:多媒体输入范围外",
+          "source": "IMG_8744",
+          "priority": "wontfix"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "message.aiChat",
+      "kind": "page",
+      "route": "/messages/qianwen",
+      "priority": "P2",
+      "title": "千问 AI 购物助手",
+      "evidence": [
+        "IMG_8713"
+      ],
+      "regions": [
+        "标题(千问)",
+        "AI 消息气泡",
+        "订单服务/消息助手快捷",
+        "输入框"
+      ],
+      "interactions": [
+        {
+          "element": "输入+发送",
+          "gesture": "type+tap",
+          "effect": "state",
+          "stateChange": "脚本化固定回复(不接真模型)",
+          "actionId": "aiChat.message.send",
+          "source": "IMG_8713",
+          "priority": "P2"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "message.activity",
+      "kind": "page",
+      "route": "/messages/activity",
+      "priority": "P2",
+      "title": "活动优惠聚合",
+      "evidence": [
+        "IMG_8718"
+      ],
+      "regions": [
+        "来源分组卡片流(限时优惠/淘金币/搜索比价)"
+      ],
+      "interactions": [],
+      "links": []
+    },
+    {
+      "id": "message.search",
+      "kind": "page",
+      "route": "/messages/search",
+      "priority": "P2",
+      "title": "搜索聊天记录",
+      "evidence": [
+        "IMG_8714"
+      ],
+      "regions": [
+        "搜索框",
+        "分类宫格:联系人/群聊/聊天记录/店铺/聊天宝贝/消息号/全部商品"
+      ],
+      "interactions": [
+        {
+          "element": "搜索框",
+          "gesture": "type",
+          "effect": "state",
+          "stateChange": "会话内容过滤(轻实现)",
+          "actionId": "messageSearch.query.input",
+          "source": "IMG_8714",
+          "priority": "P2"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "message.contacts",
+      "kind": "page",
+      "route": "/messages/contacts",
+      "priority": "P2",
+      "title": "通讯录",
+      "evidence": [
+        "IMG_8715"
+      ],
+      "regions": [
+        "亲情号/我的群聊入口",
+        "新的好友",
+        "我的好友(空态:插画+去添加)"
+      ],
+      "interactions": [],
+      "links": []
+    },
+    {
+      "id": "message.settings",
+      "kind": "page",
+      "route": "/messages/settings",
+      "priority": "P2",
+      "title": "消息设置",
+      "evidence": [
+        "IMG_8717"
+      ],
+      "regions": [
+        "系统通知提示条",
+        "平台消息分类(接收>)",
+        "聊天消息(店铺客服/淘宝好友)"
+      ],
+      "interactions": [
+        {
+          "element": "分类行",
+          "gesture": "tap",
+          "effect": "state",
+          "stateChange": "接收偏好切换(轻实现)",
+          "actionId": "messageSettings.pref.toggle",
+          "source": "IMG_8717",
+          "priority": "P2"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "settings.main",
+      "kind": "page",
+      "route": "/settings",
+      "priority": "P1",
+      "title": "设置",
+      "evidence": [
+        "IMG_8736"
+      ],
+      "regions": [
+        "账号与安全组:收货地址/账号与安全/支付设置/国家与地区",
+        "功能组:通用设置/消息通知/隐私设置/模式切换/个性皮肤/图标切换",
+        "关于组:商家入驻/帮助与反馈",
+        "底部:切换账号/退出登录"
+      ],
+      "interactions": [
+        {
+          "element": "收货地址",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "address.list",
+          "transitionId": "settings.address-open",
+          "source": "IMG_8736",
+          "priority": "P0"
+        },
+        {
+          "element": "其余设置行",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "P2 stub 页或 wontfix",
+          "source": "IMG_8736",
+          "priority": "P2"
+        },
+        {
+          "element": "退出登录",
+          "gesture": "tap",
+          "effect": "none",
+          "stateChange": "wontfix:无登录体系",
+          "source": "IMG_8736",
+          "priority": "wontfix"
+        }
+      ],
+      "links": [
+        "address.list"
+      ]
+    },
+    {
+      "id": "mine.followShops",
+      "kind": "page",
+      "route": "/me/shops",
+      "priority": "P1",
+      "title": "关注店铺",
+      "evidence": [
+        "inferred"
+      ],
+      "regions": [
+        "店铺行列表(logo/名称/评分/粉丝)",
+        "空态"
+      ],
+      "interactions": [
+        {
+          "element": "店铺行",
+          "gesture": "tap",
+          "effect": "nav",
+          "target": "shop.home",
+          "transitionId": "followShops.shop-open",
+          "params": [
+            "shopId"
+          ],
+          "source": "inferred",
+          "priority": "P1",
+          "note": "迭代#3 铁律②补齐;页面布局 inferred(真实淘宝该页未采集)"
+        }
+      ],
+      "links": [
+        "shop.home"
+      ]
+    }
+  ]
+}

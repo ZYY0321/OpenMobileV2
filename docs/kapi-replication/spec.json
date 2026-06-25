@@ -1,0 +1,597 @@
+{
+  "app": "kapi",
+  "specVersion": "1.1.0",
+  "changelog": "0.9.0: Stage1+补拍 完成首版草稿。证据=52原图(IMG_9139-9190)+15补拍(IMG_9191-9205)。用户决策:抽屉无截图入口直接移除;长按明细=无反应(Q6=B) | 1.0.0: Gate2 人工审阅通过(133对/6错/0漏),冻结。6错均为「弹层非整页」澄清:①语音波形→新增独立 record.voice 弹层(白屏+按住说话,≠手动记账);②更多分类=当前弹层上拉全屏(record.category 即该态);③日期/账本/账户/优惠胶囊=底部弹层(目标已 kind=sheet,仅审阅措辞像页面)。record.voice 为审阅新增节点,留 Gate4 模拟器实测验收。 | 1.1.0: Gate4 人工走查回写。①补 v1.0.0 遗漏的 search.landing→search.result transition(search.query.submit)。②F3:bill.detail 实付金额可改→新增 bill.amountEdit 弹层(复用数字键盘)+ billDetail.amount.open transition。③F4:首页月预算剩余→新增 home.budget.open transition 跳 budget.manage。④F5:stats 自定义日期裸输入→新增 stats.rangePick 弹层(日历选区间)+ stats.customRange.open transition,废 stats.customRange.input.value。⑤F6:profile 性别从自由输入拆出 profile.genderPick 弹层(男/女/保密 select)+ profile.gender.open transition。⑥F7:抽屉打卡日历格 drawer.stats.noop→drawer.checkin.open transition,与预算管理同跳 budget.manage(同组一致)。F1/F2(stats 周期换数据/翻页)、F8-F11 为实现/样式修复,不涉 spec 语义。",
+  "frozen": true,
+  "viewport": { "w": 360, "h": 800 },
+  "evidenceRoot": "kapi_images/iPhone18,1的相册/最近项目/2026-06/",
+  "sourceLegend": {
+    "IMG_xxxx": "真实截图证据(9139-9190原批/9191-9205补拍)",
+    "qa:Qn": "01-questions.md 第 n 题人工回答",
+    "inferred": "AI 按记账 App 惯例外推,审计时高亮"
+  },
+  "scope": {
+    "targetPageCount": "约30",
+    "note": "卡皮记账实际功能比 kickoff 预估(≤20)丰富:统计4周期/分类下钻/识别规则/资产多账户类型/账本个人+共享。记为管线新坑:记账品类节点数下限上调至~30。",
+    "wontfix": [
+      { "feature": "攒钱计划/小组件/标签管理独立页/导入导出/自动记账页/定时记账/填问卷/活动·提现", "reason": "用户判定:无截图=无用,直接从侧拉抽屉移除入口(非占位 toast)" },
+      { "feature": "微信绑定/退出登录/真实登录态", "reason": "profile.about 展示但不实现账号体系;退出登录置灰" },
+      { "feature": "真实语音识别/相机OCR/AI大模型真回复", "reason": "语音记账、拍照记账、胖咪回复用预设/mock 文本替代" },
+      { "feature": "账单备注图片真实上传", "reason": "展示已有缩略图,添加图片落占位" }
+    ]
+  },
+  "chrome": [
+    {
+      "id": "chrome.recordBar",
+      "kind": "component",
+      "priority": "P0",
+      "evidence": ["IMG_9139", "IMG_9169"],
+      "desc": "首页常驻底部记一笔条:搜索图标 + 「点击这里记一笔」输入占位 + 语音波形图标;上方可展开功能抽屉(相册/拍照/账单导入)",
+      "interactions": [
+        { "element": "点击这里记一笔(输入占位)", "gesture": "tap", "effect": "nav", "target": "record.input", "transitionId": "recordBar.record.open", "source": "qa:Q1", "priority": "P0" },
+        { "element": "搜索图标", "gesture": "tap", "effect": "nav", "target": "search.landing", "transitionId": "recordBar.search.open", "source": "IMG_9169", "priority": "P1" },
+        { "element": "语音波形图标", "gesture": "tap", "effect": "nav", "target": "record.voice", "transitionId": "recordBar.voice.open", "source": "qa:审阅修正(独立白屏+按住说话弹层,≠手动记账)", "priority": "P2" },
+        { "element": "展开功能抽屉(相册/拍照/账单导入)", "gesture": "tap", "effect": "none", "actionId": "recordBar.quickEntry.noop", "source": "IMG_9169", "priority": "P2", "note": "铁律①:落「该功能暂未开放」反馈" }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "home.feed",
+      "kind": "page",
+      "route": "/",
+      "priority": "P0",
+      "title": "首页/记录",
+      "evidence": ["IMG_9139", "IMG_9156", "IMG_9162", "IMG_9165", "IMG_9205"],
+      "uiStates": [
+        { "id": "budgetView", "desc": "顶部卡=月预算剩余(环形今日可用)", "priority": "P0", "evidence": ["IMG_9139"] },
+        { "id": "incomeExpenseView", "desc": "顶部卡=月支出/收入/结余(点收支按钮切换)", "priority": "P1", "evidence": ["IMG_9205"] }
+      ],
+      "regions": ["顶栏(三横线/记录·AI助手Tab/搜索/账本选择/收支切换)", "月预算卡(眼睛/统计标签/进度条/资产管理+)", "AI猫咪今日总结卡(赞踩刷新/问问胖咪)", "记录明细列表", "底部记一笔条(chrome)"],
+      "interactions": [
+        { "element": "三横线菜单", "gesture": "tap", "effect": "nav", "target": "more.drawer", "transitionId": "home.drawer.open", "source": "qa:Q12", "priority": "P0" },
+        { "element": "AI助手 Tab", "gesture": "tap", "effect": "nav", "target": "ai.chat", "transitionId": "home.ai.open", "source": "IMG_9161", "priority": "P0" },
+        { "element": "搜索图标", "gesture": "tap", "effect": "nav", "target": "search.landing", "transitionId": "home.search.open", "source": "IMG_9141", "priority": "P1" },
+        { "element": "账本选择(总账本▾)", "gesture": "tap", "effect": "nav", "target": "ledger.switch", "transitionId": "home.ledger.open", "source": "IMG_9156", "priority": "P0" },
+        { "element": "收支/预算 切换按钮", "gesture": "tap", "effect": "state", "stateChange": "顶部卡在 budgetView/incomeExpenseView 间切换", "actionId": "home.topCard.toggle.view", "source": "IMG_9205", "priority": "P1" },
+        { "element": "预算卡 眼睛图标", "gesture": "tap", "effect": "state", "stateChange": "隐藏/显示金额", "actionId": "home.amount.toggle.visible", "source": "IMG_9156", "priority": "P2" },
+        { "element": "预算卡 统计标签", "gesture": "tap", "effect": "nav", "target": "stats.overview", "transitionId": "home.stats.open", "source": "qa:Q11", "priority": "P1" },
+        { "element": "月预算剩余 数字块", "gesture": "tap", "effect": "nav", "target": "budget.manage", "transitionId": "home.budget.open", "source": "gate4:F4(月预算剩余应跳预算管理)", "priority": "P0", "note": "眼睛图标 stopPropagation 不触发本跳转" },
+        { "element": "资产管理 +", "gesture": "tap", "effect": "nav", "target": "asset.main", "transitionId": "home.asset.open", "source": "IMG_9139", "priority": "P1" },
+        { "element": "AI总结卡 问问胖咪", "gesture": "tap", "effect": "nav", "target": "ai.chat", "transitionId": "home.aiSummary.open", "source": "IMG_9156", "priority": "P1" },
+        { "element": "AI总结卡 赞/踩/刷新", "gesture": "tap", "effect": "state", "stateChange": "标记反馈/重新生成总结文本", "actionId": "home.aiSummary.feedback.react", "source": "IMG_9156", "priority": "P2" },
+        { "element": "记录明细 标题/展开箭头", "gesture": "tap", "effect": "nav", "target": "calendar.month", "transitionId": "home.allList.open", "source": "inferred:记录明细→全部列表日历视图", "priority": "P1" },
+        { "element": "记录明细 导出/分享图标", "gesture": "tap", "effect": "nav", "target": "bill.share", "transitionId": "home.share.open", "source": "IMG_9162", "priority": "P2" },
+        { "element": "明细账单行", "gesture": "tap", "effect": "nav", "target": "bill.detail", "transitionId": "home.bill.open", "source": "qa:Q5", "priority": "P0" },
+        { "element": "明细账单行", "gesture": "longpress", "effect": "none", "actionId": "home.bill.longpress.noop", "source": "qa:Q6", "priority": "P2", "note": "用户确认长按无反应;不做菜单" }
+      ],
+      "links": { "children": ["record.input", "ai.chat", "more.drawer", "calendar.month", "stats.overview", "bill.detail", "ledger.switch", "asset.main", "budget.manage"], "siblings": [] }
+    },
+    {
+      "id": "ai.chat",
+      "kind": "page",
+      "route": "/ai",
+      "priority": "P0",
+      "title": "AI助手(胖咪)",
+      "evidence": ["IMG_9161", "IMG_9203", "IMG_9204"],
+      "regions": ["顶栏(记录·AI助手Tab/搜索)", "对话流(用户气泡/AI回复/内嵌日历卡)", "回复操作(复制/刷新/赞踩)", "底部输入框(灯泡/魔棒/语音/发送)"],
+      "interactions": [
+        { "element": "记录 Tab", "gesture": "tap", "effect": "nav", "target": "home.feed", "transitionId": "ai.home.open", "source": "IMG_9161", "priority": "P0" },
+        { "element": "输入框发送", "gesture": "tap", "effect": "state", "stateChange": "追加用户气泡+预设AI回复", "actionId": "ai.message.submit.send", "source": "IMG_9161", "priority": "P0" },
+        { "element": "灯泡图标(消费分析和建议)", "gesture": "tap", "effect": "state", "stateChange": "弹出分析类预设提示词浮层(复盘昨日/本周/6月账单)", "actionId": "ai.suggest.toggle.analysis", "source": "IMG_9203", "priority": "P1" },
+        { "element": "魔棒图标(趣味测试)", "gesture": "tap", "effect": "state", "stateChange": "弹出趣味类预设提示词浮层(消费MBTI/消费性格/今日手账)", "actionId": "ai.suggest.toggle.fun", "source": "IMG_9204", "priority": "P1", "note": "灯泡↔分析/魔棒↔趣味为推断对应,Gate4实测可校" },
+        { "element": "预设提示词气泡", "gesture": "tap", "effect": "state", "stateChange": "以该气泡文案发起对话", "actionId": "ai.suggest.submit.pick", "source": "IMG_9203", "priority": "P1" },
+        { "element": "回复 复制/刷新/赞踩", "gesture": "tap", "effect": "state", "stateChange": "复制文本/重生成/标记反馈", "actionId": "ai.reply.feedback.react", "source": "IMG_9161", "priority": "P2" },
+        { "element": "语音图标", "gesture": "tap", "effect": "none", "actionId": "ai.voice.input.noop", "source": "inferred:语音输入", "priority": "P2", "note": "铁律①反馈" }
+      ],
+      "links": { "children": [], "siblings": ["home.feed"] }
+    },
+    {
+      "id": "record.input",
+      "kind": "sheet",
+      "priority": "P0",
+      "title": "记账输入弹层",
+      "evidence": ["IMG_9166", "IMG_9167", "IMG_9168", "IMG_9191", "IMG_9193"],
+      "uiStates": [
+        { "id": "manual.expense", "desc": "手动·支出:分类图标行+胶囊(日期/账本/账户/优惠)+金额+内置数字键盘", "priority": "P0", "evidence": ["IMG_9167"] },
+        { "id": "manual.income", "desc": "手动·收入:收入分类", "priority": "P1", "evidence": ["IMG_9146"] },
+        { "id": "manual.transfer", "desc": "手动·转账:扣款账户/入款账户+互换", "priority": "P1", "evidence": ["IMG_9168"] },
+        { "id": "ai", "desc": "AI记录:一句话输入+相册/相机", "priority": "P1", "evidence": ["IMG_9166"] }
+      ],
+      "regions": ["手动记账/AI记录 Tab", "支出/收入/转账 子Tab", "分类图标行+更多分类", "属性胶囊(日期/账本/账户/优惠)", "金额显示", "备注+相册/相机", "内置数字键盘(含+−)", "再记/完成"],
+      "interactions": [
+        { "element": "手动记账/AI记录 Tab", "gesture": "tap", "effect": "state", "stateChange": "切换 manual.* / ai 态", "actionId": "record.mode.select.tab", "source": "IMG_9166", "priority": "P0" },
+        { "element": "支出/收入/转账 子Tab", "gesture": "tap", "effect": "state", "stateChange": "切换 expense/income/transfer", "actionId": "record.type.select.tab", "source": "IMG_9167", "priority": "P0" },
+        { "element": "分类图标 / 更多分类", "gesture": "tap", "effect": "nav", "target": "record.category", "transitionId": "record.category.open", "source": "IMG_9145", "priority": "P0", "note": "审阅修正:点更多分类=把当前弹层上拉至全屏展示完整分类网格(record.category 即该全屏态),非跳独立页" },
+        { "element": "日期胶囊", "gesture": "tap", "effect": "nav", "target": "bill.datePick", "transitionId": "record.date.open", "source": "IMG_9149", "priority": "P1", "note": "底部弹层(bill.datePick kind=sheet)" },
+        { "element": "账本胶囊", "gesture": "tap", "effect": "nav", "target": "bill.ledgerPick", "transitionId": "record.ledger.open", "source": "IMG_9148", "priority": "P1", "note": "底部弹层" },
+        { "element": "账户胶囊", "gesture": "tap", "effect": "nav", "target": "bill.accountPick", "transitionId": "record.account.open", "source": "IMG_9150", "priority": "P1", "note": "底部弹层" },
+        { "element": "优惠胶囊", "gesture": "tap", "effect": "nav", "target": "bill.discount", "transitionId": "record.discount.open", "source": "IMG_9151", "priority": "P2", "note": "底部弹层" },
+        { "element": "数字键盘", "gesture": "tap", "effect": "state", "stateChange": "录入金额", "actionId": "record.amount.input.value", "source": "IMG_9167", "priority": "P0" },
+        { "element": "备注输入", "gesture": "tap", "effect": "state", "stateChange": "录入备注文本", "actionId": "record.note.input.value", "source": "IMG_9167", "priority": "P1" },
+        { "element": "转账 扣款/入款账户", "gesture": "tap", "effect": "nav", "target": "bill.accountPick", "transitionId": "record.transferAccount.open", "source": "IMG_9168", "priority": "P2" },
+        { "element": "完成", "gesture": "tap", "effect": "state", "stateChange": "保存账目→toast「已记一笔」→关闭弹层回记录明细,新记录置顶", "actionId": "record.submit.confirm.done", "source": "IMG_9192", "priority": "P0", "judge": "apps.kapi.bills 新增一条;金额/分类/日期匹配输入" },
+        { "element": "再记", "gesture": "tap", "effect": "state", "stateChange": "保存当前→toast「已记一笔」→金额清零、弹层不关、原地续记", "actionId": "record.submit.confirm.again", "source": "IMG_9193", "priority": "P1", "judge": "apps.kapi.bills 新增一条且弹层仍打开" },
+        { "element": "AI记录 发送", "gesture": "tap", "effect": "state", "stateChange": "解析一句话生成账目(mock)", "actionId": "record.ai.submit.send", "source": "IMG_9166", "priority": "P2" },
+        { "element": "相册/相机/下拉关闭", "gesture": "tap", "effect": "none", "actionId": "record.attach.noop", "source": "IMG_9166", "priority": "P2", "note": "铁律①反馈;下拉箭头关闭弹层" }
+      ],
+      "links": { "children": ["record.category", "record.voice", "bill.datePick", "bill.ledgerPick", "bill.accountPick", "bill.discount"], "siblings": [] }
+    },
+    {
+      "id": "record.voice",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "语音记账弹层",
+      "evidence": [],
+      "regions": ["白屏", "灰色提示「用一句话,记录账单、心情或待办」", "底部「按住说话」按键"],
+      "note": "审阅新增(语音波形图标入口);独立于手动/AI记账弹层;无真实语音识别,按住说话松手后 mock 解析成账目",
+      "interactions": [
+        { "element": "按住说话", "gesture": "longpress", "effect": "state", "stateChange": "录音→松手 mock 解析生成账目", "actionId": "voice.record.input.speech", "source": "qa:审阅", "priority": "P2", "judge": "apps.kapi.bills 新增一条(mock)" },
+        { "element": "下拉关闭", "gesture": "tap", "effect": "none", "actionId": "voice.close.noop", "source": "qa:审阅", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": ["record.input"] }
+    },
+    {
+      "id": "record.category",
+      "kind": "sheet",
+      "priority": "P0",
+      "title": "分类选择弹层",
+      "evidence": ["IMG_9145", "IMG_9146"],
+      "uiStates": [
+        { "id": "expense", "desc": "支出分类网格(餐饮/购物/交通…22项)", "priority": "P0", "evidence": ["IMG_9145"] },
+        { "id": "income", "desc": "收入分类网格(职业收入/经营收入…8项)", "priority": "P1", "evidence": ["IMG_9146"] }
+      ],
+      "interactions": [
+        { "element": "支出/收入 Tab", "gesture": "tap", "effect": "state", "stateChange": "切换 expense/income 网格", "actionId": "category.type.select.tab", "source": "IMG_9146", "priority": "P0" },
+        { "element": "分类图标", "gesture": "tap", "effect": "state", "stateChange": "选中分类并回填 record.input,关闭弹层", "actionId": "category.pick.select.item", "source": "IMG_9145", "priority": "P0" },
+        { "element": "分类编辑入口", "gesture": "tap", "effect": "nav", "target": "category.edit", "transitionId": "category.edit.open", "source": "IMG_9147", "priority": "P1" }
+      ],
+      "links": { "children": ["category.edit"], "siblings": [] }
+    },
+    {
+      "id": "category.edit",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "分类方案管理",
+      "evidence": ["IMG_9147", "IMG_9200", "IMG_9202"],
+      "uiStates": [
+        { "id": "edit", "desc": "编辑分类:支出/收入分类网格,点击编辑、长按排序、添加", "priority": "P1", "evidence": ["IMG_9147"] },
+        { "id": "payeeRule", "desc": "交易方识别规则:按商户名→目标分类(例 肯德基→餐饮-放纵餐)", "priority": "P2", "evidence": ["IMG_9200"] },
+        { "id": "contentRule", "desc": "消费内容识别规则:按关键词→目标分类", "priority": "P2", "evidence": ["IMG_9202"] }
+      ],
+      "interactions": [
+        { "element": "编辑分类/交易方/消费内容 Tab", "gesture": "tap", "effect": "state", "stateChange": "切换 edit/payeeRule/contentRule", "actionId": "categoryEdit.tab.select.section", "source": "IMG_9200", "priority": "P1" },
+        { "element": "添加分类 +", "gesture": "tap", "effect": "none", "actionId": "categoryEdit.addCategory.noop", "source": "IMG_9147", "priority": "P2", "note": "铁律①反馈" },
+        { "element": "+添加识别规则", "gesture": "tap", "effect": "nav", "target": "category.addRule", "transitionId": "categoryEdit.addRule.open", "source": "IMG_9200", "priority": "P2" }
+      ],
+      "links": { "children": ["category.addRule"], "siblings": [] }
+    },
+    {
+      "id": "category.addRule",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "添加分类识别规则",
+      "evidence": ["IMG_9201"],
+      "interactions": [
+        { "element": "交易方/关键词 添加", "gesture": "tap", "effect": "state", "stateChange": "录入触发条件", "actionId": "addRule.trigger.input.value", "source": "IMG_9201", "priority": "P2" },
+        { "element": "目标分类 选择", "gesture": "tap", "effect": "nav", "target": "record.category", "transitionId": "addRule.category.open", "source": "IMG_9201", "priority": "P2" },
+        { "element": "确认", "gesture": "tap", "effect": "state", "stateChange": "保存规则→返回", "actionId": "addRule.submit.confirm.save", "source": "IMG_9201", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "category.detail",
+      "kind": "page",
+      "route": "/category/:id",
+      "priority": "P1",
+      "title": "分类下钻统计",
+      "evidence": ["IMG_9181", "IMG_9182", "IMG_9183"],
+      "regions": ["标题(分类名+切换⇄)", "月份切换", "同比卡(金额/笔数环比)", "支出环图", "子分类列表", "每日趋势柱状", "当日账单明细", "内嵌优惠卡"],
+      "interactions": [
+        { "element": "月份切换 ‹ ›", "gesture": "tap", "effect": "state", "stateChange": "切换统计月份", "actionId": "categoryDetail.month.select.period", "source": "IMG_9181", "priority": "P1" },
+        { "element": "标题 切换分类⇄", "gesture": "tap", "effect": "state", "stateChange": "切换查看的分类", "actionId": "categoryDetail.category.select.switch", "source": "IMG_9181", "priority": "P2" },
+        { "element": "子分类行", "gesture": "tap", "effect": "nav", "target": "category.detail", "transitionId": "categoryDetail.sub.open", "source": "IMG_9183", "priority": "P2" },
+        { "element": "账单明细行", "gesture": "tap", "effect": "nav", "target": "bill.detail", "transitionId": "categoryDetail.bill.open", "source": "IMG_9182", "priority": "P1" },
+        { "element": "优惠卡 领取", "gesture": "tap", "effect": "none", "actionId": "categoryDetail.coupon.noop", "source": "IMG_9182", "priority": "P2", "note": "广告券 wontfix,反馈" }
+      ],
+      "links": { "children": ["bill.detail"], "siblings": [] }
+    },
+    {
+      "id": "stats.overview",
+      "kind": "page",
+      "route": "/stats",
+      "priority": "P0",
+      "title": "统计",
+      "evidence": ["IMG_9170", "IMG_9171", "IMG_9172", "IMG_9173", "IMG_9174", "IMG_9177", "IMG_9180", "IMG_9186"],
+      "uiStates": [
+        { "id": "week", "desc": "周报", "priority": "P1", "evidence": ["IMG_9174"] },
+        { "id": "month", "desc": "月报(默认)", "priority": "P0", "evidence": ["IMG_9186"] },
+        { "id": "year", "desc": "年报", "priority": "P1", "evidence": ["IMG_9177"] },
+        { "id": "custom", "desc": "自定义区间", "priority": "P2", "evidence": ["IMG_9180"] }
+      ],
+      "regions": ["周期Tab(周/月/年/自定义)", "周期翻页", "账本选择", "概览(支/收/结余)", "胖咔分析卡", "支出分类构成环图+列表", "每日/每月支出趋势柱状", "单笔支出排行", "账单汇总表"],
+      "interactions": [
+        { "element": "周期 Tab(周/月/年/自定义)", "gesture": "tap", "effect": "state", "stateChange": "切换 week/month/year/custom", "actionId": "stats.period.select.tab", "source": "IMG_9170", "priority": "P0" },
+        { "element": "周期翻页 ‹ ›", "gesture": "tap", "effect": "state", "stateChange": "上一/下一周期", "actionId": "stats.range.select.shift", "source": "IMG_9170", "priority": "P1" },
+        { "element": "账本选择(总账本▾)", "gesture": "tap", "effect": "nav", "target": "ledger.switch", "transitionId": "stats.ledger.open", "source": "IMG_9170", "priority": "P2" },
+        { "element": "支出/收入 切换", "gesture": "tap", "effect": "state", "stateChange": "环图/排行切支出或收入", "actionId": "stats.flow.select.tab", "source": "IMG_9170", "priority": "P1" },
+        { "element": "趋势 支出/收入/结余 切换", "gesture": "tap", "effect": "state", "stateChange": "切趋势口径", "actionId": "stats.trend.select.metric", "source": "IMG_9172", "priority": "P2" },
+        { "element": "分类构成行", "gesture": "tap", "effect": "nav", "target": "category.detail", "transitionId": "stats.category.open", "source": "IMG_9171", "priority": "P1" },
+        { "element": "单笔支出排行行", "gesture": "tap", "effect": "nav", "target": "bill.detail", "transitionId": "stats.rankBill.open", "source": "IMG_9172", "priority": "P1" },
+        { "element": "胖咔卡 前往AI助手", "gesture": "tap", "effect": "nav", "target": "ai.chat", "transitionId": "stats.ai.open", "source": "IMG_9170", "priority": "P2" },
+        { "element": "自定义 日期范围", "gesture": "tap", "effect": "nav", "target": "stats.rangePick", "transitionId": "stats.customRange.open", "source": "gate4:F5(自定义应弹日历选区间)", "priority": "P2", "note": "原 stats.customRange.input.value 裸输入框 v1.1.0 改为弹日历" },
+        { "element": "展开全部", "gesture": "tap", "effect": "state", "stateChange": "展开分类/排行全列表", "actionId": "stats.list.toggle.expand", "source": "IMG_9171", "priority": "P2" }
+      ],
+      "links": { "children": ["category.detail", "bill.detail", "ai.chat", "stats.rangePick"], "siblings": [] }
+    },
+    {
+      "id": "stats.rangePick",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "选择统计区间",
+      "evidence": ["IMG_9180"],
+      "note": "gate4:F5 新增;日历依次点选起止日期,确定后回填 stats 自定义区间并刷新",
+      "interactions": [
+        { "element": "日期格(选起止)", "gesture": "tap", "effect": "state", "stateChange": "依次点选起始/结束日期", "actionId": "statsRange.value.input.datetime", "source": "gate4:F5", "priority": "P2" },
+        { "element": "确定", "gesture": "tap", "effect": "state", "stateChange": "回填自定义区间并刷新统计", "actionId": "statsRange.submit.confirm.done", "source": "gate4:F5", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "calendar.month",
+      "kind": "page",
+      "route": "/all",
+      "priority": "P0",
+      "title": "全部列表·日历视图",
+      "evidence": ["IMG_9159", "IMG_9160", "IMG_9163", "IMG_9198"],
+      "regions": ["月份切换/回今天", "月历网格(每日金额)", "选中日账单明细", "右下+悬浮记账", "资讯/广告卡"],
+      "interactions": [
+        { "element": "日期格子", "gesture": "tap", "effect": "state", "stateChange": "选中该日,下方列出当日明细", "actionId": "calendar.day.select.date", "source": "IMG_9159", "priority": "P0" },
+        { "element": "翻月 ‹ ›", "gesture": "tap", "effect": "state", "stateChange": "切换月份", "actionId": "calendar.month.select.shift", "source": "IMG_9159", "priority": "P1" },
+        { "element": "回今天", "gesture": "tap", "effect": "state", "stateChange": "跳回当前月并选中今天", "actionId": "calendar.today.select.reset", "source": "IMG_9159", "priority": "P2" },
+        { "element": "日明细账单行", "gesture": "tap", "effect": "nav", "target": "bill.detail", "transitionId": "calendar.bill.open", "source": "IMG_9163", "priority": "P0" },
+        { "element": "日明细账单行", "gesture": "longpress", "effect": "none", "actionId": "calendar.bill.longpress.noop", "source": "IMG_9198", "priority": "P2", "note": "长按无菜单(qa:Q6)" },
+        { "element": "右下 + 悬浮记账", "gesture": "tap", "effect": "nav", "target": "record.input", "transitionId": "calendar.record.open", "source": "IMG_9159", "priority": "P1" },
+        { "element": "资讯/广告卡 领取", "gesture": "tap", "effect": "none", "actionId": "calendar.ad.noop", "source": "IMG_9159", "priority": "P2", "note": "wontfix 反馈" }
+      ],
+      "links": { "children": ["bill.detail", "record.input"], "siblings": [] }
+    },
+    {
+      "id": "bill.detail",
+      "kind": "page",
+      "route": "/bill/:id",
+      "priority": "P0",
+      "title": "账单详情",
+      "evidence": ["IMG_9143", "IMG_9144", "IMG_9153", "IMG_9154", "IMG_9184"],
+      "uiStates": [
+        { "id": "page", "desc": "整页详情(从列表进入)", "priority": "P0", "evidence": ["IMG_9143"] },
+        { "id": "sheet", "desc": "半屏详情卡(从统计/排行进入)", "priority": "P1", "evidence": ["IMG_9184"] }
+      ],
+      "regions": ["顶栏(返回/删除)", "实付金额", "分类/账本/时间/账户/优惠/退款 行", "三开关(报销/不计收支/不计预算)", "交易方/标签", "备注+图片"],
+      "interactions": [
+        { "element": "实付金额", "gesture": "tap", "effect": "nav", "target": "bill.amountEdit", "transitionId": "billDetail.amount.open", "source": "gate4:F3(实付金额应可改)", "priority": "P0", "note": "复用记账数字键盘弹层改额" },
+        { "element": "删除(垃圾桶)", "gesture": "tap", "effect": "state", "stateChange": "二次确认后删除账单,返回上一页", "actionId": "billDetail.delete.confirm.remove", "source": "IMG_9143", "priority": "P0", "judge": "apps.kapi.bills 移除该条", "note": "qa:Q7" },
+        { "element": "分类行", "gesture": "tap", "effect": "nav", "target": "record.category", "transitionId": "billDetail.category.open", "source": "IMG_9143", "priority": "P1" },
+        { "element": "所属账本行", "gesture": "tap", "effect": "nav", "target": "bill.ledgerPick", "transitionId": "billDetail.ledger.open", "source": "IMG_9148", "priority": "P2" },
+        { "element": "账单时间行", "gesture": "tap", "effect": "nav", "target": "bill.datePick", "transitionId": "billDetail.date.open", "source": "IMG_9149", "priority": "P2" },
+        { "element": "付款账户行", "gesture": "tap", "effect": "nav", "target": "bill.accountPick", "transitionId": "billDetail.account.open", "source": "IMG_9150", "priority": "P2" },
+        { "element": "优惠金额行", "gesture": "tap", "effect": "nav", "target": "bill.discount", "transitionId": "billDetail.discount.open", "source": "IMG_9151", "priority": "P2" },
+        { "element": "退款行", "gesture": "tap", "effect": "nav", "target": "bill.refund", "transitionId": "billDetail.refund.open", "source": "IMG_9152", "priority": "P2" },
+        { "element": "交易方行", "gesture": "tap", "effect": "nav", "target": "bill.payee", "transitionId": "billDetail.payee.open", "source": "IMG_9155", "priority": "P2" },
+        { "element": "是否报销 开关", "gesture": "tap", "effect": "state", "stateChange": "切换报销标记", "actionId": "billDetail.reimburse.toggle.flag", "source": "IMG_9143", "priority": "P2" },
+        { "element": "不计收支 开关", "gesture": "tap", "effect": "state", "stateChange": "切换不计收支", "actionId": "billDetail.excludeFlow.toggle.flag", "source": "IMG_9143", "priority": "P2" },
+        { "element": "不计预算 开关", "gesture": "tap", "effect": "state", "stateChange": "切换不计预算", "actionId": "billDetail.excludeBudget.toggle.flag", "source": "IMG_9143", "priority": "P2" },
+        { "element": "标签 添加", "gesture": "tap", "effect": "state", "stateChange": "添加/编辑标签(内联)", "actionId": "billDetail.tag.input.value", "source": "IMG_9144", "priority": "P2" },
+        { "element": "备注 编辑", "gesture": "tap", "effect": "state", "stateChange": "编辑备注文本", "actionId": "billDetail.note.input.value", "source": "IMG_9154", "priority": "P2" },
+        { "element": "添加图片 +", "gesture": "tap", "effect": "none", "actionId": "billDetail.image.noop", "source": "IMG_9144", "priority": "P2", "note": "wontfix 反馈" }
+      ],
+      "links": { "children": ["record.category", "bill.amountEdit", "bill.ledgerPick", "bill.datePick", "bill.accountPick", "bill.discount", "bill.refund", "bill.payee"], "siblings": [] }
+    },
+    {
+      "id": "bill.amountEdit",
+      "kind": "sheet",
+      "priority": "P0",
+      "title": "修改实付金额",
+      "evidence": [],
+      "note": "gate4:F3 新增;复用记账数字键盘,确认后 updateBill(amount)",
+      "interactions": [
+        { "element": "数字键盘", "gesture": "tap", "effect": "state", "stateChange": "录入新金额", "actionId": "amountEdit.amount.input.value", "source": "gate4:F3", "priority": "P0" },
+        { "element": "完成", "gesture": "tap", "effect": "state", "stateChange": "保存新金额到账单,关闭弹层", "actionId": "amountEdit.submit.confirm.done", "source": "gate4:F3", "priority": "P0", "judge": "apps.kapi.bills 对应账单 amount 更新" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "bill.payee",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "交易方选择",
+      "evidence": ["IMG_9155"],
+      "interactions": [
+        { "element": "搜索框", "gesture": "tap", "effect": "state", "stateChange": "输入交易方名,联想结果", "actionId": "payee.search.input.value", "source": "IMG_9155", "priority": "P2" },
+        { "element": "联想结果/确认", "gesture": "tap", "effect": "state", "stateChange": "选定交易方回填", "actionId": "payee.pick.confirm.select", "source": "IMG_9155", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "bill.discount",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "优惠金额输入",
+      "evidence": ["IMG_9151"],
+      "interactions": [
+        { "element": "快捷标签(平台/银行/商家/积分)", "gesture": "tap", "effect": "state", "stateChange": "选择优惠类型", "actionId": "discount.type.select.tag", "source": "IMG_9151", "priority": "P2" },
+        { "element": "数字键盘/完成", "gesture": "tap", "effect": "state", "stateChange": "录入优惠金额回填", "actionId": "discount.amount.input.value", "source": "IMG_9151", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "bill.refund",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "退款详情",
+      "evidence": ["IMG_9152"],
+      "interactions": [
+        { "element": "退款账户", "gesture": "tap", "effect": "nav", "target": "bill.accountPick", "transitionId": "refund.account.open", "source": "IMG_9152", "priority": "P2" },
+        { "element": "退款时间", "gesture": "tap", "effect": "nav", "target": "bill.datePick", "transitionId": "refund.date.open", "source": "IMG_9152", "priority": "P2" },
+        { "element": "确认", "gesture": "tap", "effect": "state", "stateChange": "保存退款记录", "actionId": "refund.submit.confirm.save", "source": "IMG_9152", "priority": "P2" }
+      ],
+      "links": { "children": ["bill.accountPick", "bill.datePick"], "siblings": [] }
+    },
+    {
+      "id": "bill.share",
+      "kind": "page",
+      "route": "/bill/share",
+      "priority": "P1",
+      "title": "账单分享海报",
+      "evidence": ["IMG_9164"],
+      "interactions": [
+        { "element": "日期选择", "gesture": "tap", "effect": "state", "stateChange": "切换海报统计日期", "actionId": "share.date.select.period", "source": "IMG_9164", "priority": "P2" },
+        { "element": "保存图片", "gesture": "tap", "effect": "none", "actionId": "share.save.noop", "source": "IMG_9164", "priority": "P2", "note": "落「已保存」mock 反馈" },
+        { "element": "关闭 ×", "gesture": "tap", "effect": "nav", "target": "home.feed", "transitionId": "share.close", "source": "IMG_9164", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "bill.ledgerPick",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "选择所属账本",
+      "evidence": ["IMG_9148"],
+      "interactions": [
+        { "element": "账本卡片", "gesture": "tap", "effect": "state", "stateChange": "选定账本回填", "actionId": "ledgerPick.item.select.ledger", "source": "IMG_9148", "priority": "P1" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "bill.datePick",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "选择日期",
+      "evidence": ["IMG_9149"],
+      "interactions": [
+        { "element": "日期网格/时间", "gesture": "tap", "effect": "state", "stateChange": "选择日期与时间", "actionId": "datePick.value.input.datetime", "source": "IMG_9149", "priority": "P1" },
+        { "element": "确定", "gesture": "tap", "effect": "state", "stateChange": "回填日期", "actionId": "datePick.submit.confirm.done", "source": "IMG_9149", "priority": "P1" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "bill.accountPick",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "选择账户",
+      "evidence": ["IMG_9150"],
+      "interactions": [
+        { "element": "不关联已有账户", "gesture": "tap", "effect": "state", "stateChange": "仅计入账单不计资产", "actionId": "accountPick.none.select.option", "source": "IMG_9150", "priority": "P1" },
+        { "element": "+添加账户", "gesture": "tap", "effect": "nav", "target": "asset.addAccount", "transitionId": "accountPick.addAccount.open", "source": "IMG_9194", "priority": "P2" }
+      ],
+      "links": { "children": ["asset.addAccount"], "siblings": [] }
+    },
+    {
+      "id": "budget.manage",
+      "kind": "page",
+      "route": "/budget",
+      "priority": "P0",
+      "title": "预算管理",
+      "evidence": ["IMG_9157", "IMG_9190"],
+      "regions": ["返回/账本选择", "月预算卡(眼睛/进度条/展开)", "分类预算入口", "动态日预算日历"],
+      "interactions": [
+        { "element": "月预算 进度条/展开", "gesture": "tap", "effect": "state", "stateChange": "查看/调整月预算", "actionId": "budget.month.input.value", "source": "IMG_9157", "priority": "P1" },
+        { "element": "暂未设置分类预算 +", "gesture": "tap", "effect": "nav", "target": "budget.addCategory", "transitionId": "budget.addCategory.open", "source": "IMG_9158", "priority": "P1" },
+        { "element": "动态日预算 日期格", "gesture": "tap", "effect": "state", "stateChange": "点按查看当日预算", "actionId": "budget.day.select.date", "source": "IMG_9157", "priority": "P2" },
+        { "element": "动态日预算 日期格", "gesture": "longpress", "effect": "nav", "target": "budget.editDay", "transitionId": "budget.editDay.open", "source": "IMG_9199", "priority": "P1" },
+        { "element": "眼睛图标", "gesture": "tap", "effect": "state", "stateChange": "隐藏/显示金额", "actionId": "budget.amount.toggle.visible", "source": "IMG_9157", "priority": "P2" }
+      ],
+      "links": { "children": ["budget.addCategory", "budget.editDay"], "siblings": [] }
+    },
+    {
+      "id": "budget.addCategory",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "添加分类预算",
+      "evidence": ["IMG_9158"],
+      "interactions": [
+        { "element": "选择分类", "gesture": "tap", "effect": "nav", "target": "record.category", "transitionId": "budgetAdd.category.open", "source": "IMG_9158", "priority": "P2" },
+        { "element": "预算金额/确认", "gesture": "tap", "effect": "state", "stateChange": "保存分类预算", "actionId": "budgetAdd.amount.input.value", "source": "IMG_9158", "priority": "P1" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "budget.editDay",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "编辑日预算",
+      "evidence": ["IMG_9199"],
+      "interactions": [
+        { "element": "日预算金额输入/确认", "gesture": "tap", "effect": "state", "stateChange": "修改该日预算并确认", "actionId": "editDay.amount.input.value", "source": "IMG_9199", "priority": "P1", "judge": "apps.kapi.budget.daily 对应日更新" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "asset.main",
+      "kind": "page",
+      "route": "/asset",
+      "priority": "P1",
+      "title": "资产",
+      "evidence": ["IMG_9189"],
+      "uiStates": [
+        { "id": "empty", "desc": "空态:净资产¥0,引导添加账户", "priority": "P1", "evidence": ["IMG_9189"] }
+      ],
+      "interactions": [
+        { "element": "净资产 眼睛图标", "gesture": "tap", "effect": "state", "stateChange": "隐藏/显示金额", "actionId": "asset.amount.toggle.visible", "source": "IMG_9189", "priority": "P2" },
+        { "element": "+添加账户", "gesture": "tap", "effect": "nav", "target": "asset.addAccount", "transitionId": "asset.addAccount.open", "source": "IMG_9194", "priority": "P1" }
+      ],
+      "links": { "children": ["asset.addAccount"], "siblings": [] }
+    },
+    {
+      "id": "asset.addAccount",
+      "kind": "page",
+      "route": "/asset/add",
+      "priority": "P1",
+      "title": "添加账户·类型选择",
+      "evidence": ["IMG_9194"],
+      "regions": ["资金账户(储蓄卡/微信/支付宝/现金/自定义)", "信用账户(信用卡/花呗/京东白条/借呗)", "充值账户(公交卡/饭卡)", "理财账户(股票/基金/余额宝/零钱通/定期)", "借贷账户"],
+      "interactions": [
+        { "element": "账户类型项", "gesture": "tap", "effect": "nav", "target": "asset.accountForm", "transitionId": "addAccount.type.open", "source": "IMG_9194", "priority": "P1" }
+      ],
+      "links": { "children": ["asset.accountForm"], "siblings": [] }
+    },
+    {
+      "id": "asset.accountForm",
+      "kind": "page",
+      "route": "/asset/form",
+      "priority": "P1",
+      "title": "账户表单",
+      "evidence": ["IMG_9195"],
+      "regions": ["银行名称(必选)", "起始余额", "起始时间(必填)", "账户名称", "卡号后4位", "备注", "开关(计入总资产/特别关注/默认收支账户)"],
+      "interactions": [
+        { "element": "表单字段(银行/余额/时间/卡号/备注)", "gesture": "tap", "effect": "state", "stateChange": "录入字段", "actionId": "accountForm.field.input.value", "source": "IMG_9195", "priority": "P1" },
+        { "element": "开关(计入总资产/特别关注/默认收支)", "gesture": "tap", "effect": "state", "stateChange": "切换开关", "actionId": "accountForm.flag.toggle.option", "source": "IMG_9195", "priority": "P2" },
+        { "element": "保存", "gesture": "tap", "effect": "state", "stateChange": "校验必填后保存账户,返回资产页", "actionId": "accountForm.submit.confirm.save", "source": "IMG_9195", "priority": "P1", "judge": "apps.kapi.accounts 新增一条" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "ledger.switch",
+      "kind": "sheet",
+      "priority": "P0",
+      "title": "账本切换",
+      "evidence": ["IMG_9156"],
+      "interactions": [
+        { "element": "账本项", "gesture": "tap", "effect": "state", "stateChange": "切换当前账本,刷新首页/统计数据", "actionId": "ledger.item.select.ledger", "source": "IMG_9156", "priority": "P0" },
+        { "element": "+添加账本", "gesture": "tap", "effect": "nav", "target": "ledger.create", "transitionId": "ledger.create.open", "source": "IMG_9196", "priority": "P1" }
+      ],
+      "links": { "children": ["ledger.create"], "siblings": [] }
+    },
+    {
+      "id": "ledger.create",
+      "kind": "sheet",
+      "priority": "P1",
+      "title": "新建账本",
+      "evidence": ["IMG_9196", "IMG_9197"],
+      "uiStates": [
+        { "id": "personal", "desc": "个人账本:名称/封面/分类/计入总账本开关", "priority": "P1", "evidence": ["IMG_9196"] },
+        { "id": "shared", "desc": "共享账本:多 月统计起始日/账本成员/默认分摊规则", "priority": "P2", "evidence": ["IMG_9197"] }
+      ],
+      "interactions": [
+        { "element": "个人/共享 Tab", "gesture": "tap", "effect": "state", "stateChange": "切换 personal/shared", "actionId": "ledgerCreate.type.select.tab", "source": "IMG_9197", "priority": "P1" },
+        { "element": "账本名称/封面/分类", "gesture": "tap", "effect": "state", "stateChange": "录入账本属性", "actionId": "ledgerCreate.field.input.value", "source": "IMG_9196", "priority": "P1" },
+        { "element": "账本成员 添加(共享)", "gesture": "tap", "effect": "none", "actionId": "ledgerCreate.member.noop", "source": "IMG_9197", "priority": "P2", "note": "无社交体系,反馈" },
+        { "element": "确认", "gesture": "tap", "effect": "state", "stateChange": "创建账本→返回,可在切换列表选中", "actionId": "ledgerCreate.submit.confirm.create", "source": "IMG_9196", "priority": "P1", "judge": "apps.kapi.ledgers 新增一条" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "search.landing",
+      "kind": "page",
+      "route": "/search",
+      "priority": "P1",
+      "title": "账单搜索",
+      "evidence": ["IMG_9141"],
+      "interactions": [
+        { "element": "搜索输入框", "gesture": "tap", "effect": "state", "stateChange": "输入关键词,实时出结果", "actionId": "search.query.input.value", "source": "IMG_9141", "priority": "P1" },
+        { "element": "提交搜索词(回车/搜索键)", "gesture": "tap", "effect": "nav", "target": "search.result", "transitionId": "search.query.submit", "source": "qa:遗留①(v1.0.0 漏给 transition,v1.1.0 回写)", "priority": "P1" },
+        { "element": "关闭 ×", "gesture": "tap", "effect": "nav", "target": "home.feed", "transitionId": "search.close", "source": "IMG_9141", "priority": "P2" }
+      ],
+      "links": { "children": ["search.result"], "siblings": [] }
+    },
+    {
+      "id": "search.result",
+      "kind": "page",
+      "route": "/search/result",
+      "priority": "P1",
+      "title": "搜索结果",
+      "evidence": ["IMG_9142"],
+      "interactions": [
+        { "element": "结果账单行", "gesture": "tap", "effect": "nav", "target": "bill.detail", "transitionId": "searchResult.bill.open", "source": "IMG_9142", "priority": "P1" },
+        { "element": "排序图标", "gesture": "tap", "effect": "state", "stateChange": "切换排序", "actionId": "searchResult.sort.select.order", "source": "IMG_9142", "priority": "P2" },
+        { "element": "清除 ×", "gesture": "tap", "effect": "state", "stateChange": "清空关键词回搜索空态", "actionId": "searchResult.clear.input.reset", "source": "IMG_9142", "priority": "P2" }
+      ],
+      "links": { "children": ["bill.detail"], "siblings": ["search.landing"] }
+    },
+    {
+      "id": "more.drawer",
+      "kind": "sheet",
+      "priority": "P0",
+      "title": "侧拉抽屉·全部功能",
+      "evidence": ["IMG_9140"],
+      "regions": ["头像+昵称", "打卡日历条", "三栏统计(记录天数/总记录/连续天数)", "功能入口列表(图表统计/资产管理/账本管理/预算管理/分类管理/设置)"],
+      "note": "用户决策:攒钱计划/小组件/标签管理页/导入导出/自动记账页/定时记账/问卷/活动提现 已从抽屉移除,不渲染入口。",
+      "interactions": [
+        { "element": "头像/昵称", "gesture": "tap", "effect": "nav", "target": "profile.about", "transitionId": "drawer.profile.open", "source": "IMG_9185", "priority": "P1" },
+        { "element": "图表统计", "gesture": "tap", "effect": "nav", "target": "stats.overview", "transitionId": "drawer.stats.open", "source": "qa:Q13", "priority": "P1" },
+        { "element": "资产管理", "gesture": "tap", "effect": "nav", "target": "asset.main", "transitionId": "drawer.asset.open", "source": "qa:Q13", "priority": "P1" },
+        { "element": "账本管理", "gesture": "tap", "effect": "nav", "target": "ledger.switch", "transitionId": "drawer.ledger.open", "source": "qa:Q13", "priority": "P2" },
+        { "element": "预算管理", "gesture": "tap", "effect": "nav", "target": "budget.manage", "transitionId": "drawer.budget.open", "source": "qa:Q13", "priority": "P1" },
+        { "element": "分类管理", "gesture": "tap", "effect": "nav", "target": "category.edit", "transitionId": "drawer.category.open", "source": "qa:Q13", "priority": "P2" },
+        { "element": "设置", "gesture": "tap", "effect": "nav", "target": "settings.main", "transitionId": "drawer.settings.open", "source": "IMG_9187", "priority": "P1" },
+        { "element": "打卡日历/三栏统计", "gesture": "tap", "effect": "nav", "target": "budget.manage", "transitionId": "drawer.checkin.open", "source": "gate4:F7(打卡日历应跳预算日历)", "priority": "P2", "note": "与预算管理同跳 /budget 日预算日历,满足同组一致" }
+      ],
+      "links": { "children": ["profile.about", "stats.overview", "asset.main", "ledger.switch", "budget.manage", "category.edit", "settings.main"], "siblings": [] }
+    },
+    {
+      "id": "profile.about",
+      "kind": "page",
+      "route": "/profile",
+      "priority": "P1",
+      "title": "关于你",
+      "evidence": ["IMG_9185"],
+      "regions": ["头像+相机", "权益条", "昵称/性别/手机(可编辑)", "微信绑定", "ID/版本号", "退出登录(置灰)"],
+      "interactions": [
+        { "element": "昵称/手机 编辑", "gesture": "tap", "effect": "state", "stateChange": "编辑资料字段(自由文本)", "actionId": "profile.field.input.value", "source": "IMG_9185", "priority": "P2" },
+        { "element": "性别 选择", "gesture": "tap", "effect": "nav", "target": "profile.genderPick", "transitionId": "profile.gender.open", "source": "gate4:F6(性别应弹选择非输入)", "priority": "P2" },
+        { "element": "权益条 查看详情", "gesture": "tap", "effect": "none", "actionId": "profile.benefit.noop", "source": "IMG_9185", "priority": "P2", "note": "wontfix 反馈" },
+        { "element": "微信 去绑定", "gesture": "tap", "effect": "none", "actionId": "profile.wechat.noop", "source": "IMG_9185", "priority": "P2", "note": "无账号体系,反馈" }
+      ],
+      "links": { "children": ["profile.genderPick"], "siblings": [] }
+    },
+    {
+      "id": "profile.genderPick",
+      "kind": "sheet",
+      "priority": "P2",
+      "title": "选择性别",
+      "evidence": [],
+      "note": "gate4:F6 新增;底部选择 男/女/保密,选中 updateProfile(gender)",
+      "interactions": [
+        { "element": "性别选项(男/女/保密)", "gesture": "tap", "effect": "state", "stateChange": "选定性别回填资料并关闭", "actionId": "profile.gender.select.option", "source": "gate4:F6", "priority": "P2" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    },
+    {
+      "id": "settings.main",
+      "kind": "page",
+      "route": "/settings",
+      "priority": "P1",
+      "title": "设置",
+      "evidence": ["IMG_9187", "IMG_9188"],
+      "regions": ["月统计起始日/胖咔回复/货币单位/应用图标", "开关(自动记账截图/地点展示/优惠推荐/推送服务)", "推送子项", "帮助与反馈/关于App", "删除所有历史账单数据"],
+      "interactions": [
+        { "element": "月统计起始日/胖咔回复/货币单位/应用图标", "gesture": "tap", "effect": "none", "actionId": "settings.entry.noop", "source": "IMG_9187", "priority": "P2", "note": "stub,反馈或简单选择" },
+        { "element": "开关(自动记账截图/地点/优惠/推送)", "gesture": "tap", "effect": "state", "stateChange": "切换开关", "actionId": "settings.flag.toggle.option", "source": "IMG_9187", "priority": "P2" },
+        { "element": "推送子项勾选", "gesture": "tap", "effect": "state", "stateChange": "切换推送子项", "actionId": "settings.pushItem.toggle.option", "source": "IMG_9187", "priority": "P2" },
+        { "element": "帮助与反馈/关于App", "gesture": "tap", "effect": "none", "actionId": "settings.help.noop", "source": "IMG_9188", "priority": "P2", "note": "wontfix 反馈" },
+        { "element": "删除所有历史账单数据", "gesture": "tap", "effect": "state", "stateChange": "二次确认后清空所有账单", "actionId": "settings.purge.confirm.delete", "source": "IMG_9188", "priority": "P2", "judge": "apps.kapi.bills 清空" }
+      ],
+      "links": { "children": [], "siblings": [] }
+    }
+  ]
+}

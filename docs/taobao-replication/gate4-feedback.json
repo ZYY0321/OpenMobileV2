@@ -1,0 +1,182 @@
+[
+  {
+    "element": "IMG",
+    "binding": "(未打标)",
+    "domPath": "div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(0) > div.bg-gradient-to-b.from-[#FFE9DC]:nth(0) > div.flex.items-center:nth(0) > img.w-12.h-12:nth(0)",
+    "bbox": {
+      "x": 180,
+      "y": 51,
+      "w": 47,
+      "h": 47
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:27:27.849Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "不卡智",
+    "binding": "action:review.tag.append",
+    "domPath": "button[action=review.tag.append]",
+    "bbox": {
+      "x": 292,
+      "y": 176,
+      "w": 57,
+      "h": 28
+    },
+    "pageSig": "review.form.submit,review.tag.append,system.back",
+    "ts": "2026-06-12T07:28:43.821Z",
+    "type": "点了没反应",
+    "note": "不卡智不知道啥意思"
+  },
+  {
+    "element": "闪购 外卖",
+    "binding": "(未打标)",
+    "domPath": "div.origin-top-left:nth(0) > div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.bg-white.shrink-0:nth(1) > div.flex.gap-5:nth(0) > span.text-[#666666]:nth(2)",
+    "bbox": {
+      "x": 300,
+      "y": 91,
+      "w": 48,
+      "h": 19
+    },
+    "pageSig": "orders.confirmReceipt.open,orders.detail-open,orders.logistics-open,orders.receipt.extend,orders.search.input,orders.tab.select.target,system.back",
+    "ts": "2026-06-12T07:29:24.040Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "飞猪 旅行",
+    "binding": "(未打标)",
+    "domPath": "div.origin-top-left:nth(0) > div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.bg-white.shrink-0:nth(1) > div.flex.gap-5:nth(0) > span.text-[#666666]:nth(3)",
+    "bbox": {
+      "x": 368,
+      "y": 91,
+      "w": 48,
+      "h": 19
+    },
+    "pageSig": "orders.confirmReceipt.open,orders.detail-open,orders.logistics-open,orders.receipt.extend,orders.search.input,orders.tab.select.target,system.back",
+    "ts": "2026-06-12T07:29:27.550Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "svg",
+    "binding": "(未打标)",
+    "domPath": "div.origin-top-left:nth(0) > div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex.items-center:nth(0) > div.w-10.flex:nth(2) > svg:nth(0)",
+    "bbox": {
+      "x": 473,
+      "y": 52,
+      "w": 16,
+      "h": 16
+    },
+    "pageSig": "system.back",
+    "ts": "2026-06-12T07:29:41.442Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "IMG",
+    "binding": "(未打标)",
+    "domPath": "div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(0) > div.bg-gradient-to-b.from-[#FFE9DC]:nth(0) > div.flex.items-center:nth(0) > img.w-12.h-12:nth(0)",
+    "bbox": {
+      "x": 180,
+      "y": 51,
+      "w": 47,
+      "h": 47
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:29:59.424Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "更多 ›",
+    "binding": "(未打标)",
+    "domPath": "div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(0) > div.mx-2.5.mt-2:nth(3) > div.flex.justify-between:nth(0) > span.text-[12px].text-[#999999]:nth(1)",
+    "bbox": {
+      "x": 447,
+      "y": 387,
+      "w": 29,
+      "h": 16
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:30:11.961Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "IMG",
+    "binding": "(未打标)",
+    "domPath": "div.origin-top-left:nth(0) > div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(1) > div.flex.gap-2:nth(0) > img.w-8.h-8:nth(0)",
+    "bbox": {
+      "x": 454,
+      "y": 91,
+      "w": 32,
+      "h": 32
+    },
+    "pageSig": "system.back",
+    "ts": "2026-06-12T07:30:45.461Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "会员中心 · 1毛钱抢剧集包 ›",
+    "binding": "(未打标)",
+    "domPath": "div:nth(0) > div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(0) > div.bg-gradient-to-b.from-[#FFE9DC]:nth(0) > div.bg-gradient-to-r.from-[#3D3528]:nth(1) > span.text-[#F4E3C1].text-[11px]:nth(1)",
+    "bbox": {
+      "x": 353,
+      "y": 122,
+      "w": 121,
+      "h": 15
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:31:07.564Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "¥314",
+    "binding": "trigger:mine.coupons-open",
+    "domPath": "button[trigger=mine.coupons-open] > span.font-bold.text-[15px]:nth(0)",
+    "bbox": {
+      "x": 201,
+      "y": 166,
+      "w": 34,
+      "h": 21
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:31:18.382Z",
+    "type": "反应/跳转错了",
+    "note": ""
+  },
+  {
+    "element": "609",
+    "binding": "(未打标)",
+    "domPath": "div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(0) > div.bg-gradient-to-b.from-[#FFE9DC]:nth(0) > div.bg-white.rounded-xl:nth(2) > button.flex.flex-col:nth(2) > span.font-bold.text-[15px]:nth(0)",
+    "bbox": {
+      "x": 358,
+      "y": 166,
+      "w": 25,
+      "h": 21
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:31:23.410Z",
+    "type": "点了没反应",
+    "note": ""
+  },
+  {
+    "element": "¥0.00",
+    "binding": "(未打标)",
+    "domPath": "div.flex.flex-col:nth(0) > div.flex-1.overflow-hidden:nth(1) > div.flex.flex-col:nth(0) > div.flex-1.overflow-y-auto:nth(0) > div.bg-gradient-to-b.from-[#FFE9DC]:nth(0) > div.bg-white.rounded-xl:nth(2) > button.flex.flex-col:nth(3) > span.font-bold.text-[15px]:nth(0)",
+    "bbox": {
+      "x": 429,
+      "y": 166,
+      "w": 38,
+      "h": 21
+    },
+    "pageSig": "home.item-open,message.chat-open,mine.address-open,mine.couponCenter.claim,mine.coupons-open,mine.favorites-open,mine.followShops-open,mine.footprints-open",
+    "ts": "2026-06-12T07:31:25.150Z",
+    "type": "点了没反应",
+    "note": ""
+  }
+]

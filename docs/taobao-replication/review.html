@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>Spec 审阅 — taobao 0.2.0-draft</title>
+<style>
+body{font-family:system-ui,'Microsoft YaHei',sans-serif;margin:0;background:#f5f6f7;color:#111}
+header{position:sticky;top:0;background:#fff;border-bottom:2px solid #FF5000;padding:10px 16px;z-index:9;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0} .card{background:#fff;margin:14px;border-radius:10px;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:15px;margin:0 0 6px} .badge{font-size:11px;background:#FF5000;color:#fff;border-radius:8px;padding:1px 8px;margin-left:6px}
+.badge.kind{background:#888} .badge.route{background:#eee;color:#555}
+.body{display:flex;gap:14px;align-items:flex-start}
+.shots{flex:0 0 300px;display:flex;flex-wrap:wrap;gap:6px;max-height:560px;overflow-y:auto}
+.shots img{width:142px;border:1px solid #ddd;border-radius:8px}
+.noimg{color:#c60;background:#FFF1E8;padding:18px;border-radius:8px;font-size:13px}
+.right{flex:1;min-width:0} table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:6px 6px;text-align:left;vertical-align:top}
+tr.inferred{background:#FFF7EC} td.num{color:#999} .dim{color:#888;font-size:12px}
+.verdict label{margin-right:6px;white-space:nowrap} .note{width:95%;margin-top:4px;font-size:12px;padding:2px 6px}
+.missing textarea{width:98%;height:44px;margin-top:4px;font-size:13px}
+.missing label{font-size:13px;color:#c60;font-weight:600}
+.note-line{font-size:12px;color:#888;margin:2px 0 8px}
+button{background:#FF5000;color:#fff;border:none;border-radius:14px;padding:6px 16px;cursor:pointer;font-size:13px}
+#prog{font-size:13px;color:#555} .filters button{background:#eee;color:#333} .filters button.on{background:#FF5000;color:#fff}
+details summary{cursor:pointer;font-size:13px;color:#555;margin-bottom:4px}
+details ul{margin:4px 0;padding-left:20px;font-size:13px} .inf{color:#c60;font-size:11px;border:1px solid #c60;border-radius:6px;padding:0 4px}
+</style></head><body>
+<header>
+  <h1>📋 taobao spec 审阅 <small>0.2.0-draft</small></h1>
+  <span id="prog"></span>
+  <span class="filters">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="P0">只看 P0</button>
+    <button data-f="inferred">只看 inferred</button>
+  </span>
+  <button id="export">导出审阅结果 JSON</button>
+  <span class="dim">规则:P0 行全审;inferred(橙底)优先抽查;每页最后填"漏了什么"</span>
+</header>
+
+<section class="card prio-P0" id="chrome.tabbar">
+  <h2><code>chrome.tabbar</code> 
+      <span class="badge">P0</span>
+      <span class="badge kind">component</span>
+      <span class="badge route"></span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8690.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8690.PNG" loading="lazy" title="IMG_8690"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>首页 Tab</b><br><span class="dim">tap</span></td>
+  <td>home.feed<br><code class="dim">tabbar.home-open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="chrome.tabbar::0">
+    <label><input type="radio" name="chrome.tabbar::0" value="ok">对</label>
+    <label><input type="radio" name="chrome.tabbar::0" value="wrong">错</label>
+    <label><input type="radio" name="chrome.tabbar::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="chrome.tabbar::0">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">2</td>
+  <td><b>视频 Tab</b><br><span class="dim">tap</span></td>
+  <td>video.stub<br><code class="dim">tabbar.video-open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="chrome.tabbar::1">
+    <label><input type="radio" name="chrome.tabbar::1" value="ok">对</label>
+    <label><input type="radio" name="chrome.tabbar::1" value="wrong">错</label>
+    <label><input type="radio" name="chrome.tabbar::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="chrome.tabbar::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>消息 Tab</b><br><span class="dim">tap</span></td>
+  <td>message.list<br><code class="dim">tabbar.message-open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="chrome.tabbar::2">
+    <label><input type="radio" name="chrome.tabbar::2" value="ok">对</label>
+    <label><input type="radio" name="chrome.tabbar::2" value="wrong">错</label>
+    <label><input type="radio" name="chrome.tabbar::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="chrome.tabbar::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>购物车 Tab</b><br><span class="dim">tap</span></td>
+  <td>cart.main<br><code class="dim">tabbar.cart-open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="chrome.tabbar::3">
+    <label><input type="radio" name="chrome.tabbar::3" value="ok">对</label>
+    <label><input type="radio" name="chrome.tabbar::3" value="wrong">错</label>
+    <label><input type="radio" name="chrome.tabbar::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="chrome.tabbar::3">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">5</td>
+  <td><b>我的淘宝 Tab</b><br><span class="dim">tap</span></td>
+  <td>mine.main<br><code class="dim">tabbar.mine-open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="chrome.tabbar::4">
+    <label><input type="radio" name="chrome.tabbar::4" value="ok">对</label>
+    <label><input type="radio" name="chrome.tabbar::4" value="wrong">错</label>
+    <label><input type="radio" name="chrome.tabbar::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="chrome.tabbar::4">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="chrome.tabbar" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="home.feed">
+  <h2><code>home.feed</code> 首页
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8690.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8690.PNG" loading="lazy" title="IMG_8690"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8691.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8691.PNG" loading="lazy" title="IMG_8691"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8692.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8692.PNG" loading="lazy" title="IMG_8692"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8693.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8693.PNG" loading="lazy" title="IMG_8693"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8694.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8694.PNG" loading="lazy" title="IMG_8694"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8697.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8697.PNG" loading="lazy" title="IMG_8697"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>tab.recommend</code> — 推荐(默认),完整实现</li><li><code>tab.follow</code> — 关注:商家动态卡片流,轻实现</li><li><code>tab.flash</code> — 闪购:一屏静态展示,交互 wontfix</li><li><code>tab.gov</code> — 国补:静态展示</li><li><code>tab.618</code> — 618:静态展示(券卡片可领取,见 D1)</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>搜索栏</b><br><span class="dim">tap</span></td>
+  <td>search.landing<br><code class="dim">home.search.open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="home.feed::0">
+    <label><input type="radio" name="home.feed::0" value="ok">对</label>
+    <label><input type="radio" name="home.feed::0" value="wrong">错</label>
+    <label><input type="radio" name="home.feed::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="home.feed::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>频道 Tab</b><br><span class="dim">tap</span></td>
+  <td>切换 uiState(searchParam tab=)<br><code class="dim">home.channelTab.switch</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="home.feed::1">
+    <label><input type="radio" name="home.feed::1" value="ok">对</label>
+    <label><input type="radio" name="home.feed::1" value="wrong">错</label>
+    <label><input type="radio" name="home.feed::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="home.feed::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>瀑布流商品卡</b><br><span class="dim">tap</span></td>
+  <td>detail.main<br><code class="dim">home.item-open</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="home.feed::2">
+    <label><input type="radio" name="home.feed::2" value="ok">对</label>
+    <label><input type="radio" name="home.feed::2" value="wrong">错</label>
+    <label><input type="radio" name="home.feed::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="home.feed::2">
+  </td>
+</tr>
+<tr class=" prio-wontfix">
+  <td class="num">4</td>
+  <td><b>金刚区图标</b><br><span class="dim">tap</span></td>
+  <td>wontfix:无响应<br><code class="dim">—</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">wontfix</td>
+  <td class="verdict" data-key="home.feed::3">
+    <label><input type="radio" name="home.feed::3" value="ok">对</label>
+    <label><input type="radio" name="home.feed::3" value="wrong">错</label>
+    <label><input type="radio" name="home.feed::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="home.feed::3">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">5</td>
+  <td><b>消费券横幅「领250元」</b><br><span class="dim">tap</span></td>
+  <td>coupons 入账,横幅消失<br><code class="dim">home.couponBanner.claim</code></td>
+  <td class="dim">IMG_8690</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="home.feed::4">
+    <label><input type="radio" name="home.feed::4" value="ok">对</label>
+    <label><input type="radio" name="home.feed::4" value="wrong">错</label>
+    <label><input type="radio" name="home.feed::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="home.feed::4">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="home.feed" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="home.heybox">
+  <h2><code>home.heybox</code> 天猫小黑盒(二楼)
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/heybox</span></h2>
+  <p class="note-line">📌 入口手势(首页下拉)wontfix,从 launcher 调试入口可达即可</p>
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8696.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8696.PNG" loading="lazy" title="IMG_8696"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8697.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8697.PNG" loading="lazy" title="IMG_8697"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P2">
+  <td class="num">1</td>
+  <td><b>返回</b><br><span class="dim">back</span></td>
+  <td>home.feed<br><code class="dim">system.back</code></td>
+  <td class="dim">IMG_8696</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="home.heybox::0">
+    <label><input type="radio" name="home.heybox::0" value="ok">对</label>
+    <label><input type="radio" name="home.heybox::0" value="wrong">错</label>
+    <label><input type="radio" name="home.heybox::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="home.heybox::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="home.heybox" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="video.stub">
+  <h2><code>video.stub</code> 视频 Tab(静态占位)
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/video</span></h2>
+  
+  <div class="body">
+    <div class="shots"><div class="noimg">无截图证据(inferred 节点)</div></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="video.stub" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="search.landing">
+  <h2><code>search.landing</code> 搜索中间页
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/search</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8699.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8699.PNG" loading="lazy" title="IMG_8699"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8721.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8721.PNG" loading="lazy" title="IMG_8721"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>default</code> — 历史搜索+猜你想搜+搜索发现(键盘自动弹起)</li><li><code>discoverExpanded</code> — 搜索发现展开为双列列表</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>输入框</b><br><span class="dim">type</span></td>
+  <td>search.suggest<br><code class="dim">search.suggest.show</code></td>
+  <td class="dim">IMG_8700</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.landing::0">
+    <label><input type="radio" name="search.landing::0" value="ok">对</label>
+    <label><input type="radio" name="search.landing::0" value="wrong">错</label>
+    <label><input type="radio" name="search.landing::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.landing::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>历史/猜你想搜词</b><br><span class="dim">tap</span></td>
+  <td>search.result<br><code class="dim">search.submit</code></td>
+  <td class="dim">IMG_8699</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.landing::1">
+    <label><input type="radio" name="search.landing::1" value="ok">对</label>
+    <label><input type="radio" name="search.landing::1" value="wrong">错</label>
+    <label><input type="radio" name="search.landing::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.landing::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>搜索按钮</b><br><span class="dim">tap</span></td>
+  <td>search.result<br><code class="dim">search.submit</code></td>
+  <td class="dim">IMG_8699</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.landing::2">
+    <label><input type="radio" name="search.landing::2" value="ok">对</label>
+    <label><input type="radio" name="search.landing::2" value="wrong">错</label>
+    <label><input type="radio" name="search.landing::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.landing::2">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">4</td>
+  <td><b>历史搜索-垃圾桶</b><br><span class="dim">tap</span></td>
+  <td>进入删除态:每个历史词出现 X<br><code class="dim">search.history.deleteMode.toggle</code></td>
+  <td class="dim">qa:Q3</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="search.landing::3">
+    <label><input type="radio" name="search.landing::3" value="ok">对</label>
+    <label><input type="radio" name="search.landing::3" value="wrong">错</label>
+    <label><input type="radio" name="search.landing::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.landing::3">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">5</td>
+  <td><b>历史词的 X</b><br><span class="dim">tap</span></td>
+  <td>searchHistory 移除该词<br><code class="dim">search.history.item.delete</code></td>
+  <td class="dim">qa:Q3</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="search.landing::4">
+    <label><input type="radio" name="search.landing::4" value="ok">对</label>
+    <label><input type="radio" name="search.landing::4" value="wrong">错</label>
+    <label><input type="radio" name="search.landing::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.landing::4">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">6</td>
+  <td><b>返回</b><br><span class="dim">back</span></td>
+  <td>home.feed<br><code class="dim">system.back</code></td>
+  <td class="dim">IMG_8699</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.landing::5">
+    <label><input type="radio" name="search.landing::5" value="ok">对</label>
+    <label><input type="radio" name="search.landing::5" value="wrong">错</label>
+    <label><input type="radio" name="search.landing::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.landing::5">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="search.landing" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="search.suggest">
+  <h2><code>search.suggest</code> 搜索联想
+      <span class="badge">P0</span>
+      <span class="badge kind">uiState-of:search.landing</span>
+      <span class="badge route">/search?q=*</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8700.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8700.PNG" loading="lazy" title="IMG_8700"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>联想词行</b><br><span class="dim">tap</span></td>
+  <td>search.result<br><code class="dim">search.submit</code></td>
+  <td class="dim">IMG_8700</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.suggest::0">
+    <label><input type="radio" name="search.suggest::0" value="ok">对</label>
+    <label><input type="radio" name="search.suggest::0" value="wrong">错</label>
+    <label><input type="radio" name="search.suggest::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.suggest::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="search.suggest" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="search.result">
+  <h2><code>search.result</code> 搜索结果页
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/search/result?q=</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8701.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8701.PNG" loading="lazy" title="IMG_8701"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8702.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8702.PNG" loading="lazy" title="IMG_8702"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8750.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8750.PNG" loading="lazy" title="IMG_8750"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>base</code> — 品牌官方卡(命中品牌词时)+排序栏+商品流</li><li><code>filterDrawer</code> — 全部筛选右侧抽屉(searchParam panel=filter)</li><li><code>noResult</code> — 无匹配时:不显示空态插画,直接展示推荐商品流</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>排序项</b><br><span class="dim">tap</span></td>
+  <td>结果重排(searchParam sort=)<br><code class="dim">searchResult.sort.set</code></td>
+  <td class="dim">IMG_8701</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.result::0">
+    <label><input type="radio" name="search.result::0" value="ok">对</label>
+    <label><input type="radio" name="search.result::0" value="wrong">错</label>
+    <label><input type="radio" name="search.result::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.result::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>筛选按钮</b><br><span class="dim">tap</span></td>
+  <td>打开筛选抽屉(panel=filter)<br><code class="dim">searchResult.filter.open</code></td>
+  <td class="dim">IMG_8702</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="search.result::1">
+    <label><input type="radio" name="search.result::1" value="ok">对</label>
+    <label><input type="radio" name="search.result::1" value="wrong">错</label>
+    <label><input type="radio" name="search.result::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.result::1">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">3</td>
+  <td><b>筛选-确定</b><br><span class="dim">tap</span></td>
+  <td>应用筛选条件并关抽屉<br><code class="dim">searchResult.filter.apply</code></td>
+  <td class="dim">IMG_8702</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="search.result::2">
+    <label><input type="radio" name="search.result::2" value="ok">对</label>
+    <label><input type="radio" name="search.result::2" value="wrong">错</label>
+    <label><input type="radio" name="search.result::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.result::2">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">4</td>
+  <td><b>筛选-清空选择</b><br><span class="dim">tap</span></td>
+  <td>清空已选条件<br><code class="dim">searchResult.filter.clear</code></td>
+  <td class="dim">IMG_8702</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="search.result::3">
+    <label><input type="radio" name="search.result::3" value="ok">对</label>
+    <label><input type="radio" name="search.result::3" value="wrong">错</label>
+    <label><input type="radio" name="search.result::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.result::3">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">5</td>
+  <td><b>商品卡</b><br><span class="dim">tap</span></td>
+  <td>detail.main<br><code class="dim">searchResult.item-open</code></td>
+  <td class="dim">IMG_8701</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="search.result::4">
+    <label><input type="radio" name="search.result::4" value="ok">对</label>
+    <label><input type="radio" name="search.result::4" value="wrong">错</label>
+    <label><input type="radio" name="search.result::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.result::4">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">6</td>
+  <td><b>品牌卡「进店」</b><br><span class="dim">tap</span></td>
+  <td>shop.home<br><code class="dim">searchResult.shop-open</code></td>
+  <td class="dim">IMG_8701</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="search.result::5">
+    <label><input type="radio" name="search.result::5" value="ok">对</label>
+    <label><input type="radio" name="search.result::5" value="wrong">错</label>
+    <label><input type="radio" name="search.result::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="search.result::5">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="search.result" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="detail.main">
+  <h2><code>detail.main</code> 商品详情页
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/item/:itemId</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8695.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8695.PNG" loading="lazy" title="IMG_8695"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8705.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8705.PNG" loading="lazy" title="IMG_8705"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8708.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8708.PNG" loading="lazy" title="IMG_8708"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8709.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8709.PNG" loading="lazy" title="IMG_8709"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>base</code> — 默认</li><li><code>added</code> — 加购成功:toast + 购物车角标+1</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>加入购物车</b><br><span class="dim">tap</span></td>
+  <td>打开 SKU 面板(panel=sku&amp;mode=cart)<br><code class="dim">detail.sku.openForCart</code></td>
+  <td class="dim">IMG_8705</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.main::0">
+    <label><input type="radio" name="detail.main::0" value="ok">对</label>
+    <label><input type="radio" name="detail.main::0" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>立即购买</b><br><span class="dim">tap</span></td>
+  <td>打开 SKU 面板(panel=sku&amp;mode=buy)<br><code class="dim">detail.sku.openForBuy</code></td>
+  <td class="dim">IMG_8705</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.main::1">
+    <label><input type="radio" name="detail.main::1" value="ok">对</label>
+    <label><input type="radio" name="detail.main::1" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::1">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">3</td>
+  <td><b>评价区入口</b><br><span class="dim">tap</span></td>
+  <td>打开评价弹层(panel=reviews)<br><code class="dim">detail.reviews.open</code></td>
+  <td class="dim">IMG_8706</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="detail.main::2">
+    <label><input type="radio" name="detail.main::2" value="ok">对</label>
+    <label><input type="radio" name="detail.main::2" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>店铺卡片/底栏店铺</b><br><span class="dim">tap</span></td>
+  <td>shop.home<br><code class="dim">detail.shop-open</code></td>
+  <td class="dim">IMG_8705</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.main::3">
+    <label><input type="radio" name="detail.main::3" value="ok">对</label>
+    <label><input type="radio" name="detail.main::3" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::3">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">5</td>
+  <td><b>底栏客服</b><br><span class="dim">tap</span></td>
+  <td>message.chat<br><code class="dim">detail.chat-open</code></td>
+  <td class="dim">IMG_8705</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="detail.main::4">
+    <label><input type="radio" name="detail.main::4" value="ok">对</label>
+    <label><input type="radio" name="detail.main::4" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::4">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">6</td>
+  <td><b>收藏(底栏)</b><br><span class="dim">tap</span></td>
+  <td>favorites 增删,图标实心切换<br><code class="dim">detail.favorite.toggle</code></td>
+  <td class="dim">IMG_8695</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.main::5">
+    <label><input type="radio" name="detail.main::5" value="ok">对</label>
+    <label><input type="radio" name="detail.main::5" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::5">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">7</td>
+  <td><b>返回</b><br><span class="dim">back</span></td>
+  <td>(上一页)<br><code class="dim">system.back</code></td>
+  <td class="dim">IMG_8695</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.main::6">
+    <label><input type="radio" name="detail.main::6" value="ok">对</label>
+    <label><input type="radio" name="detail.main::6" value="wrong">错</label>
+    <label><input type="radio" name="detail.main::6" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.main::6">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="detail.main" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="detail.skuPanel">
+  <h2><code>detail.skuPanel</code> SKU 选择面板
+      <span class="badge">P0</span>
+      <span class="badge kind">panel</span>
+      <span class="badge route">/item/:itemId?panel=sku&amp;mode=cart|buy</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8707.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8707.PNG" loading="lazy" title="IMG_8707"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>规格 chip</b><br><span class="dim">tap</span></td>
+  <td>选中规格,价格联动<br><code class="dim">sku.option.select</code></td>
+  <td class="dim">IMG_8707</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.skuPanel::0">
+    <label><input type="radio" name="detail.skuPanel::0" value="ok">对</label>
+    <label><input type="radio" name="detail.skuPanel::0" value="wrong">错</label>
+    <label><input type="radio" name="detail.skuPanel::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.skuPanel::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>数量 +/-</b><br><span class="dim">tap</span></td>
+  <td>数量增减,受限购约束<br><code class="dim">sku.qty.change</code></td>
+  <td class="dim">IMG_8707</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.skuPanel::1">
+    <label><input type="radio" name="detail.skuPanel::1" value="ok">对</label>
+    <label><input type="radio" name="detail.skuPanel::1" value="wrong">错</label>
+    <label><input type="radio" name="detail.skuPanel::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.skuPanel::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>加入购物车(mode=cart)</b><br><span class="dim">tap</span></td>
+  <td>cart.items 新增/合并,关面板,toast,角标+1<br><code class="dim">sku.addToCart.confirm</code></td>
+  <td class="dim">IMG_8707</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.skuPanel::2">
+    <label><input type="radio" name="detail.skuPanel::2" value="ok">对</label>
+    <label><input type="radio" name="detail.skuPanel::2" value="wrong">错</label>
+    <label><input type="radio" name="detail.skuPanel::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.skuPanel::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>立即购买(mode=buy)</b><br><span class="dim">tap</span></td>
+  <td>order.confirm<br><code class="dim">sku.buyNow.confirm</code></td>
+  <td class="dim">qa:Q4</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.skuPanel::3">
+    <label><input type="radio" name="detail.skuPanel::3" value="ok">对</label>
+    <label><input type="radio" name="detail.skuPanel::3" value="wrong">错</label>
+    <label><input type="radio" name="detail.skuPanel::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.skuPanel::3">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">5</td>
+  <td><b>遮罩/X</b><br><span class="dim">tap</span></td>
+  <td>关闭面板(back)<br><code class="dim">sku.panel.close</code></td>
+  <td class="dim">IMG_8707</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="detail.skuPanel::4">
+    <label><input type="radio" name="detail.skuPanel::4" value="ok">对</label>
+    <label><input type="radio" name="detail.skuPanel::4" value="wrong">错</label>
+    <label><input type="radio" name="detail.skuPanel::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.skuPanel::4">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="detail.skuPanel" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="detail.reviewsPanel">
+  <h2><code>detail.reviewsPanel</code> 评价弹层
+      <span class="badge">P1</span>
+      <span class="badge kind">panel</span>
+      <span class="badge route">/item/:itemId?panel=reviews</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8706.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8706.PNG" loading="lazy" title="IMG_8706"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P1">
+  <td class="num">1</td>
+  <td><b>标签 chip</b><br><span class="dim">tap</span></td>
+  <td>评价列表过滤<br><code class="dim">reviews.filter.set</code></td>
+  <td class="dim">IMG_8706</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="detail.reviewsPanel::0">
+    <label><input type="radio" name="detail.reviewsPanel::0" value="ok">对</label>
+    <label><input type="radio" name="detail.reviewsPanel::0" value="wrong">错</label>
+    <label><input type="radio" name="detail.reviewsPanel::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.reviewsPanel::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>X/遮罩</b><br><span class="dim">tap</span></td>
+  <td>关闭弹层<br><code class="dim">reviews.panel.close</code></td>
+  <td class="dim">IMG_8706</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="detail.reviewsPanel::1">
+    <label><input type="radio" name="detail.reviewsPanel::1" value="ok">对</label>
+    <label><input type="radio" name="detail.reviewsPanel::1" value="wrong">错</label>
+    <label><input type="radio" name="detail.reviewsPanel::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="detail.reviewsPanel::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="detail.reviewsPanel" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="shop.home">
+  <h2><code>shop.home</code> 店铺页
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/shop/:shopId?tab=home</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8703.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8703.PNG" loading="lazy" title="IMG_8703"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8704.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8704.PNG" loading="lazy" title="IMG_8704"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8710.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8710.PNG" loading="lazy" title="IMG_8710"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8711.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8711.PNG" loading="lazy" title="IMG_8711"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8712.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8712.PNG" loading="lazy" title="IMG_8712"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>tab.home</code> — 首页:头图+新品+会场入口</li><li><code>tab.items</code> — 宝贝:商品列表(综合/销量/价格排序) <span class="inf">inferred</span></li><li><code>tab.posts</code> — 晒单:笔记/直播/讲解 + 买家秀瀑布流</li><li><code>tab.member</code> — 会员:入会卡+优先购</li><li><code>morePanel</code> — 右上更多面板(panel=more)</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>关注按钮</b><br><span class="dim">tap</span></td>
+  <td>followedShops 增删,按钮变「已关注」<br><code class="dim">shop.follow.toggle</code></td>
+  <td class="dim">IMG_8703</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="shop.home::0">
+    <label><input type="radio" name="shop.home::0" value="ok">对</label>
+    <label><input type="radio" name="shop.home::0" value="wrong">错</label>
+    <label><input type="radio" name="shop.home::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="shop.home::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>店铺Tab</b><br><span class="dim">tap</span></td>
+  <td>切换 tab searchParam<br><code class="dim">shop.tab.switch</code></td>
+  <td class="dim">IMG_8703</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="shop.home::1">
+    <label><input type="radio" name="shop.home::1" value="ok">对</label>
+    <label><input type="radio" name="shop.home::1" value="wrong">错</label>
+    <label><input type="radio" name="shop.home::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="shop.home::1">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">3</td>
+  <td><b>商品卡</b><br><span class="dim">tap</span></td>
+  <td>detail.main<br><code class="dim">shop.item-open</code></td>
+  <td class="dim">IMG_8703</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="shop.home::2">
+    <label><input type="radio" name="shop.home::2" value="ok">对</label>
+    <label><input type="radio" name="shop.home::2" value="wrong">错</label>
+    <label><input type="radio" name="shop.home::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="shop.home::2">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">4</td>
+  <td><b>右上更多</b><br><span class="dim">tap</span></td>
+  <td>打开 morePanel<br><code class="dim">shop.more.open</code></td>
+  <td class="dim">IMG_8712</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="shop.home::3">
+    <label><input type="radio" name="shop.home::3" value="ok">对</label>
+    <label><input type="radio" name="shop.home::3" value="wrong">错</label>
+    <label><input type="radio" name="shop.home::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="shop.home::3">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">5</td>
+  <td><b>会员-立即加入</b><br><span class="dim">tap</span></td>
+  <td>memberShops 增加<br><code class="dim">shop.member.join</code></td>
+  <td class="dim">IMG_8711</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="shop.home::4">
+    <label><input type="radio" name="shop.home::4" value="ok">对</label>
+    <label><input type="radio" name="shop.home::4" value="wrong">错</label>
+    <label><input type="radio" name="shop.home::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="shop.home::4">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="shop.home" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="cart.main">
+  <h2><code>cart.main</code> 购物车
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/cart</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8698.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8698.PNG" loading="lazy" title="IMG_8698"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8719.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8719.PNG" loading="lazy" title="IMG_8719"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8722.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8722.PNG" loading="lazy" title="IMG_8722"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8724.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8724.PNG" loading="lazy" title="IMG_8724"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>default</code> — 店铺分组列表+结算栏</li><li><code>selected</code> — 勾选后:合计金额/结算(n) 联动,凑单提示</li><li><code>manage</code> — 管理模式:分享/移入收藏/删除底栏</li><li><code>empty</code> — 空购物车 <span class="inf">inferred</span></li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>商品勾选框</b><br><span class="dim">tap</span></td>
+  <td>selected 集合增删,合计重算<br><code class="dim">cart.item.select.toggle</code></td>
+  <td class="dim">IMG_8719</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="cart.main::0">
+    <label><input type="radio" name="cart.main::0" value="ok">对</label>
+    <label><input type="radio" name="cart.main::0" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>店铺勾选框</b><br><span class="dim">tap</span></td>
+  <td>该店全选/取消<br><code class="dim">cart.shop.select.toggle</code></td>
+  <td class="dim">IMG_8719</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::1">
+    <label><input type="radio" name="cart.main::1" value="ok">对</label>
+    <label><input type="radio" name="cart.main::1" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>全选</b><br><span class="dim">tap</span></td>
+  <td>全部勾选/取消<br><code class="dim">cart.selectAll.toggle</code></td>
+  <td class="dim">IMG_8698</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="cart.main::2">
+    <label><input type="radio" name="cart.main::2" value="ok">对</label>
+    <label><input type="radio" name="cart.main::2" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>数量步进器</b><br><span class="dim">tap</span></td>
+  <td>数量增减,合计重算<br><code class="dim">cart.item.qty.change</code></td>
+  <td class="dim">IMG_8698</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="cart.main::3">
+    <label><input type="radio" name="cart.main::3" value="ok">对</label>
+    <label><input type="radio" name="cart.main::3" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::3">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">5</td>
+  <td><b>结算按钮</b><br><span class="dim">tap</span></td>
+  <td>order.confirm<br><code class="dim">cart.checkout.open</code></td>
+  <td class="dim">IMG_8724</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="cart.main::4">
+    <label><input type="radio" name="cart.main::4" value="ok">对</label>
+    <label><input type="radio" name="cart.main::4" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::4">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">6</td>
+  <td><b>管理</b><br><span class="dim">tap</span></td>
+  <td>进入/退出管理模式<br><code class="dim">cart.manage.toggle</code></td>
+  <td class="dim">IMG_8722</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::5">
+    <label><input type="radio" name="cart.main::5" value="ok">对</label>
+    <label><input type="radio" name="cart.main::5" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::5">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">7</td>
+  <td><b>管理-删除</b><br><span class="dim">tap</span></td>
+  <td>选中项从 cart.items 移除<br><code class="dim">cart.item.delete</code></td>
+  <td class="dim">IMG_8722</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="cart.main::6">
+    <label><input type="radio" name="cart.main::6" value="ok">对</label>
+    <label><input type="radio" name="cart.main::6" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::6" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::6">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">8</td>
+  <td><b>管理-移入收藏</b><br><span class="dim">tap</span></td>
+  <td>移出购物车,favorites 增加<br><code class="dim">cart.item.moveToFavorites</code></td>
+  <td class="dim">IMG_8722</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::7">
+    <label><input type="radio" name="cart.main::7" value="ok">对</label>
+    <label><input type="radio" name="cart.main::7" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::7" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::7">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">9</td>
+  <td><b>管理-分享</b><br><span class="dim">tap</span></td>
+  <td>打开分享弹层(panel=share)<br><code class="dim">cart.share.open</code></td>
+  <td class="dim">IMG_8723</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="cart.main::8">
+    <label><input type="radio" name="cart.main::8" value="ok">对</label>
+    <label><input type="radio" name="cart.main::8" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::8" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::8">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">10</td>
+  <td><b>商品行</b><br><span class="dim">tap</span></td>
+  <td>detail.main<br><code class="dim">cart.item-open</code></td>
+  <td class="dim">qa:Q5</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::9">
+    <label><input type="radio" name="cart.main::9" value="ok">对</label>
+    <label><input type="radio" name="cart.main::9" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::9" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::9">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">11</td>
+  <td><b>商品行左滑</b><br><span class="dim">swipe-left</span></td>
+  <td>露出按钮组:更多/移入收藏/加入分组/找同款/删除<br><code class="dim">cart.item.swipeActions</code></td>
+  <td class="dim">qa:Q6</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::10">
+    <label><input type="radio" name="cart.main::10" value="ok">对</label>
+    <label><input type="radio" name="cart.main::10" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::10" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::10">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">12</td>
+  <td><b>左滑-删除</b><br><span class="dim">tap</span></td>
+  <td>cart.items 移除该项<br><code class="dim">cart.item.swipe.delete</code></td>
+  <td class="dim">qa:Q6</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::11">
+    <label><input type="radio" name="cart.main::11" value="ok">对</label>
+    <label><input type="radio" name="cart.main::11" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::11" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::11">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">13</td>
+  <td><b>左滑-移入收藏</b><br><span class="dim">tap</span></td>
+  <td>移出购物车,favorites 增加<br><code class="dim">cart.item.swipe.moveToFavorites</code></td>
+  <td class="dim">qa:Q6</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="cart.main::12">
+    <label><input type="radio" name="cart.main::12" value="ok">对</label>
+    <label><input type="radio" name="cart.main::12" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::12" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::12">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">14</td>
+  <td><b>左滑-加入分组/找同款/更多</b><br><span class="dim">tap</span></td>
+  <td>P2:toast 或浅实现<br><code class="dim">—</code></td>
+  <td class="dim">qa:Q6</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="cart.main::13">
+    <label><input type="radio" name="cart.main::13" value="ok">对</label>
+    <label><input type="radio" name="cart.main::13" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::13" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::13">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">15</td>
+  <td><b>商品行「明细」</b><br><span class="dim">tap</span></td>
+  <td>打开价格走势弹层(panel=price)<br><code class="dim">cart.pricePanel.open</code></td>
+  <td class="dim">qa:Q7</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="cart.main::14">
+    <label><input type="radio" name="cart.main::14" value="ok">对</label>
+    <label><input type="radio" name="cart.main::14" value="wrong">错</label>
+    <label><input type="radio" name="cart.main::14" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.main::14">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="cart.main" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="cart.sharePanel">
+  <h2><code>cart.sharePanel</code> 购物车分享弹层
+      <span class="badge">P2</span>
+      <span class="badge kind">panel</span>
+      <span class="badge route">/cart?panel=share</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8723.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8723.PNG" loading="lazy" title="IMG_8723"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-wontfix">
+  <td class="num">1</td>
+  <td><b>渠道按钮</b><br><span class="dim">tap</span></td>
+  <td>wontfix:外部分享无真实后果,toast 提示<br><code class="dim">—</code></td>
+  <td class="dim">IMG_8723</td>
+  <td class="prio">wontfix</td>
+  <td class="verdict" data-key="cart.sharePanel::0">
+    <label><input type="radio" name="cart.sharePanel::0" value="ok">对</label>
+    <label><input type="radio" name="cart.sharePanel::0" value="wrong">错</label>
+    <label><input type="radio" name="cart.sharePanel::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.sharePanel::0">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">2</td>
+  <td><b>取消/遮罩</b><br><span class="dim">tap</span></td>
+  <td>关闭<br><code class="dim">cart.share.close</code></td>
+  <td class="dim">IMG_8723</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="cart.sharePanel::1">
+    <label><input type="radio" name="cart.sharePanel::1" value="ok">对</label>
+    <label><input type="radio" name="cart.sharePanel::1" value="wrong">错</label>
+    <label><input type="radio" name="cart.sharePanel::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.sharePanel::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="cart.sharePanel" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="cart.pricePanel">
+  <h2><code>cart.pricePanel</code> 价格走势弹层
+      <span class="badge">P2</span>
+      <span class="badge kind">panel</span>
+      <span class="badge route">/cart?panel=price&amp;item=</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8720.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8720.PNG" loading="lazy" title="IMG_8720"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P2">
+  <td class="num">1</td>
+  <td><b>提醒我</b><br><span class="dim">tap</span></td>
+  <td>priceAlerts 增加,按钮变已设置<br><code class="dim">cart.priceAlert.set</code></td>
+  <td class="dim">IMG_8720</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="cart.pricePanel::0">
+    <label><input type="radio" name="cart.pricePanel::0" value="ok">对</label>
+    <label><input type="radio" name="cart.pricePanel::0" value="wrong">错</label>
+    <label><input type="radio" name="cart.pricePanel::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="cart.pricePanel::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="cart.pricePanel" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="order.confirm">
+  <h2><code>order.confirm</code> 确认订单
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/order/confirm</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8725.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8725.PNG" loading="lazy" title="IMG_8725"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8726.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8726.PNG" loading="lazy" title="IMG_8726"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>base</code> — 默认</li><li><code>detailExpanded</code> — 价格明细+支付方式展开(向上滚动或点明细)</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>地址卡</b><br><span class="dim">tap</span></td>
+  <td>address.list<br><code class="dim">orderConfirm.address.change</code></td>
+  <td class="dim">IMG_8725</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="order.confirm::0">
+    <label><input type="radio" name="order.confirm::0" value="ok">对</label>
+    <label><input type="radio" name="order.confirm::0" value="wrong">错</label>
+    <label><input type="radio" name="order.confirm::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.confirm::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>支付方式单选</b><br><span class="dim">tap</span></td>
+  <td>payMethod 切换<br><code class="dim">orderConfirm.payMethod.set</code></td>
+  <td class="dim">IMG_8726</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="order.confirm::1">
+    <label><input type="radio" name="order.confirm::1" value="ok">对</label>
+    <label><input type="radio" name="order.confirm::1" value="wrong">错</label>
+    <label><input type="radio" name="order.confirm::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.confirm::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>立即支付</b><br><span class="dim">tap</span></td>
+  <td>打开支付密码弹层(panel=pay)<br><code class="dim">orderConfirm.pay.open</code></td>
+  <td class="dim">IMG_8725</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="order.confirm::2">
+    <label><input type="radio" name="order.confirm::2" value="ok">对</label>
+    <label><input type="radio" name="order.confirm::2" value="wrong">错</label>
+    <label><input type="radio" name="order.confirm::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.confirm::2">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">4</td>
+  <td><b>备注</b><br><span class="dim">tap</span></td>
+  <td>备注输入(订单字段)<br><code class="dim">orderConfirm.note.edit</code></td>
+  <td class="dim">IMG_8725</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="order.confirm::3">
+    <label><input type="radio" name="order.confirm::3" value="ok">对</label>
+    <label><input type="radio" name="order.confirm::3" value="wrong">错</label>
+    <label><input type="radio" name="order.confirm::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.confirm::3">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">5</td>
+  <td><b>返回</b><br><span class="dim">back</span></td>
+  <td>(上一页)<br><code class="dim">system.back</code></td>
+  <td class="dim">IMG_8725</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="order.confirm::4">
+    <label><input type="radio" name="order.confirm::4" value="ok">对</label>
+    <label><input type="radio" name="order.confirm::4" value="wrong">错</label>
+    <label><input type="radio" name="order.confirm::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.confirm::4">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="order.confirm" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="order.payPanel">
+  <h2><code>order.payPanel</code> 支付密码弹层(模拟)
+      <span class="badge">P0</span>
+      <span class="badge kind">panel</span>
+      <span class="badge route">/order/confirm?panel=pay</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8746.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8746.PNG" loading="lazy" title="IMG_8746"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>数字键</b><br><span class="dim">tap</span></td>
+  <td>密码格填充;满6位→订单创建(状态待发货),清空购物车选中项,跳支付成功页<br><code class="dim">pay.password.input</code></td>
+  <td class="dim">IMG_8746</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="order.payPanel::0">
+    <label><input type="radio" name="order.payPanel::0" value="ok">对</label>
+    <label><input type="radio" name="order.payPanel::0" value="wrong">错</label>
+    <label><input type="radio" name="order.payPanel::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.payPanel::0">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">2</td>
+  <td><b>支付渠道</b><br><span class="dim">tap</span></td>
+  <td>渠道选中切换<br><code class="dim">pay.channel.set</code></td>
+  <td class="dim">IMG_8746</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="order.payPanel::1">
+    <label><input type="radio" name="order.payPanel::1" value="ok">对</label>
+    <label><input type="radio" name="order.payPanel::1" value="wrong">错</label>
+    <label><input type="radio" name="order.payPanel::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.payPanel::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>X</b><br><span class="dim">tap</span></td>
+  <td>关闭弹层,订单留在待付款<br><code class="dim">pay.panel.close</code></td>
+  <td class="dim">IMG_8746</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="order.payPanel::2">
+    <label><input type="radio" name="order.payPanel::2" value="ok">对</label>
+    <label><input type="radio" name="order.payPanel::2" value="wrong">错</label>
+    <label><input type="radio" name="order.payPanel::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.payPanel::2">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="order.payPanel" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="order.paySuccess">
+  <h2><code>order.paySuccess</code> 支付成功页
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/order/success/:orderId</span></h2>
+  <p class="note-line">📌 未拍到(支付瞬间难截屏),整页 inferred,样式按支付宝成功页惯例</p>
+  <div class="body">
+    <div class="shots"><div class="noimg">无截图证据(inferred 节点)</div></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class="inferred prio-P1">
+  <td class="num">1</td>
+  <td><b>查看订单</b><br><span class="dim">tap</span></td>
+  <td>orders.detail<br><code class="dim">paySuccess.order-open</code></td>
+  <td class="dim">inferred ⚠️</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="order.paySuccess::0">
+    <label><input type="radio" name="order.paySuccess::0" value="ok">对</label>
+    <label><input type="radio" name="order.paySuccess::0" value="wrong">错</label>
+    <label><input type="radio" name="order.paySuccess::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.paySuccess::0">
+  </td>
+</tr>
+<tr class="inferred prio-P1">
+  <td class="num">2</td>
+  <td><b>返回首页</b><br><span class="dim">tap</span></td>
+  <td>home.feed<br><code class="dim">paySuccess.home-open</code></td>
+  <td class="dim">inferred ⚠️</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="order.paySuccess::1">
+    <label><input type="radio" name="order.paySuccess::1" value="ok">对</label>
+    <label><input type="radio" name="order.paySuccess::1" value="wrong">错</label>
+    <label><input type="radio" name="order.paySuccess::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="order.paySuccess::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="order.paySuccess" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="orders.list">
+  <h2><code>orders.list</code> 我的订单
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/orders?tab=</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8728.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8728.PNG" loading="lazy" title="IMG_8728"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8730.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8730.PNG" loading="lazy" title="IMG_8730"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8741.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8741.PNG" loading="lazy" title="IMG_8741"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8742.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8742.PNG" loading="lazy" title="IMG_8742"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>tab.all|pending|shipped|receiving|review</code> — 状态 Tab:全部/待付款/待发货/待收货/(待)评价</li><li><code>tab.refund</code> — 退款/售后 Tab:退款条目卡</li><li><code>empty</code> — 空态:插画+「您还没有相关的订单」+推荐流</li><li><code>confirmReceiptPanel</code> — 确认收货弹层(panel=confirmReceipt)</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>状态 Tab</b><br><span class="dim">tap</span></td>
+  <td>列表过滤(searchParam tab=)<br><code class="dim">orders.tab.switch</code></td>
+  <td class="dim">IMG_8730</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.list::0">
+    <label><input type="radio" name="orders.list::0" value="ok">对</label>
+    <label><input type="radio" name="orders.list::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>订单卡</b><br><span class="dim">tap</span></td>
+  <td>orders.detail<br><code class="dim">orders.detail-open</code></td>
+  <td class="dim">IMG_8730</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.list::1">
+    <label><input type="radio" name="orders.list::1" value="ok">对</label>
+    <label><input type="radio" name="orders.list::1" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>确认收货</b><br><span class="dim">tap</span></td>
+  <td>打开确认收货弹层<br><code class="dim">orders.confirmReceipt.open</code></td>
+  <td class="dim">IMG_8742</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.list::2">
+    <label><input type="radio" name="orders.list::2" value="ok">对</label>
+    <label><input type="radio" name="orders.list::2" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>弹层-确认收货</b><br><span class="dim">tap</span></td>
+  <td>订单状态→交易成功(待评价)<br><code class="dim">orders.confirmReceipt.confirm</code></td>
+  <td class="dim">IMG_8742</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.list::3">
+    <label><input type="radio" name="orders.list::3" value="ok">对</label>
+    <label><input type="radio" name="orders.list::3" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::3">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">5</td>
+  <td><b>查看物流</b><br><span class="dim">tap</span></td>
+  <td>orders.logistics<br><code class="dim">orders.logistics-open</code></td>
+  <td class="dim">IMG_8730</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.list::4">
+    <label><input type="radio" name="orders.list::4" value="ok">对</label>
+    <label><input type="radio" name="orders.list::4" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::4">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">6</td>
+  <td><b>延长收货</b><br><span class="dim">tap</span></td>
+  <td>自动确认时间+3天,toast<br><code class="dim">orders.extendReceipt</code></td>
+  <td class="dim">IMG_8730</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="orders.list::5">
+    <label><input type="radio" name="orders.list::5" value="ok">对</label>
+    <label><input type="radio" name="orders.list::5" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::5">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">7</td>
+  <td><b>退款条目-删除记录</b><br><span class="dim">tap</span></td>
+  <td>refunds 移除该条<br><code class="dim">orders.refund.deleteRecord</code></td>
+  <td class="dim">IMG_8741</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="orders.list::6">
+    <label><input type="radio" name="orders.list::6" value="ok">对</label>
+    <label><input type="radio" name="orders.list::6" value="wrong">错</label>
+    <label><input type="radio" name="orders.list::6" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.list::6">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.list" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="orders.detail">
+  <h2><code>orders.detail</code> 订单详情
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/orders/:orderId</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8747.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8747.PNG" loading="lazy" title="IMG_8747"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8737.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8737.PNG" loading="lazy" title="IMG_8737"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8739.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8739.PNG" loading="lazy" title="IMG_8739"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8740.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8740.PNG" loading="lazy" title="IMG_8740"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>pendingPayment</code> — 待付款:需付款金额+继续付款+支付倒计时</li><li><code>shipped</code> — 已发货:自动确认倒计时+延长收货/查看物流/确认收货</li><li><code>completed</code> — 交易成功:查看物流/加入购物车/再买一单</li><li><code>servicePanel</code> — 服务保障弹层(panel=service)</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>继续付款</b><br><span class="dim">tap</span></td>
+  <td>打开支付密码弹层<br><code class="dim">orderDetail.pay.open</code></td>
+  <td class="dim">IMG_8747</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.detail::0">
+    <label><input type="radio" name="orders.detail::0" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>申请售后</b><br><span class="dim">tap</span></td>
+  <td>打开售后类型弹层(panel=refundType)<br><code class="dim">orderDetail.refund.open</code></td>
+  <td class="dim">IMG_8737</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.detail::1">
+    <label><input type="radio" name="orders.detail::1" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::1" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>确认收货</b><br><span class="dim">tap</span></td>
+  <td>确认收货弹层→状态流转<br><code class="dim">orderDetail.confirmReceipt</code></td>
+  <td class="dim">IMG_8737</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.detail::2">
+    <label><input type="radio" name="orders.detail::2" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::2" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::2">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">4</td>
+  <td><b>查看物流</b><br><span class="dim">tap</span></td>
+  <td>orders.logistics<br><code class="dim">orderDetail.logistics-open</code></td>
+  <td class="dim">IMG_8737</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.detail::3">
+    <label><input type="radio" name="orders.detail::3" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::3" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::3">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">5</td>
+  <td><b>订单编号-复制</b><br><span class="dim">tap</span></td>
+  <td>写入 OS 剪贴板,toast<br><code class="dim">orderDetail.orderNo.copy</code></td>
+  <td class="dim">IMG_8738</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.detail::4">
+    <label><input type="radio" name="orders.detail::4" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::4" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::4">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">6</td>
+  <td><b>再买一单</b><br><span class="dim">tap</span></td>
+  <td>商品加入购物车并跳购物车<br><code class="dim">orderDetail.buyAgain</code></td>
+  <td class="dim">IMG_8739</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.detail::5">
+    <label><input type="radio" name="orders.detail::5" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::5" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::5">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">7</td>
+  <td><b>服务保障-查看更多</b><br><span class="dim">tap</span></td>
+  <td>服务保障弹层<br><code class="dim">orderDetail.service.open</code></td>
+  <td class="dim">IMG_8740</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="orders.detail::6">
+    <label><input type="radio" name="orders.detail::6" value="ok">对</label>
+    <label><input type="radio" name="orders.detail::6" value="wrong">错</label>
+    <label><input type="radio" name="orders.detail::6" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.detail::6">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.detail" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="orders.logistics">
+  <h2><code>orders.logistics</code> 物流详情
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/orders/:orderId/logistics</span></h2>
+  <p class="note-line">📌 时间轴结构经 qa:Q1 确认(地图顶部+最新在上);虚拟商品显示「无需物流」特例(IMG_8738)</p>
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8738.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8738.PNG" loading="lazy" title="IMG_8738"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P1">
+  <td class="num">1</td>
+  <td><b>返回</b><br><span class="dim">back</span></td>
+  <td>orders.detail<br><code class="dim">system.back</code></td>
+  <td class="dim">IMG_8738</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.logistics::0">
+    <label><input type="radio" name="orders.logistics::0" value="ok">对</label>
+    <label><input type="radio" name="orders.logistics::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.logistics::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.logistics::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.logistics" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="orders.refundTypePanel">
+  <h2><code>orders.refundTypePanel</code> 选择售后类型弹层
+      <span class="badge">P0</span>
+      <span class="badge kind">panel</span>
+      <span class="badge route">/orders/:orderId?panel=refundType</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8743.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8743.PNG" loading="lazy" title="IMG_8743"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>类型单选</b><br><span class="dim">tap</span></td>
+  <td>refundType 选中<br><code class="dim">refund.type.select</code></td>
+  <td class="dim">IMG_8743</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.refundTypePanel::0">
+    <label><input type="radio" name="orders.refundTypePanel::0" value="ok">对</label>
+    <label><input type="radio" name="orders.refundTypePanel::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.refundTypePanel::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.refundTypePanel::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>下一步</b><br><span class="dim">tap</span></td>
+  <td>orders.refundForm<br><code class="dim">refund.form-open</code></td>
+  <td class="dim">IMG_8743</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.refundTypePanel::1">
+    <label><input type="radio" name="orders.refundTypePanel::1" value="ok">对</label>
+    <label><input type="radio" name="orders.refundTypePanel::1" value="wrong">错</label>
+    <label><input type="radio" name="orders.refundTypePanel::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.refundTypePanel::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.refundTypePanel" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="orders.refundForm">
+  <h2><code>orders.refundForm</code> 退款申请表单
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/orders/:orderId/refund</span></h2>
+  <p class="note-line">📌 字段经 qa:Q2 确认:仅退款原因必填;页面布局样式仍为 inferred</p>
+  <div class="body">
+    <div class="shots"><div class="noimg">无截图证据(inferred 节点)</div></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>原因选择</b><br><span class="dim">tap</span></td>
+  <td>reason 选中(必填)<br><code class="dim">refund.reason.select</code></td>
+  <td class="dim">qa:Q2</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.refundForm::0">
+    <label><input type="radio" name="orders.refundForm::0" value="ok">对</label>
+    <label><input type="radio" name="orders.refundForm::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.refundForm::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.refundForm::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>提交</b><br><span class="dim">tap</span></td>
+  <td>refunds 新增(状态:处理中→模拟秒批为退款成功),订单移入退款/售后<br><code class="dim">refund.submit</code></td>
+  <td class="dim">qa:Q2</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="orders.refundForm::1">
+    <label><input type="radio" name="orders.refundForm::1" value="ok">对</label>
+    <label><input type="radio" name="orders.refundForm::1" value="wrong">错</label>
+    <label><input type="radio" name="orders.refundForm::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.refundForm::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.refundForm" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="orders.reviewCenter">
+  <h2><code>orders.reviewCenter</code> 评价中心
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/review-center</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8729.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8729.PNG" loading="lazy" title="IMG_8729"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P1">
+  <td class="num">1</td>
+  <td><b>去评价</b><br><span class="dim">tap</span></td>
+  <td>orders.reviewWrite<br><code class="dim">reviewCenter.write-open</code></td>
+  <td class="dim">IMG_8729</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.reviewCenter::0">
+    <label><input type="radio" name="orders.reviewCenter::0" value="ok">对</label>
+    <label><input type="radio" name="orders.reviewCenter::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.reviewCenter::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.reviewCenter::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.reviewCenter" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="orders.reviewWrite">
+  <h2><code>orders.reviewWrite</code> 评价填写
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/review/write/:orderId</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8745.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8745.PNG" loading="lazy" title="IMG_8745"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P2">
+  <td class="num">1</td>
+  <td><b>标签 chip</b><br><span class="dim">tap</span></td>
+  <td>文字框追加标签词<br><code class="dim">review.tag.append</code></td>
+  <td class="dim">IMG_8745</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="orders.reviewWrite::0">
+    <label><input type="radio" name="orders.reviewWrite::0" value="ok">对</label>
+    <label><input type="radio" name="orders.reviewWrite::0" value="wrong">错</label>
+    <label><input type="radio" name="orders.reviewWrite::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.reviewWrite::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>发布</b><br><span class="dim">tap</span></td>
+  <td>reviews 新增,订单移入已评价<br><code class="dim">review.submit</code></td>
+  <td class="dim">IMG_8745</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="orders.reviewWrite::1">
+    <label><input type="radio" name="orders.reviewWrite::1" value="ok">对</label>
+    <label><input type="radio" name="orders.reviewWrite::1" value="wrong">错</label>
+    <label><input type="radio" name="orders.reviewWrite::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="orders.reviewWrite::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="orders.reviewWrite" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="mine.main">
+  <h2><code>mine.main</code> 我的淘宝
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/me</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8727.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8727.PNG" loading="lazy" title="IMG_8727"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8732.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8732.PNG" loading="lazy" title="IMG_8732"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>expanded</code> — 默认全景</li><li><code>scrolled</code> — 下滑收起态+猜你喜欢/我的收藏/好友动态切换</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>我的订单-全部</b><br><span class="dim">tap</span></td>
+  <td>orders.list<br><code class="dim">mine.orders-open</code></td>
+  <td class="dim">IMG_8727</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="mine.main::0">
+    <label><input type="radio" name="mine.main::0" value="ok">对</label>
+    <label><input type="radio" name="mine.main::0" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>订单状态入口</b><br><span class="dim">tap</span></td>
+  <td>orders.list<br><code class="dim">mine.orders-open.switch</code></td>
+  <td class="dim">IMG_8727</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="mine.main::1">
+    <label><input type="radio" name="mine.main::1" value="ok">对</label>
+    <label><input type="radio" name="mine.main::1" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::1">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">3</td>
+  <td><b>待评价入口</b><br><span class="dim">tap</span></td>
+  <td>orders.reviewCenter<br><code class="dim">mine.reviewCenter-open</code></td>
+  <td class="dim">IMG_8729</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.main::2">
+    <label><input type="radio" name="mine.main::2" value="ok">对</label>
+    <label><input type="radio" name="mine.main::2" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>设置</b><br><span class="dim">tap</span></td>
+  <td>settings.main<br><code class="dim">mine.settings-open</code></td>
+  <td class="dim">IMG_8736</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="mine.main::3">
+    <label><input type="radio" name="mine.main::3" value="ok">对</label>
+    <label><input type="radio" name="mine.main::3" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::3">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">5</td>
+  <td><b>收藏格</b><br><span class="dim">tap</span></td>
+  <td>mine.favorites<br><code class="dim">mine.favorites-open</code></td>
+  <td class="dim">IMG_8748</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.main::4">
+    <label><input type="radio" name="mine.main::4" value="ok">对</label>
+    <label><input type="radio" name="mine.main::4" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::4">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">6</td>
+  <td><b>足迹格</b><br><span class="dim">tap</span></td>
+  <td>mine.footprints<br><code class="dim">mine.footprints-open</code></td>
+  <td class="dim">IMG_8749</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.main::5">
+    <label><input type="radio" name="mine.main::5" value="ok">对</label>
+    <label><input type="radio" name="mine.main::5" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::5">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">7</td>
+  <td><b>优惠券格</b><br><span class="dim">tap</span></td>
+  <td>mine.coupons<br><code class="dim">mine.coupons-open</code></td>
+  <td class="dim">IMG_8731</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.main::6">
+    <label><input type="radio" name="mine.main::6" value="ok">对</label>
+    <label><input type="radio" name="mine.main::6" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::6" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::6">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">8</td>
+  <td><b>地址入口</b><br><span class="dim">tap</span></td>
+  <td>address.list<br><code class="dim">mine.address-open</code></td>
+  <td class="dim">IMG_8733</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="mine.main::7">
+    <label><input type="radio" name="mine.main::7" value="ok">对</label>
+    <label><input type="radio" name="mine.main::7" value="wrong">错</label>
+    <label><input type="radio" name="mine.main::7" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.main::7">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="mine.main" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="mine.coupons">
+  <h2><code>mine.coupons</code> 我的权益(券)
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/me/coupons</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8731.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8731.PNG" loading="lazy" title="IMG_8731"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P1">
+  <td class="num">1</td>
+  <td><b>分类 Tab</b><br><span class="dim">tap</span></td>
+  <td>券列表过滤<br><code class="dim">coupons.filter.switch</code></td>
+  <td class="dim">IMG_8731</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.coupons::0">
+    <label><input type="radio" name="mine.coupons::0" value="ok">对</label>
+    <label><input type="radio" name="mine.coupons::0" value="wrong">错</label>
+    <label><input type="radio" name="mine.coupons::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.coupons::0">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">2</td>
+  <td><b>使用按钮</b><br><span class="dim">tap</span></td>
+  <td>search.result<br><code class="dim">coupons.use-open</code></td>
+  <td class="dim">qa:Q8</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="mine.coupons::1">
+    <label><input type="radio" name="mine.coupons::1" value="ok">对</label>
+    <label><input type="radio" name="mine.coupons::1" value="wrong">错</label>
+    <label><input type="radio" name="mine.coupons::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.coupons::1">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="mine.coupons" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="mine.favorites">
+  <h2><code>mine.favorites</code> 我的收藏
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/me/favorites</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8748.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8748.PNG" loading="lazy" title="IMG_8748"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P1">
+  <td class="num">1</td>
+  <td><b>收藏卡</b><br><span class="dim">tap</span></td>
+  <td>detail.main<br><code class="dim">favorites.item-open</code></td>
+  <td class="dim">IMG_8748</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.favorites::0">
+    <label><input type="radio" name="mine.favorites::0" value="ok">对</label>
+    <label><input type="radio" name="mine.favorites::0" value="wrong">错</label>
+    <label><input type="radio" name="mine.favorites::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.favorites::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>收藏卡长按</b><br><span class="dim">long-press</span></td>
+  <td>弹出操作菜单(含取消收藏)<br><code class="dim">favorites.item.menu.open</code></td>
+  <td class="dim">qa:Q9</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.favorites::1">
+    <label><input type="radio" name="mine.favorites::1" value="ok">对</label>
+    <label><input type="radio" name="mine.favorites::1" value="wrong">错</label>
+    <label><input type="radio" name="mine.favorites::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.favorites::1">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">3</td>
+  <td><b>收藏卡左滑</b><br><span class="dim">swipe-left</span></td>
+  <td>露出操作按钮(含取消收藏)——与长按等效<br><code class="dim">favorites.item.swipeActions</code></td>
+  <td class="dim">qa:Q9</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="mine.favorites::2">
+    <label><input type="radio" name="mine.favorites::2" value="ok">对</label>
+    <label><input type="radio" name="mine.favorites::2" value="wrong">错</label>
+    <label><input type="radio" name="mine.favorites::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.favorites::2">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">4</td>
+  <td><b>取消收藏(菜单/左滑内)</b><br><span class="dim">tap</span></td>
+  <td>favorites 移除该项<br><code class="dim">favorites.item.remove</code></td>
+  <td class="dim">qa:Q9</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.favorites::3">
+    <label><input type="radio" name="mine.favorites::3" value="ok">对</label>
+    <label><input type="radio" name="mine.favorites::3" value="wrong">错</label>
+    <label><input type="radio" name="mine.favorites::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.favorites::3">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="mine.favorites" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="mine.footprints">
+  <h2><code>mine.footprints</code> 我的足迹
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/me/footprints</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8749.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8749.PNG" loading="lazy" title="IMG_8749"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P1">
+  <td class="num">1</td>
+  <td><b>足迹卡</b><br><span class="dim">tap</span></td>
+  <td>detail.main<br><code class="dim">footprints.item-open</code></td>
+  <td class="dim">IMG_8749</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="mine.footprints::0">
+    <label><input type="radio" name="mine.footprints::0" value="ok">对</label>
+    <label><input type="radio" name="mine.footprints::0" value="wrong">错</label>
+    <label><input type="radio" name="mine.footprints::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="mine.footprints::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="mine.footprints" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="address.list">
+  <h2><code>address.list</code> 收货地址
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/me/address?mode=manage|select</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8733.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8733.PNG" loading="lazy" title="IMG_8733"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>view</code> — 默认浏览/选择</li><li><code>manage</code> — 管理模式:每条地址左下角出现「默认地址」勾选框</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>新增地址</b><br><span class="dim">tap</span></td>
+  <td>address.edit<br><code class="dim">address.new-open</code></td>
+  <td class="dim">IMG_8733</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.list::0">
+    <label><input type="radio" name="address.list::0" value="ok">对</label>
+    <label><input type="radio" name="address.list::0" value="wrong">错</label>
+    <label><input type="radio" name="address.list::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.list::0">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">2</td>
+  <td><b>编辑笔</b><br><span class="dim">tap</span></td>
+  <td>address.edit<br><code class="dim">address.edit-open</code></td>
+  <td class="dim">IMG_8733</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.list::1">
+    <label><input type="radio" name="address.list::1" value="ok">对</label>
+    <label><input type="radio" name="address.list::1" value="wrong">错</label>
+    <label><input type="radio" name="address.list::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.list::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>管理</b><br><span class="dim">tap</span></td>
+  <td>进入/退出管理模式<br><code class="dim">address.manage.toggle</code></td>
+  <td class="dim">qa:Q11</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.list::2">
+    <label><input type="radio" name="address.list::2" value="ok">对</label>
+    <label><input type="radio" name="address.list::2" value="wrong">错</label>
+    <label><input type="radio" name="address.list::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.list::2">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">4</td>
+  <td><b>管理态-默认地址勾选框</b><br><span class="dim">tap</span></td>
+  <td>isDefault 切换(全局唯一)<br><code class="dim">address.default.set</code></td>
+  <td class="dim">qa:Q11</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.list::3">
+    <label><input type="radio" name="address.list::3" value="ok">对</label>
+    <label><input type="radio" name="address.list::3" value="wrong">错</label>
+    <label><input type="radio" name="address.list::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.list::3">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">5</td>
+  <td><b>地址行(select 模式)</b><br><span class="dim">tap</span></td>
+  <td>弹确认对话框<br><code class="dim">address.select.confirmDialog.open</code></td>
+  <td class="dim">qa:Q10</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.list::4">
+    <label><input type="radio" name="address.list::4" value="ok">对</label>
+    <label><input type="radio" name="address.list::4" value="wrong">错</label>
+    <label><input type="radio" name="address.list::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.list::4">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">6</td>
+  <td><b>确认对话框-确定</b><br><span class="dim">tap</span></td>
+  <td>order.confirm<br><code class="dim">address.select.confirm</code></td>
+  <td class="dim">qa:Q10</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.list::5">
+    <label><input type="radio" name="address.list::5" value="ok">对</label>
+    <label><input type="radio" name="address.list::5" value="wrong">错</label>
+    <label><input type="radio" name="address.list::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.list::5">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="address.list" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="address.edit">
+  <h2><code>address.edit</code> 新增/编辑地址
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/me/address/edit/:addressId?</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8734.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8734.PNG" loading="lazy" title="IMG_8734"></a><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8735.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8735.PNG" loading="lazy" title="IMG_8735"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>所在地区</b><br><span class="dim">tap</span></td>
+  <td>省市区选择器弹层<br><code class="dim">address.region.open</code></td>
+  <td class="dim">IMG_8734</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.edit::0">
+    <label><input type="radio" name="address.edit::0" value="ok">对</label>
+    <label><input type="radio" name="address.edit::0" value="wrong">错</label>
+    <label><input type="radio" name="address.edit::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.edit::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>标签 chip</b><br><span class="dim">tap</span></td>
+  <td>tag 单选<br><code class="dim">address.tag.select</code></td>
+  <td class="dim">IMG_8734</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="address.edit::1">
+    <label><input type="radio" name="address.edit::1" value="ok">对</label>
+    <label><input type="radio" name="address.edit::1" value="wrong">错</label>
+    <label><input type="radio" name="address.edit::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.edit::1">
+  </td>
+</tr>
+<tr class=" prio-P0">
+  <td class="num">3</td>
+  <td><b>保存地址</b><br><span class="dim">tap</span></td>
+  <td>address.list<br><code class="dim">address.save</code></td>
+  <td class="dim">IMG_8734</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="address.edit::2">
+    <label><input type="radio" name="address.edit::2" value="ok">对</label>
+    <label><input type="radio" name="address.edit::2" value="wrong">错</label>
+    <label><input type="radio" name="address.edit::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="address.edit::2">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="address.edit" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="message.list">
+  <h2><code>message.list</code> 消息
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8716.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8716.PNG" loading="lazy" title="IMG_8716"></a></div>
+    <div class="right">
+      <details open><summary>UI 状态</summary><ul><li><code>base</code> — 会话列表</li><li><code>plusMenu</code> — 右上+菜单:发起群聊/添加好友/会话批量删除/营销消息管理/消息设置</li></ul></details>
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>店铺会话行</b><br><span class="dim">tap</span></td>
+  <td>message.chat<br><code class="dim">message.chat-open</code></td>
+  <td class="dim">IMG_8744</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="message.list::0">
+    <label><input type="radio" name="message.list::0" value="ok">对</label>
+    <label><input type="radio" name="message.list::0" value="wrong">错</label>
+    <label><input type="radio" name="message.list::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::0">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">2</td>
+  <td><b>活动优惠行</b><br><span class="dim">tap</span></td>
+  <td>message.activity<br><code class="dim">message.activity-open</code></td>
+  <td class="dim">IMG_8718</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::1">
+    <label><input type="radio" name="message.list::1" value="ok">对</label>
+    <label><input type="radio" name="message.list::1" value="wrong">错</label>
+    <label><input type="radio" name="message.list::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::1">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">3</td>
+  <td><b>搜索图标</b><br><span class="dim">tap</span></td>
+  <td>message.search<br><code class="dim">message.search-open</code></td>
+  <td class="dim">IMG_8714</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::2">
+    <label><input type="radio" name="message.list::2" value="ok">对</label>
+    <label><input type="radio" name="message.list::2" value="wrong">错</label>
+    <label><input type="radio" name="message.list::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::2">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">4</td>
+  <td><b>+菜单-消息设置</b><br><span class="dim">tap</span></td>
+  <td>message.settings<br><code class="dim">message.settings-open</code></td>
+  <td class="dim">IMG_8716</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::3">
+    <label><input type="radio" name="message.list::3" value="ok">对</label>
+    <label><input type="radio" name="message.list::3" value="wrong">错</label>
+    <label><input type="radio" name="message.list::3" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::3">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">5</td>
+  <td><b>+菜单-添加好友</b><br><span class="dim">tap</span></td>
+  <td>message.contacts<br><code class="dim">message.contacts-open</code></td>
+  <td class="dim">IMG_8715</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::4">
+    <label><input type="radio" name="message.list::4" value="ok">对</label>
+    <label><input type="radio" name="message.list::4" value="wrong">错</label>
+    <label><input type="radio" name="message.list::4" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::4">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">6</td>
+  <td><b>会话行左滑</b><br><span class="dim">swipe-left</span></td>
+  <td>露出按钮组:设置/置顶/删除<br><code class="dim">message.item.swipeActions</code></td>
+  <td class="dim">qa:Q12</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::5">
+    <label><input type="radio" name="message.list::5" value="ok">对</label>
+    <label><input type="radio" name="message.list::5" value="wrong">错</label>
+    <label><input type="radio" name="message.list::5" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::5">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">7</td>
+  <td><b>左滑-置顶</b><br><span class="dim">tap</span></td>
+  <td>会话 isSticky 切换,列表重排<br><code class="dim">message.item.sticky.toggle</code></td>
+  <td class="dim">qa:Q12</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::6">
+    <label><input type="radio" name="message.list::6" value="ok">对</label>
+    <label><input type="radio" name="message.list::6" value="wrong">错</label>
+    <label><input type="radio" name="message.list::6" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::6">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">8</td>
+  <td><b>左滑-删除</b><br><span class="dim">tap</span></td>
+  <td>会话从列表移除<br><code class="dim">message.item.delete</code></td>
+  <td class="dim">qa:Q12</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.list::7">
+    <label><input type="radio" name="message.list::7" value="ok">对</label>
+    <label><input type="radio" name="message.list::7" value="wrong">错</label>
+    <label><input type="radio" name="message.list::7" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.list::7">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.list" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P0" id="message.chat">
+  <h2><code>message.chat</code> 店铺客服会话
+      <span class="badge">P0</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages/chat/:chatId</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8744.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8744.PNG" loading="lazy" title="IMG_8744"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>输入+发送</b><br><span class="dim">type+tap</span></td>
+  <td>chat.messages 新增用户消息;机器人回复脚本化<br><code class="dim">chat.message.send</code></td>
+  <td class="dim">IMG_8744</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="message.chat::0">
+    <label><input type="radio" name="message.chat::0" value="ok">对</label>
+    <label><input type="radio" name="message.chat::0" value="wrong">错</label>
+    <label><input type="radio" name="message.chat::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.chat::0">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">2</td>
+  <td><b>地址卡-确认</b><br><span class="dim">tap</span></td>
+  <td>卡片置灰+回执消息<br><code class="dim">chat.addressCard.confirm</code></td>
+  <td class="dim">IMG_8744</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="message.chat::1">
+    <label><input type="radio" name="message.chat::1" value="ok">对</label>
+    <label><input type="radio" name="message.chat::1" value="wrong">错</label>
+    <label><input type="radio" name="message.chat::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.chat::1">
+  </td>
+</tr>
+<tr class=" prio-P1">
+  <td class="num">3</td>
+  <td><b>商品浮卡-发送</b><br><span class="dim">tap</span></td>
+  <td>消息流新增商品卡消息<br><code class="dim">chat.itemCard.send</code></td>
+  <td class="dim">IMG_8744</td>
+  <td class="prio">P1</td>
+  <td class="verdict" data-key="message.chat::2">
+    <label><input type="radio" name="message.chat::2" value="ok">对</label>
+    <label><input type="radio" name="message.chat::2" value="wrong">错</label>
+    <label><input type="radio" name="message.chat::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.chat::2">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.chat" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="message.aiChat">
+  <h2><code>message.aiChat</code> 千问 AI 购物助手
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages/qianwen</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8713.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8713.PNG" loading="lazy" title="IMG_8713"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P2">
+  <td class="num">1</td>
+  <td><b>输入+发送</b><br><span class="dim">type+tap</span></td>
+  <td>脚本化固定回复(不接真模型)<br><code class="dim">aiChat.message.send</code></td>
+  <td class="dim">IMG_8713</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.aiChat::0">
+    <label><input type="radio" name="message.aiChat::0" value="ok">对</label>
+    <label><input type="radio" name="message.aiChat::0" value="wrong">错</label>
+    <label><input type="radio" name="message.aiChat::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.aiChat::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.aiChat" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="message.activity">
+  <h2><code>message.activity</code> 活动优惠聚合
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages/activity</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8718.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8718.PNG" loading="lazy" title="IMG_8718"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.activity" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="message.search">
+  <h2><code>message.search</code> 搜索聊天记录
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages/search</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8714.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8714.PNG" loading="lazy" title="IMG_8714"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P2">
+  <td class="num">1</td>
+  <td><b>搜索框</b><br><span class="dim">type</span></td>
+  <td>会话内容过滤(轻实现)<br><code class="dim">messageSearch.query</code></td>
+  <td class="dim">IMG_8714</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.search::0">
+    <label><input type="radio" name="message.search::0" value="ok">对</label>
+    <label><input type="radio" name="message.search::0" value="wrong">错</label>
+    <label><input type="radio" name="message.search::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.search::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.search" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="message.contacts">
+  <h2><code>message.contacts</code> 通讯录
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages/contacts</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8715.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8715.PNG" loading="lazy" title="IMG_8715"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.contacts" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P2" id="message.settings">
+  <h2><code>message.settings</code> 消息设置
+      <span class="badge">P2</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/messages/settings</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8717.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8717.PNG" loading="lazy" title="IMG_8717"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P2">
+  <td class="num">1</td>
+  <td><b>分类行</b><br><span class="dim">tap</span></td>
+  <td>接收偏好切换(轻实现)<br><code class="dim">messageSettings.pref.toggle</code></td>
+  <td class="dim">IMG_8717</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="message.settings::0">
+    <label><input type="radio" name="message.settings::0" value="ok">对</label>
+    <label><input type="radio" name="message.settings::0" value="wrong">错</label>
+    <label><input type="radio" name="message.settings::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="message.settings::0">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="message.settings" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="card prio-P1" id="settings.main">
+  <h2><code>settings.main</code> 设置
+      <span class="badge">P1</span>
+      <span class="badge kind">page</span>
+      <span class="badge route">/settings</span></h2>
+  
+  <div class="body">
+    <div class="shots"><a href="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8736.PNG" target="_blank"><img src="../../taobao_images/iPhone18,1的相册/最近项目/2026-06/IMG_8736.PNG" loading="lazy" title="IMG_8736"></a></div>
+    <div class="right">
+      
+      <table>
+        <thead><tr><th>#</th><th>元素/手势</th><th>效果</th><th>来源</th><th>P</th><th>审阅</th></tr></thead>
+        <tbody>
+<tr class=" prio-P0">
+  <td class="num">1</td>
+  <td><b>收货地址</b><br><span class="dim">tap</span></td>
+  <td>address.list<br><code class="dim">settings.address-open</code></td>
+  <td class="dim">IMG_8736</td>
+  <td class="prio">P0</td>
+  <td class="verdict" data-key="settings.main::0">
+    <label><input type="radio" name="settings.main::0" value="ok">对</label>
+    <label><input type="radio" name="settings.main::0" value="wrong">错</label>
+    <label><input type="radio" name="settings.main::0" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="settings.main::0">
+  </td>
+</tr>
+<tr class=" prio-P2">
+  <td class="num">2</td>
+  <td><b>其余设置行</b><br><span class="dim">tap</span></td>
+  <td>P2 stub 页或 wontfix<br><code class="dim">—</code></td>
+  <td class="dim">IMG_8736</td>
+  <td class="prio">P2</td>
+  <td class="verdict" data-key="settings.main::1">
+    <label><input type="radio" name="settings.main::1" value="ok">对</label>
+    <label><input type="radio" name="settings.main::1" value="wrong">错</label>
+    <label><input type="radio" name="settings.main::1" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="settings.main::1">
+  </td>
+</tr>
+<tr class=" prio-wontfix">
+  <td class="num">3</td>
+  <td><b>退出登录</b><br><span class="dim">tap</span></td>
+  <td>wontfix:无登录体系<br><code class="dim">—</code></td>
+  <td class="dim">IMG_8736</td>
+  <td class="prio">wontfix</td>
+  <td class="verdict" data-key="settings.main::2">
+    <label><input type="radio" name="settings.main::2" value="ok">对</label>
+    <label><input type="radio" name="settings.main::2" value="wrong">错</label>
+    <label><input type="radio" name="settings.main::2" value="unsure">不确定</label>
+    <input type="text" class="note" placeholder="备注/纠正" data-note="settings.main::2">
+  </td>
+</tr></tbody>
+      </table>
+      <div class="missing">
+        <label>漏了什么?(真实 app 在此页有、但上表没列的交互)</label>
+        <textarea data-missing="settings.main" placeholder="没有就留空"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+const LS='specReview::taobao';
+const state=JSON.parse(localStorage.getItem(LS)||'{}');
+function save(){localStorage.setItem(LS,JSON.stringify(state));prog();}
+document.querySelectorAll('input[type=radio]').forEach(r=>{
+  const k=r.name;if(state[k]&&state[k].v===r.value)r.checked=true;
+  r.addEventListener('change',()=>{state[k]=state[k]||{};state[k].v=r.value;save();});});
+document.querySelectorAll('input.note').forEach(n=>{
+  const k=n.dataset.note;if(state[k]&&state[k].n)n.value=state[k].n;
+  n.addEventListener('input',()=>{state[k]=state[k]||{};state[k].n=n.value;save();});});
+document.querySelectorAll('textarea[data-missing]').forEach(t=>{
+  const k='missing::'+t.dataset.missing;if(state[k])t.value=state[k];
+  t.addEventListener('input',()=>{state[k]=t.value;save();});});
+function prog(){
+  const total=document.querySelectorAll('td.verdict').length;
+  const done=Object.keys(state).filter(k=>!k.startsWith('missing::')&&state[k].v).length;
+  document.getElementById('prog').textContent=`已审 ${done} / ${total}`;}
+prog();
+document.getElementById('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='review-verdicts.json';a.click();};
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('section.card').forEach(c=>{
+    if(f==='all')c.style.display='';
+    else if(f==='P0')c.style.display=c.classList.contains('prio-P0')?'':'none';
+    else if(f==='inferred')c.style.display=c.querySelector('tr.inferred, .noimg')?'':'none';});});
+</script></body></html>

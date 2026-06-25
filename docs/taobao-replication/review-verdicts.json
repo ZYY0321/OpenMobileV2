@@ -1,0 +1,404 @@
+{
+  "chrome.tabbar::0": {
+    "v": "ok"
+  },
+  "chrome.tabbar::1": {
+    "v": "ok"
+  },
+  "chrome.tabbar::2": {
+    "v": "ok"
+  },
+  "chrome.tabbar::3": {
+    "v": "ok"
+  },
+  "chrome.tabbar::4": {
+    "v": "ok"
+  },
+  "home.feed::0": {
+    "v": "ok"
+  },
+  "home.feed::1": {
+    "v": "unsure"
+  },
+  "home.feed::2": {
+    "v": "unsure"
+  },
+  "home.feed::3": {
+    "v": "unsure"
+  },
+  "home.feed::4": {
+    "v": "unsure"
+  },
+  "home.heybox::0": {
+    "v": "ok"
+  },
+  "search.landing::0": {
+    "v": "ok"
+  },
+  "search.landing::1": {
+    "v": "ok"
+  },
+  "search.landing::2": {
+    "v": "ok"
+  },
+  "search.landing::3": {
+    "v": "ok"
+  },
+  "search.landing::4": {
+    "v": "ok"
+  },
+  "search.landing::5": {
+    "v": "ok"
+  },
+  "search.suggest::0": {
+    "v": "ok"
+  },
+  "search.result::0": {
+    "v": "ok"
+  },
+  "search.result::1": {
+    "v": "ok"
+  },
+  "search.result::2": {
+    "v": "ok"
+  },
+  "search.result::3": {
+    "v": "ok"
+  },
+  "search.result::4": {
+    "v": "ok"
+  },
+  "search.result::5": {
+    "v": "ok"
+  },
+  "detail.main::0": {
+    "v": "ok"
+  },
+  "detail.main::1": {
+    "v": "ok"
+  },
+  "detail.main::2": {
+    "v": "ok"
+  },
+  "detail.main::3": {
+    "v": "ok"
+  },
+  "detail.main::4": {
+    "v": "ok"
+  },
+  "detail.main::5": {
+    "v": "ok"
+  },
+  "detail.main::6": {
+    "v": "ok"
+  },
+  "detail.skuPanel::0": {
+    "v": "ok"
+  },
+  "detail.skuPanel::1": {
+    "v": "ok"
+  },
+  "detail.skuPanel::2": {
+    "v": "ok"
+  },
+  "detail.skuPanel::3": {
+    "v": "ok"
+  },
+  "detail.skuPanel::4": {
+    "v": "ok"
+  },
+  "detail.reviewsPanel::0": {
+    "v": "ok"
+  },
+  "detail.reviewsPanel::1": {
+    "v": "ok"
+  },
+  "shop.home::0": {
+    "v": "ok"
+  },
+  "shop.home::1": {
+    "v": "ok"
+  },
+  "shop.home::2": {
+    "v": "ok"
+  },
+  "shop.home::3": {
+    "v": "ok"
+  },
+  "shop.home::4": {
+    "v": "ok"
+  },
+  "cart.main::0": {
+    "v": "ok"
+  },
+  "cart.main::1": {
+    "v": "ok"
+  },
+  "cart.main::2": {
+    "v": "ok"
+  },
+  "cart.main::3": {
+    "v": "ok"
+  },
+  "cart.main::4": {
+    "v": "ok"
+  },
+  "cart.main::5": {
+    "v": "ok"
+  },
+  "cart.main::6": {
+    "v": "ok"
+  },
+  "cart.main::7": {
+    "v": "ok"
+  },
+  "cart.main::8": {
+    "v": "ok"
+  },
+  "cart.main::9": {
+    "v": "ok"
+  },
+  "cart.main::10": {
+    "v": "ok"
+  },
+  "cart.main::11": {
+    "v": "ok"
+  },
+  "cart.main::12": {
+    "v": "ok"
+  },
+  "cart.main::13": {
+    "v": "ok"
+  },
+  "cart.main::14": {
+    "v": "ok"
+  },
+  "cart.sharePanel::0": {
+    "v": "ok"
+  },
+  "cart.sharePanel::1": {
+    "v": "ok"
+  },
+  "cart.pricePanel::0": {
+    "v": "ok"
+  },
+  "order.confirm::0": {
+    "v": "ok"
+  },
+  "order.confirm::1": {
+    "v": "ok"
+  },
+  "order.confirm::2": {
+    "v": "ok"
+  },
+  "order.confirm::3": {
+    "v": "ok"
+  },
+  "order.confirm::4": {
+    "v": "ok"
+  },
+  "order.payPanel::0": {
+    "v": "ok"
+  },
+  "order.payPanel::1": {
+    "v": "ok"
+  },
+  "order.payPanel::2": {
+    "v": "ok"
+  },
+  "order.paySuccess::0": {
+    "v": "unsure"
+  },
+  "order.paySuccess::1": {
+    "v": "unsure"
+  },
+  "orders.list::0": {
+    "v": "ok"
+  },
+  "orders.list::1": {
+    "v": "ok"
+  },
+  "orders.list::2": {
+    "v": "ok"
+  },
+  "orders.list::3": {
+    "v": "ok"
+  },
+  "orders.list::4": {
+    "v": "ok"
+  },
+  "orders.list::5": {
+    "v": "ok"
+  },
+  "orders.list::6": {
+    "v": "ok"
+  },
+  "orders.detail::0": {
+    "v": "ok"
+  },
+  "orders.detail::1": {
+    "v": "ok"
+  },
+  "orders.detail::2": {
+    "v": "ok"
+  },
+  "orders.detail::3": {
+    "v": "ok"
+  },
+  "orders.detail::4": {
+    "v": "ok"
+  },
+  "orders.detail::5": {
+    "v": "ok"
+  },
+  "orders.detail::6": {
+    "v": "ok"
+  },
+  "orders.logistics::0": {
+    "v": "ok"
+  },
+  "orders.refundTypePanel::0": {
+    "v": "ok"
+  },
+  "orders.refundTypePanel::1": {
+    "v": "ok"
+  },
+  "orders.refundForm::0": {
+    "v": "unsure"
+  },
+  "orders.refundForm::1": {
+    "v": "unsure"
+  },
+  "orders.reviewCenter::0": {
+    "v": "ok"
+  },
+  "orders.reviewWrite::0": {
+    "v": "ok"
+  },
+  "orders.reviewWrite::1": {
+    "v": "ok"
+  },
+  "mine.main::0": {
+    "v": "ok"
+  },
+  "mine.main::1": {
+    "v": "ok"
+  },
+  "mine.main::2": {
+    "v": "ok"
+  },
+  "mine.main::3": {
+    "v": "ok"
+  },
+  "mine.main::4": {
+    "v": "ok"
+  },
+  "mine.main::5": {
+    "v": "ok"
+  },
+  "mine.main::6": {
+    "v": "ok"
+  },
+  "mine.main::7": {
+    "v": "ok"
+  },
+  "mine.coupons::0": {
+    "v": "ok"
+  },
+  "mine.coupons::1": {
+    "v": "ok"
+  },
+  "mine.favorites::0": {
+    "v": "ok"
+  },
+  "mine.favorites::1": {
+    "v": "ok"
+  },
+  "mine.favorites::2": {
+    "v": "ok"
+  },
+  "mine.favorites::3": {
+    "v": "ok"
+  },
+  "mine.footprints::0": {
+    "v": "ok"
+  },
+  "address.list::0": {
+    "v": "ok"
+  },
+  "address.list::1": {
+    "v": "ok"
+  },
+  "address.list::2": {
+    "v": "ok"
+  },
+  "address.list::3": {
+    "v": "ok"
+  },
+  "address.list::4": {
+    "v": "ok"
+  },
+  "address.list::5": {
+    "v": "ok"
+  },
+  "address.edit::0": {
+    "v": "ok"
+  },
+  "address.edit::1": {
+    "v": "ok"
+  },
+  "address.edit::2": {
+    "v": "ok"
+  },
+  "message.list::0": {
+    "v": "ok"
+  },
+  "message.list::1": {
+    "v": "ok"
+  },
+  "message.list::2": {
+    "v": "ok"
+  },
+  "message.list::3": {
+    "v": "ok"
+  },
+  "message.list::4": {
+    "v": "ok"
+  },
+  "message.list::5": {
+    "v": "ok"
+  },
+  "message.list::6": {
+    "v": "ok"
+  },
+  "message.list::7": {
+    "v": "ok"
+  },
+  "message.chat::0": {
+    "v": "ok"
+  },
+  "message.chat::1": {
+    "v": "ok"
+  },
+  "message.chat::2": {
+    "v": "ok"
+  },
+  "message.aiChat::0": {
+    "v": "ok"
+  },
+  "message.search::0": {
+    "v": "ok"
+  },
+  "message.settings::0": {
+    "v": "ok"
+  },
+  "settings.main::0": {
+    "v": "ok"
+  },
+  "settings.main::1": {
+    "v": "ok"
+  },
+  "settings.main::2": {
+    "v": "ok"
+  }
+}

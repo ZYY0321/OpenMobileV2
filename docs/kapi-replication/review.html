@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>核对清单 — kapi 1.0.0</title>
+<style>
+body{font-family:system-ui,'Microsoft YaHei',sans-serif;margin:0;background:#f5f6f7;color:#111}
+header{position:sticky;top:0;background:#fff;border-bottom:2px solid #FF5000;padding:10px 16px;z-index:9}
+h1{font-size:16px;margin:0 0 4px} .task{font-size:13px;color:#555}
+.bar{display:flex;gap:14px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.card{background:#fff;margin:12px;border-radius:10px;padding:6px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+summary{font-size:15px;padding:8px 0;cursor:pointer}
+.badge{font-size:11px;background:#FF5000;color:#fff;border-radius:8px;padding:1px 8px;margin-left:6px}
+.badge.warn{background:#c60}
+.body{display:flex;gap:14px;align-items:flex-start;padding-bottom:10px}
+.shots{flex:0 0 300px;display:flex;flex-wrap:wrap;gap:6px;max-height:540px;overflow-y:auto}
+.shots img{width:142px;border:1px solid #ddd;border-radius:8px}
+.noimg{color:#c60;background:#FFF1E8;padding:14px;border-radius:8px;font-size:13px;line-height:1.5}
+.right{flex:1;min-width:0} table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{border-bottom:1px solid #eee;padding:7px 6px;vertical-align:top}
+tr.inferred{background:#FFF7EC} td.num{color:#999;width:22px}
+.sent{line-height:1.5} .inf{color:#c60;font-size:11px;border:1px solid #c60;border-radius:6px;padding:0 4px;margin-left:4px}
+.tech{display:none;color:#999;font-size:11px;margin-top:2px}
+body.showtech .tech{display:block}
+.verdict{width:330px} .verdict label{margin-right:6px;white-space:nowrap;font-size:13px}
+.note{width:95%;margin-top:4px;font-size:12px;padding:2px 6px}
+.missing textarea{width:98%;height:40px;margin-top:4px;font-size:13px}
+.missing label{font-size:13px;color:#c60;font-weight:600}
+.note-line{font-size:12px;color:#888;margin:2px 0 8px}
+button{background:#FF5000;color:#fff;border:none;border-radius:14px;padding:6px 16px;cursor:pointer;font-size:13px}
+button.plain{background:#eee;color:#333} #prog{font-size:13px;color:#555}
+</style></head><body>
+<header>
+  <h1>📋 核对清单:kapi 复刻范围 <small>1.0.0</small></h1>
+  <div class="task">你的任务只有一个:<b>对照左边截图(或打开手机上的真实 App),判断每句描述是否符合真实情况。</b>
+  默认只展开了最重要的部分;橙色底的行是 AI 猜的,最值得你看。</div>
+  <div class="bar">
+    <span id="prog"></span>
+    <button id="export">完成,导出结果</button>
+    <button class="plain" id="expandAll">展开全部</button>
+    <button class="plain" id="techToggle">显示技术细节(给AI看的,可忽略)</button>
+  </div>
+</header>
+
+<section class="card prio-P0" id="chrome.recordBar">
+  <details open>
+  <summary><b></b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">chrome.recordBar · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9139.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9139.PNG" loading="lazy" title="IMG_9139"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9169.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9169.PNG" loading="lazy" title="IMG_9169"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【点击这里记一笔(输入占位)】 → 进入「记账输入弹层」页
+      <div class="tech">id: recordBar.record.open | 来源: qa:Q1 | 优先级: P0</div></td>
+  <td class="verdict" data-key="chrome.recordBar::0">
+    <label><input type="radio" name="chrome.recordBar::0" value="ok">符合</label>
+    <label><input type="radio" name="chrome.recordBar::0" value="wrong">不符</label>
+    <label><input type="radio" name="chrome.recordBar::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="chrome.recordBar::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【搜索图标】 → 进入「账单搜索」页
+      <div class="tech">id: recordBar.search.open | 来源: IMG_9169 | 优先级: P1</div></td>
+  <td class="verdict" data-key="chrome.recordBar::1">
+    <label><input type="radio" name="chrome.recordBar::1" value="ok">符合</label>
+    <label><input type="radio" name="chrome.recordBar::1" value="wrong">不符</label>
+    <label><input type="radio" name="chrome.recordBar::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="chrome.recordBar::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【语音波形图标】 → 进入「语音记账弹层」页
+      <div class="tech">id: recordBar.voice.open | 来源: qa:审阅修正(独立白屏+按住说话弹层,≠手动记账) | 优先级: P2</div></td>
+  <td class="verdict" data-key="chrome.recordBar::2">
+    <label><input type="radio" name="chrome.recordBar::2" value="ok">符合</label>
+    <label><input type="radio" name="chrome.recordBar::2" value="wrong">不符</label>
+    <label><input type="radio" name="chrome.recordBar::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="chrome.recordBar::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【展开功能抽屉(相册/拍照/账单导入)】 → 无响应(暂不实现)
+      <div class="tech">id: recordBar.quickEntry.noop | 来源: IMG_9169 | 优先级: P2</div></td>
+  <td class="verdict" data-key="chrome.recordBar::3">
+    <label><input type="radio" name="chrome.recordBar::3" value="ok">符合</label>
+    <label><input type="radio" name="chrome.recordBar::3" value="wrong">不符</label>
+    <label><input type="radio" name="chrome.recordBar::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="chrome.recordBar::3">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="chrome.recordBar"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="home.feed">
+  <details open>
+  <summary><b>首页/记录</b>
+      <span class="badge">P0</span>
+      <span class="badge warn">含AI推断</span>
+      <span class="tech">home.feed · /</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9139.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9139.PNG" loading="lazy" title="IMG_9139"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9156.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9156.PNG" loading="lazy" title="IMG_9156"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9162.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9162.PNG" loading="lazy" title="IMG_9162"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9165.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9165.PNG" loading="lazy" title="IMG_9165"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9205.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9205.PNG" loading="lazy" title="IMG_9205"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【三横线菜单】 → 进入「侧拉抽屉·全部功能」页
+      <div class="tech">id: home.drawer.open | 来源: qa:Q12 | 优先级: P0</div></td>
+  <td class="verdict" data-key="home.feed::0">
+    <label><input type="radio" name="home.feed::0" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::0" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【AI助手 Tab】 → 进入「AI助手(胖咪)」页
+      <div class="tech">id: home.ai.open | 来源: IMG_9161 | 优先级: P0</div></td>
+  <td class="verdict" data-key="home.feed::1">
+    <label><input type="radio" name="home.feed::1" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::1" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【搜索图标】 → 进入「账单搜索」页
+      <div class="tech">id: home.search.open | 来源: IMG_9141 | 优先级: P1</div></td>
+  <td class="verdict" data-key="home.feed::2">
+    <label><input type="radio" name="home.feed::2" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::2" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【账本选择(总账本▾)】 → 进入「账本切换」页
+      <div class="tech">id: home.ledger.open | 来源: IMG_9156 | 优先级: P0</div></td>
+  <td class="verdict" data-key="home.feed::3">
+    <label><input type="radio" name="home.feed::3" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::3" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【收支/预算 切换按钮】 → 顶部卡在 budgetView/incomeExpenseView 间切换
+      <div class="tech">id: home.topCard.toggle.view | 来源: IMG_9205 | 优先级: P1</div></td>
+  <td class="verdict" data-key="home.feed::4">
+    <label><input type="radio" name="home.feed::4" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::4" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【预算卡 眼睛图标】 → 隐藏/显示金额
+      <div class="tech">id: home.amount.toggle.visible | 来源: IMG_9156 | 优先级: P2</div></td>
+  <td class="verdict" data-key="home.feed::5">
+    <label><input type="radio" name="home.feed::5" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::5" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::5">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">7</td>
+  <td class="sent">点击【预算卡 统计标签】 → 进入「统计」页
+      <div class="tech">id: home.stats.open | 来源: qa:Q11 | 优先级: P1</div></td>
+  <td class="verdict" data-key="home.feed::6">
+    <label><input type="radio" name="home.feed::6" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::6" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::6">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">8</td>
+  <td class="sent">点击【资产管理 +】 → 进入「资产」页
+      <div class="tech">id: home.asset.open | 来源: IMG_9139 | 优先级: P1</div></td>
+  <td class="verdict" data-key="home.feed::7">
+    <label><input type="radio" name="home.feed::7" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::7" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::7" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::7">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">9</td>
+  <td class="sent">点击【AI总结卡 问问胖咪】 → 进入「AI助手(胖咪)」页
+      <div class="tech">id: home.aiSummary.open | 来源: IMG_9156 | 优先级: P1</div></td>
+  <td class="verdict" data-key="home.feed::8">
+    <label><input type="radio" name="home.feed::8" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::8" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::8" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::8">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">10</td>
+  <td class="sent">点击【AI总结卡 赞/踩/刷新】 → 标记反馈/重新生成总结文本
+      <div class="tech">id: home.aiSummary.feedback.react | 来源: IMG_9156 | 优先级: P2</div></td>
+  <td class="verdict" data-key="home.feed::9">
+    <label><input type="radio" name="home.feed::9" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::9" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::9" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::9">
+  </td>
+</tr>
+<tr class="inferred">
+  <td class="num">11</td>
+  <td class="sent">点击【记录明细 标题/展开箭头】 → 进入「全部列表·日历视图」页 <span class="inf">AI推断,重点看</span>
+      <div class="tech">id: home.allList.open | 来源: inferred:记录明细→全部列表日历视图 | 优先级: P1</div></td>
+  <td class="verdict" data-key="home.feed::10">
+    <label><input type="radio" name="home.feed::10" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::10" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::10" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::10">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">12</td>
+  <td class="sent">点击【记录明细 导出/分享图标】 → 进入「账单分享海报」页
+      <div class="tech">id: home.share.open | 来源: IMG_9162 | 优先级: P2</div></td>
+  <td class="verdict" data-key="home.feed::11">
+    <label><input type="radio" name="home.feed::11" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::11" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::11" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::11">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">13</td>
+  <td class="sent">点击【明细账单行】 → 进入「账单详情」页
+      <div class="tech">id: home.bill.open | 来源: qa:Q5 | 优先级: P0</div></td>
+  <td class="verdict" data-key="home.feed::12">
+    <label><input type="radio" name="home.feed::12" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::12" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::12" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::12">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">14</td>
+  <td class="sent">longpress【明细账单行】 → 无响应(暂不实现)
+      <div class="tech">id: home.bill.longpress.noop | 来源: qa:Q6 | 优先级: P2</div></td>
+  <td class="verdict" data-key="home.feed::13">
+    <label><input type="radio" name="home.feed::13" value="ok">符合</label>
+    <label><input type="radio" name="home.feed::13" value="wrong">不符</label>
+    <label><input type="radio" name="home.feed::13" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="home.feed::13">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="home.feed"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="ai.chat">
+  <details open>
+  <summary><b>AI助手(胖咪)</b>
+      <span class="badge">P0</span>
+      <span class="badge warn">含AI推断</span>
+      <span class="tech">ai.chat · /ai</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9161.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9161.PNG" loading="lazy" title="IMG_9161"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9203.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9203.PNG" loading="lazy" title="IMG_9203"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9204.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9204.PNG" loading="lazy" title="IMG_9204"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【记录 Tab】 → 进入「首页/记录」页
+      <div class="tech">id: ai.home.open | 来源: IMG_9161 | 优先级: P0</div></td>
+  <td class="verdict" data-key="ai.chat::0">
+    <label><input type="radio" name="ai.chat::0" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::0" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【输入框发送】 → 追加用户气泡+预设AI回复
+      <div class="tech">id: ai.message.submit.send | 来源: IMG_9161 | 优先级: P0</div></td>
+  <td class="verdict" data-key="ai.chat::1">
+    <label><input type="radio" name="ai.chat::1" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::1" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【灯泡图标(消费分析和建议)】 → 弹出分析类预设提示词浮层(复盘昨日/本周/6月账单)
+      <div class="tech">id: ai.suggest.toggle.analysis | 来源: IMG_9203 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ai.chat::2">
+    <label><input type="radio" name="ai.chat::2" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::2" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【魔棒图标(趣味测试)】 → 弹出趣味类预设提示词浮层(消费MBTI/消费性格/今日手账)
+      <div class="tech">id: ai.suggest.toggle.fun | 来源: IMG_9204 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ai.chat::3">
+    <label><input type="radio" name="ai.chat::3" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::3" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【预设提示词气泡】 → 以该气泡文案发起对话
+      <div class="tech">id: ai.suggest.submit.pick | 来源: IMG_9203 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ai.chat::4">
+    <label><input type="radio" name="ai.chat::4" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::4" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【回复 复制/刷新/赞踩】 → 复制文本/重生成/标记反馈
+      <div class="tech">id: ai.reply.feedback.react | 来源: IMG_9161 | 优先级: P2</div></td>
+  <td class="verdict" data-key="ai.chat::5">
+    <label><input type="radio" name="ai.chat::5" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::5" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::5">
+  </td>
+</tr>
+<tr class="inferred">
+  <td class="num">7</td>
+  <td class="sent">点击【语音图标】 → 无响应(暂不实现) <span class="inf">AI推断,重点看</span>
+      <div class="tech">id: ai.voice.input.noop | 来源: inferred:语音输入 | 优先级: P2</div></td>
+  <td class="verdict" data-key="ai.chat::6">
+    <label><input type="radio" name="ai.chat::6" value="ok">符合</label>
+    <label><input type="radio" name="ai.chat::6" value="wrong">不符</label>
+    <label><input type="radio" name="ai.chat::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ai.chat::6">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="ai.chat"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="record.input">
+  <details open>
+  <summary><b>记账输入弹层</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">record.input · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9166.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9166.PNG" loading="lazy" title="IMG_9166"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9167.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9167.PNG" loading="lazy" title="IMG_9167"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9168.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9168.PNG" loading="lazy" title="IMG_9168"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9191.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9191.PNG" loading="lazy" title="IMG_9191"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9193.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9193.PNG" loading="lazy" title="IMG_9193"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【手动记账/AI记录 Tab】 → 切换 manual.* / ai 态
+      <div class="tech">id: record.mode.select.tab | 来源: IMG_9166 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.input::0">
+    <label><input type="radio" name="record.input::0" value="ok">符合</label>
+    <label><input type="radio" name="record.input::0" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【支出/收入/转账 子Tab】 → 切换 expense/income/transfer
+      <div class="tech">id: record.type.select.tab | 来源: IMG_9167 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.input::1">
+    <label><input type="radio" name="record.input::1" value="ok">符合</label>
+    <label><input type="radio" name="record.input::1" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【分类图标 / 更多分类】 → 进入「分类选择弹层」页
+      <div class="tech">id: record.category.open | 来源: IMG_9145 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.input::2">
+    <label><input type="radio" name="record.input::2" value="ok">符合</label>
+    <label><input type="radio" name="record.input::2" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【日期胶囊】 → 进入「选择日期」页
+      <div class="tech">id: record.date.open | 来源: IMG_9149 | 优先级: P1</div></td>
+  <td class="verdict" data-key="record.input::3">
+    <label><input type="radio" name="record.input::3" value="ok">符合</label>
+    <label><input type="radio" name="record.input::3" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【账本胶囊】 → 进入「选择所属账本」页
+      <div class="tech">id: record.ledger.open | 来源: IMG_9148 | 优先级: P1</div></td>
+  <td class="verdict" data-key="record.input::4">
+    <label><input type="radio" name="record.input::4" value="ok">符合</label>
+    <label><input type="radio" name="record.input::4" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【账户胶囊】 → 进入「选择账户」页
+      <div class="tech">id: record.account.open | 来源: IMG_9150 | 优先级: P1</div></td>
+  <td class="verdict" data-key="record.input::5">
+    <label><input type="radio" name="record.input::5" value="ok">符合</label>
+    <label><input type="radio" name="record.input::5" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::5">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">7</td>
+  <td class="sent">点击【优惠胶囊】 → 进入「优惠金额输入」页
+      <div class="tech">id: record.discount.open | 来源: IMG_9151 | 优先级: P2</div></td>
+  <td class="verdict" data-key="record.input::6">
+    <label><input type="radio" name="record.input::6" value="ok">符合</label>
+    <label><input type="radio" name="record.input::6" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::6">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">8</td>
+  <td class="sent">点击【数字键盘】 → 录入金额
+      <div class="tech">id: record.amount.input.value | 来源: IMG_9167 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.input::7">
+    <label><input type="radio" name="record.input::7" value="ok">符合</label>
+    <label><input type="radio" name="record.input::7" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::7" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::7">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">9</td>
+  <td class="sent">点击【备注输入】 → 录入备注文本
+      <div class="tech">id: record.note.input.value | 来源: IMG_9167 | 优先级: P1</div></td>
+  <td class="verdict" data-key="record.input::8">
+    <label><input type="radio" name="record.input::8" value="ok">符合</label>
+    <label><input type="radio" name="record.input::8" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::8" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::8">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">10</td>
+  <td class="sent">点击【转账 扣款/入款账户】 → 进入「选择账户」页
+      <div class="tech">id: record.transferAccount.open | 来源: IMG_9168 | 优先级: P2</div></td>
+  <td class="verdict" data-key="record.input::9">
+    <label><input type="radio" name="record.input::9" value="ok">符合</label>
+    <label><input type="radio" name="record.input::9" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::9" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::9">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">11</td>
+  <td class="sent">点击【完成】 → 保存账目→toast「已记一笔」→关闭弹层回记录明细,新记录置顶
+      <div class="tech">id: record.submit.confirm.done | 来源: IMG_9192 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.input::10">
+    <label><input type="radio" name="record.input::10" value="ok">符合</label>
+    <label><input type="radio" name="record.input::10" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::10" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::10">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">12</td>
+  <td class="sent">点击【再记】 → 保存当前→toast「已记一笔」→金额清零、弹层不关、原地续记
+      <div class="tech">id: record.submit.confirm.again | 来源: IMG_9193 | 优先级: P1</div></td>
+  <td class="verdict" data-key="record.input::11">
+    <label><input type="radio" name="record.input::11" value="ok">符合</label>
+    <label><input type="radio" name="record.input::11" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::11" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::11">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">13</td>
+  <td class="sent">点击【AI记录 发送】 → 解析一句话生成账目(mock)
+      <div class="tech">id: record.ai.submit.send | 来源: IMG_9166 | 优先级: P2</div></td>
+  <td class="verdict" data-key="record.input::12">
+    <label><input type="radio" name="record.input::12" value="ok">符合</label>
+    <label><input type="radio" name="record.input::12" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::12" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::12">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">14</td>
+  <td class="sent">点击【相册/相机/下拉关闭】 → 无响应(暂不实现)
+      <div class="tech">id: record.attach.noop | 来源: IMG_9166 | 优先级: P2</div></td>
+  <td class="verdict" data-key="record.input::13">
+    <label><input type="radio" name="record.input::13" value="ok">符合</label>
+    <label><input type="radio" name="record.input::13" value="wrong">不符</label>
+    <label><input type="radio" name="record.input::13" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.input::13">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="record.input"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P2" id="record.voice">
+  <details >
+  <summary><b>语音记账弹层</b>
+      <span class="badge">P2</span>
+      
+      <span class="tech">record.voice · </span></summary>
+  <p class="note-line">📌 审阅新增(语音波形图标入口);独立于手动/AI记账弹层;无真实语音识别,按住说话松手后 mock 解析成账目</p>
+  <div class="body">
+    <div class="shots"><div class="noimg">这一页没有截图——整页是 AI 推断的,请回想真实淘宝里它长什么样,逐条判断下面的描述</div></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">longpress【按住说话】 → 录音→松手 mock 解析生成账目
+      <div class="tech">id: voice.record.input.speech | 来源: qa:审阅 | 优先级: P2</div></td>
+  <td class="verdict" data-key="record.voice::0">
+    <label><input type="radio" name="record.voice::0" value="ok">符合</label>
+    <label><input type="radio" name="record.voice::0" value="wrong">不符</label>
+    <label><input type="radio" name="record.voice::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.voice::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【下拉关闭】 → 无响应(暂不实现)
+      <div class="tech">id: voice.close.noop | 来源: qa:审阅 | 优先级: P2</div></td>
+  <td class="verdict" data-key="record.voice::1">
+    <label><input type="radio" name="record.voice::1" value="ok">符合</label>
+    <label><input type="radio" name="record.voice::1" value="wrong">不符</label>
+    <label><input type="radio" name="record.voice::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.voice::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="record.voice"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="record.category">
+  <details open>
+  <summary><b>分类选择弹层</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">record.category · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9145.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9145.PNG" loading="lazy" title="IMG_9145"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9146.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9146.PNG" loading="lazy" title="IMG_9146"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【支出/收入 Tab】 → 切换 expense/income 网格
+      <div class="tech">id: category.type.select.tab | 来源: IMG_9146 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.category::0">
+    <label><input type="radio" name="record.category::0" value="ok">符合</label>
+    <label><input type="radio" name="record.category::0" value="wrong">不符</label>
+    <label><input type="radio" name="record.category::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.category::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【分类图标】 → 选中分类并回填 record.input,关闭弹层
+      <div class="tech">id: category.pick.select.item | 来源: IMG_9145 | 优先级: P0</div></td>
+  <td class="verdict" data-key="record.category::1">
+    <label><input type="radio" name="record.category::1" value="ok">符合</label>
+    <label><input type="radio" name="record.category::1" value="wrong">不符</label>
+    <label><input type="radio" name="record.category::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.category::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【分类编辑入口】 → 进入「分类方案管理」页
+      <div class="tech">id: category.edit.open | 来源: IMG_9147 | 优先级: P1</div></td>
+  <td class="verdict" data-key="record.category::2">
+    <label><input type="radio" name="record.category::2" value="ok">符合</label>
+    <label><input type="radio" name="record.category::2" value="wrong">不符</label>
+    <label><input type="radio" name="record.category::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="record.category::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="record.category"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="category.edit">
+  <details >
+  <summary><b>分类方案管理</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">category.edit · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9147.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9147.PNG" loading="lazy" title="IMG_9147"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9200.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9200.PNG" loading="lazy" title="IMG_9200"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9202.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9202.PNG" loading="lazy" title="IMG_9202"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【编辑分类/交易方/消费内容 Tab】 → 切换 edit/payeeRule/contentRule
+      <div class="tech">id: categoryEdit.tab.select.section | 来源: IMG_9200 | 优先级: P1</div></td>
+  <td class="verdict" data-key="category.edit::0">
+    <label><input type="radio" name="category.edit::0" value="ok">符合</label>
+    <label><input type="radio" name="category.edit::0" value="wrong">不符</label>
+    <label><input type="radio" name="category.edit::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.edit::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【添加分类 +】 → 无响应(暂不实现)
+      <div class="tech">id: categoryEdit.addCategory.noop | 来源: IMG_9147 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.edit::1">
+    <label><input type="radio" name="category.edit::1" value="ok">符合</label>
+    <label><input type="radio" name="category.edit::1" value="wrong">不符</label>
+    <label><input type="radio" name="category.edit::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.edit::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【+添加识别规则】 → 进入「添加分类识别规则」页
+      <div class="tech">id: categoryEdit.addRule.open | 来源: IMG_9200 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.edit::2">
+    <label><input type="radio" name="category.edit::2" value="ok">符合</label>
+    <label><input type="radio" name="category.edit::2" value="wrong">不符</label>
+    <label><input type="radio" name="category.edit::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.edit::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="category.edit"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P2" id="category.addRule">
+  <details >
+  <summary><b>添加分类识别规则</b>
+      <span class="badge">P2</span>
+      
+      <span class="tech">category.addRule · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9201.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9201.PNG" loading="lazy" title="IMG_9201"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【交易方/关键词 添加】 → 录入触发条件
+      <div class="tech">id: addRule.trigger.input.value | 来源: IMG_9201 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.addRule::0">
+    <label><input type="radio" name="category.addRule::0" value="ok">符合</label>
+    <label><input type="radio" name="category.addRule::0" value="wrong">不符</label>
+    <label><input type="radio" name="category.addRule::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.addRule::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【目标分类 选择】 → 进入「分类选择弹层」页
+      <div class="tech">id: addRule.category.open | 来源: IMG_9201 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.addRule::1">
+    <label><input type="radio" name="category.addRule::1" value="ok">符合</label>
+    <label><input type="radio" name="category.addRule::1" value="wrong">不符</label>
+    <label><input type="radio" name="category.addRule::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.addRule::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【确认】 → 保存规则→返回
+      <div class="tech">id: addRule.submit.confirm.save | 来源: IMG_9201 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.addRule::2">
+    <label><input type="radio" name="category.addRule::2" value="ok">符合</label>
+    <label><input type="radio" name="category.addRule::2" value="wrong">不符</label>
+    <label><input type="radio" name="category.addRule::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.addRule::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="category.addRule"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="category.detail">
+  <details >
+  <summary><b>分类下钻统计</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">category.detail · /category/:id</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9181.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9181.PNG" loading="lazy" title="IMG_9181"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9182.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9182.PNG" loading="lazy" title="IMG_9182"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9183.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9183.PNG" loading="lazy" title="IMG_9183"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【月份切换 ‹ ›】 → 切换统计月份
+      <div class="tech">id: categoryDetail.month.select.period | 来源: IMG_9181 | 优先级: P1</div></td>
+  <td class="verdict" data-key="category.detail::0">
+    <label><input type="radio" name="category.detail::0" value="ok">符合</label>
+    <label><input type="radio" name="category.detail::0" value="wrong">不符</label>
+    <label><input type="radio" name="category.detail::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.detail::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【标题 切换分类⇄】 → 切换查看的分类
+      <div class="tech">id: categoryDetail.category.select.switch | 来源: IMG_9181 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.detail::1">
+    <label><input type="radio" name="category.detail::1" value="ok">符合</label>
+    <label><input type="radio" name="category.detail::1" value="wrong">不符</label>
+    <label><input type="radio" name="category.detail::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.detail::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【子分类行】 → 进入「分类下钻统计」页
+      <div class="tech">id: categoryDetail.sub.open | 来源: IMG_9183 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.detail::2">
+    <label><input type="radio" name="category.detail::2" value="ok">符合</label>
+    <label><input type="radio" name="category.detail::2" value="wrong">不符</label>
+    <label><input type="radio" name="category.detail::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.detail::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【账单明细行】 → 进入「账单详情」页
+      <div class="tech">id: categoryDetail.bill.open | 来源: IMG_9182 | 优先级: P1</div></td>
+  <td class="verdict" data-key="category.detail::3">
+    <label><input type="radio" name="category.detail::3" value="ok">符合</label>
+    <label><input type="radio" name="category.detail::3" value="wrong">不符</label>
+    <label><input type="radio" name="category.detail::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.detail::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【优惠卡 领取】 → 无响应(暂不实现)
+      <div class="tech">id: categoryDetail.coupon.noop | 来源: IMG_9182 | 优先级: P2</div></td>
+  <td class="verdict" data-key="category.detail::4">
+    <label><input type="radio" name="category.detail::4" value="ok">符合</label>
+    <label><input type="radio" name="category.detail::4" value="wrong">不符</label>
+    <label><input type="radio" name="category.detail::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="category.detail::4">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="category.detail"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="stats.overview">
+  <details open>
+  <summary><b>统计</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">stats.overview · /stats</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9170.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9170.PNG" loading="lazy" title="IMG_9170"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9171.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9171.PNG" loading="lazy" title="IMG_9171"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9172.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9172.PNG" loading="lazy" title="IMG_9172"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9173.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9173.PNG" loading="lazy" title="IMG_9173"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9174.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9174.PNG" loading="lazy" title="IMG_9174"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9177.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9177.PNG" loading="lazy" title="IMG_9177"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9180.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9180.PNG" loading="lazy" title="IMG_9180"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9186.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9186.PNG" loading="lazy" title="IMG_9186"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【周期 Tab(周/月/年/自定义)】 → 切换 week/month/year/custom
+      <div class="tech">id: stats.period.select.tab | 来源: IMG_9170 | 优先级: P0</div></td>
+  <td class="verdict" data-key="stats.overview::0">
+    <label><input type="radio" name="stats.overview::0" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::0" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【周期翻页 ‹ ›】 → 上一/下一周期
+      <div class="tech">id: stats.range.select.shift | 来源: IMG_9170 | 优先级: P1</div></td>
+  <td class="verdict" data-key="stats.overview::1">
+    <label><input type="radio" name="stats.overview::1" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::1" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【账本选择(总账本▾)】 → 进入「账本切换」页
+      <div class="tech">id: stats.ledger.open | 来源: IMG_9170 | 优先级: P2</div></td>
+  <td class="verdict" data-key="stats.overview::2">
+    <label><input type="radio" name="stats.overview::2" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::2" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【支出/收入 切换】 → 环图/排行切支出或收入
+      <div class="tech">id: stats.flow.select.tab | 来源: IMG_9170 | 优先级: P1</div></td>
+  <td class="verdict" data-key="stats.overview::3">
+    <label><input type="radio" name="stats.overview::3" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::3" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【趋势 支出/收入/结余 切换】 → 切趋势口径
+      <div class="tech">id: stats.trend.select.metric | 来源: IMG_9172 | 优先级: P2</div></td>
+  <td class="verdict" data-key="stats.overview::4">
+    <label><input type="radio" name="stats.overview::4" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::4" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【分类构成行】 → 进入「分类下钻统计」页
+      <div class="tech">id: stats.category.open | 来源: IMG_9171 | 优先级: P1</div></td>
+  <td class="verdict" data-key="stats.overview::5">
+    <label><input type="radio" name="stats.overview::5" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::5" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::5">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">7</td>
+  <td class="sent">点击【单笔支出排行行】 → 进入「账单详情」页
+      <div class="tech">id: stats.rankBill.open | 来源: IMG_9172 | 优先级: P1</div></td>
+  <td class="verdict" data-key="stats.overview::6">
+    <label><input type="radio" name="stats.overview::6" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::6" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::6">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">8</td>
+  <td class="sent">点击【胖咔卡 前往AI助手】 → 进入「AI助手(胖咪)」页
+      <div class="tech">id: stats.ai.open | 来源: IMG_9170 | 优先级: P2</div></td>
+  <td class="verdict" data-key="stats.overview::7">
+    <label><input type="radio" name="stats.overview::7" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::7" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::7" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::7">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">9</td>
+  <td class="sent">点击【自定义 日期范围】 → 选择起止日期
+      <div class="tech">id: stats.customRange.input.value | 来源: IMG_9180 | 优先级: P2</div></td>
+  <td class="verdict" data-key="stats.overview::8">
+    <label><input type="radio" name="stats.overview::8" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::8" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::8" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::8">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">10</td>
+  <td class="sent">点击【展开全部】 → 展开分类/排行全列表
+      <div class="tech">id: stats.list.toggle.expand | 来源: IMG_9171 | 优先级: P2</div></td>
+  <td class="verdict" data-key="stats.overview::9">
+    <label><input type="radio" name="stats.overview::9" value="ok">符合</label>
+    <label><input type="radio" name="stats.overview::9" value="wrong">不符</label>
+    <label><input type="radio" name="stats.overview::9" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="stats.overview::9">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="stats.overview"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="calendar.month">
+  <details open>
+  <summary><b>全部列表·日历视图</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">calendar.month · /all</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9159.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9159.PNG" loading="lazy" title="IMG_9159"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9160.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9160.PNG" loading="lazy" title="IMG_9160"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9163.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9163.PNG" loading="lazy" title="IMG_9163"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9198.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9198.PNG" loading="lazy" title="IMG_9198"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【日期格子】 → 选中该日,下方列出当日明细
+      <div class="tech">id: calendar.day.select.date | 来源: IMG_9159 | 优先级: P0</div></td>
+  <td class="verdict" data-key="calendar.month::0">
+    <label><input type="radio" name="calendar.month::0" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::0" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【翻月 ‹ ›】 → 切换月份
+      <div class="tech">id: calendar.month.select.shift | 来源: IMG_9159 | 优先级: P1</div></td>
+  <td class="verdict" data-key="calendar.month::1">
+    <label><input type="radio" name="calendar.month::1" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::1" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【回今天】 → 跳回当前月并选中今天
+      <div class="tech">id: calendar.today.select.reset | 来源: IMG_9159 | 优先级: P2</div></td>
+  <td class="verdict" data-key="calendar.month::2">
+    <label><input type="radio" name="calendar.month::2" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::2" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【日明细账单行】 → 进入「账单详情」页
+      <div class="tech">id: calendar.bill.open | 来源: IMG_9163 | 优先级: P0</div></td>
+  <td class="verdict" data-key="calendar.month::3">
+    <label><input type="radio" name="calendar.month::3" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::3" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">longpress【日明细账单行】 → 无响应(暂不实现)
+      <div class="tech">id: calendar.bill.longpress.noop | 来源: IMG_9198 | 优先级: P2</div></td>
+  <td class="verdict" data-key="calendar.month::4">
+    <label><input type="radio" name="calendar.month::4" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::4" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【右下 + 悬浮记账】 → 进入「记账输入弹层」页
+      <div class="tech">id: calendar.record.open | 来源: IMG_9159 | 优先级: P1</div></td>
+  <td class="verdict" data-key="calendar.month::5">
+    <label><input type="radio" name="calendar.month::5" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::5" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::5">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">7</td>
+  <td class="sent">点击【资讯/广告卡 领取】 → 无响应(暂不实现)
+      <div class="tech">id: calendar.ad.noop | 来源: IMG_9159 | 优先级: P2</div></td>
+  <td class="verdict" data-key="calendar.month::6">
+    <label><input type="radio" name="calendar.month::6" value="ok">符合</label>
+    <label><input type="radio" name="calendar.month::6" value="wrong">不符</label>
+    <label><input type="radio" name="calendar.month::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="calendar.month::6">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="calendar.month"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="bill.detail">
+  <details open>
+  <summary><b>账单详情</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">bill.detail · /bill/:id</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9143.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9143.PNG" loading="lazy" title="IMG_9143"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9144.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9144.PNG" loading="lazy" title="IMG_9144"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9153.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9153.PNG" loading="lazy" title="IMG_9153"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9154.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9154.PNG" loading="lazy" title="IMG_9154"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9184.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9184.PNG" loading="lazy" title="IMG_9184"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【删除(垃圾桶)】 → 二次确认后删除账单,返回上一页
+      <div class="tech">id: billDetail.delete.confirm.remove | 来源: IMG_9143 | 优先级: P0</div></td>
+  <td class="verdict" data-key="bill.detail::0">
+    <label><input type="radio" name="bill.detail::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【分类行】 → 进入「分类选择弹层」页
+      <div class="tech">id: billDetail.category.open | 来源: IMG_9143 | 优先级: P1</div></td>
+  <td class="verdict" data-key="bill.detail::1">
+    <label><input type="radio" name="bill.detail::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【所属账本行】 → 进入「选择所属账本」页
+      <div class="tech">id: billDetail.ledger.open | 来源: IMG_9148 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::2">
+    <label><input type="radio" name="bill.detail::2" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::2" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【账单时间行】 → 进入「选择日期」页
+      <div class="tech">id: billDetail.date.open | 来源: IMG_9149 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::3">
+    <label><input type="radio" name="bill.detail::3" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::3" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【付款账户行】 → 进入「选择账户」页
+      <div class="tech">id: billDetail.account.open | 来源: IMG_9150 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::4">
+    <label><input type="radio" name="bill.detail::4" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::4" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【优惠金额行】 → 进入「优惠金额输入」页
+      <div class="tech">id: billDetail.discount.open | 来源: IMG_9151 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::5">
+    <label><input type="radio" name="bill.detail::5" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::5" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::5">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">7</td>
+  <td class="sent">点击【退款行】 → 进入「退款详情」页
+      <div class="tech">id: billDetail.refund.open | 来源: IMG_9152 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::6">
+    <label><input type="radio" name="bill.detail::6" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::6" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::6">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">8</td>
+  <td class="sent">点击【交易方行】 → 进入「交易方选择」页
+      <div class="tech">id: billDetail.payee.open | 来源: IMG_9155 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::7">
+    <label><input type="radio" name="bill.detail::7" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::7" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::7" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::7">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">9</td>
+  <td class="sent">点击【是否报销 开关】 → 切换报销标记
+      <div class="tech">id: billDetail.reimburse.toggle.flag | 来源: IMG_9143 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::8">
+    <label><input type="radio" name="bill.detail::8" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::8" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::8" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::8">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">10</td>
+  <td class="sent">点击【不计收支 开关】 → 切换不计收支
+      <div class="tech">id: billDetail.excludeFlow.toggle.flag | 来源: IMG_9143 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::9">
+    <label><input type="radio" name="bill.detail::9" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::9" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::9" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::9">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">11</td>
+  <td class="sent">点击【不计预算 开关】 → 切换不计预算
+      <div class="tech">id: billDetail.excludeBudget.toggle.flag | 来源: IMG_9143 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::10">
+    <label><input type="radio" name="bill.detail::10" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::10" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::10" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::10">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">12</td>
+  <td class="sent">点击【标签 添加】 → 添加/编辑标签(内联)
+      <div class="tech">id: billDetail.tag.input.value | 来源: IMG_9144 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::11">
+    <label><input type="radio" name="bill.detail::11" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::11" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::11" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::11">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">13</td>
+  <td class="sent">点击【备注 编辑】 → 编辑备注文本
+      <div class="tech">id: billDetail.note.input.value | 来源: IMG_9154 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::12">
+    <label><input type="radio" name="bill.detail::12" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::12" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::12" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::12">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">14</td>
+  <td class="sent">点击【添加图片 +】 → 无响应(暂不实现)
+      <div class="tech">id: billDetail.image.noop | 来源: IMG_9144 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.detail::13">
+    <label><input type="radio" name="bill.detail::13" value="ok">符合</label>
+    <label><input type="radio" name="bill.detail::13" value="wrong">不符</label>
+    <label><input type="radio" name="bill.detail::13" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.detail::13">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.detail"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P2" id="bill.payee">
+  <details >
+  <summary><b>交易方选择</b>
+      <span class="badge">P2</span>
+      
+      <span class="tech">bill.payee · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9155.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9155.PNG" loading="lazy" title="IMG_9155"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【搜索框】 → 输入交易方名,联想结果
+      <div class="tech">id: payee.search.input.value | 来源: IMG_9155 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.payee::0">
+    <label><input type="radio" name="bill.payee::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.payee::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.payee::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.payee::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【联想结果/确认】 → 选定交易方回填
+      <div class="tech">id: payee.pick.confirm.select | 来源: IMG_9155 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.payee::1">
+    <label><input type="radio" name="bill.payee::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.payee::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.payee::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.payee::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.payee"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P2" id="bill.discount">
+  <details >
+  <summary><b>优惠金额输入</b>
+      <span class="badge">P2</span>
+      
+      <span class="tech">bill.discount · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9151.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9151.PNG" loading="lazy" title="IMG_9151"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【快捷标签(平台/银行/商家/积分)】 → 选择优惠类型
+      <div class="tech">id: discount.type.select.tag | 来源: IMG_9151 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.discount::0">
+    <label><input type="radio" name="bill.discount::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.discount::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.discount::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.discount::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【数字键盘/完成】 → 录入优惠金额回填
+      <div class="tech">id: discount.amount.input.value | 来源: IMG_9151 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.discount::1">
+    <label><input type="radio" name="bill.discount::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.discount::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.discount::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.discount::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.discount"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P2" id="bill.refund">
+  <details >
+  <summary><b>退款详情</b>
+      <span class="badge">P2</span>
+      
+      <span class="tech">bill.refund · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9152.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9152.PNG" loading="lazy" title="IMG_9152"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【退款账户】 → 进入「选择账户」页
+      <div class="tech">id: refund.account.open | 来源: IMG_9152 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.refund::0">
+    <label><input type="radio" name="bill.refund::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.refund::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.refund::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.refund::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【退款时间】 → 进入「选择日期」页
+      <div class="tech">id: refund.date.open | 来源: IMG_9152 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.refund::1">
+    <label><input type="radio" name="bill.refund::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.refund::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.refund::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.refund::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【确认】 → 保存退款记录
+      <div class="tech">id: refund.submit.confirm.save | 来源: IMG_9152 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.refund::2">
+    <label><input type="radio" name="bill.refund::2" value="ok">符合</label>
+    <label><input type="radio" name="bill.refund::2" value="wrong">不符</label>
+    <label><input type="radio" name="bill.refund::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.refund::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.refund"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="bill.share">
+  <details >
+  <summary><b>账单分享海报</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">bill.share · /bill/share</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9164.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9164.PNG" loading="lazy" title="IMG_9164"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【日期选择】 → 切换海报统计日期
+      <div class="tech">id: share.date.select.period | 来源: IMG_9164 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.share::0">
+    <label><input type="radio" name="bill.share::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.share::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.share::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.share::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【保存图片】 → 无响应(暂不实现)
+      <div class="tech">id: share.save.noop | 来源: IMG_9164 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.share::1">
+    <label><input type="radio" name="bill.share::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.share::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.share::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.share::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【关闭 ×】 → 进入「首页/记录」页
+      <div class="tech">id: share.close | 来源: IMG_9164 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.share::2">
+    <label><input type="radio" name="bill.share::2" value="ok">符合</label>
+    <label><input type="radio" name="bill.share::2" value="wrong">不符</label>
+    <label><input type="radio" name="bill.share::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.share::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.share"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="bill.ledgerPick">
+  <details >
+  <summary><b>选择所属账本</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">bill.ledgerPick · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9148.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9148.PNG" loading="lazy" title="IMG_9148"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【账本卡片】 → 选定账本回填
+      <div class="tech">id: ledgerPick.item.select.ledger | 来源: IMG_9148 | 优先级: P1</div></td>
+  <td class="verdict" data-key="bill.ledgerPick::0">
+    <label><input type="radio" name="bill.ledgerPick::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.ledgerPick::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.ledgerPick::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.ledgerPick::0">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.ledgerPick"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="bill.datePick">
+  <details >
+  <summary><b>选择日期</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">bill.datePick · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9149.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9149.PNG" loading="lazy" title="IMG_9149"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【日期网格/时间】 → 选择日期与时间
+      <div class="tech">id: datePick.value.input.datetime | 来源: IMG_9149 | 优先级: P1</div></td>
+  <td class="verdict" data-key="bill.datePick::0">
+    <label><input type="radio" name="bill.datePick::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.datePick::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.datePick::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.datePick::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【确定】 → 回填日期
+      <div class="tech">id: datePick.submit.confirm.done | 来源: IMG_9149 | 优先级: P1</div></td>
+  <td class="verdict" data-key="bill.datePick::1">
+    <label><input type="radio" name="bill.datePick::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.datePick::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.datePick::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.datePick::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.datePick"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="bill.accountPick">
+  <details >
+  <summary><b>选择账户</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">bill.accountPick · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9150.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9150.PNG" loading="lazy" title="IMG_9150"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【不关联已有账户】 → 仅计入账单不计资产
+      <div class="tech">id: accountPick.none.select.option | 来源: IMG_9150 | 优先级: P1</div></td>
+  <td class="verdict" data-key="bill.accountPick::0">
+    <label><input type="radio" name="bill.accountPick::0" value="ok">符合</label>
+    <label><input type="radio" name="bill.accountPick::0" value="wrong">不符</label>
+    <label><input type="radio" name="bill.accountPick::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.accountPick::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【+添加账户】 → 进入「添加账户·类型选择」页
+      <div class="tech">id: accountPick.addAccount.open | 来源: IMG_9194 | 优先级: P2</div></td>
+  <td class="verdict" data-key="bill.accountPick::1">
+    <label><input type="radio" name="bill.accountPick::1" value="ok">符合</label>
+    <label><input type="radio" name="bill.accountPick::1" value="wrong">不符</label>
+    <label><input type="radio" name="bill.accountPick::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="bill.accountPick::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="bill.accountPick"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="budget.manage">
+  <details open>
+  <summary><b>预算管理</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">budget.manage · /budget</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9157.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9157.PNG" loading="lazy" title="IMG_9157"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9190.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9190.PNG" loading="lazy" title="IMG_9190"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【月预算 进度条/展开】 → 查看/调整月预算
+      <div class="tech">id: budget.month.input.value | 来源: IMG_9157 | 优先级: P1</div></td>
+  <td class="verdict" data-key="budget.manage::0">
+    <label><input type="radio" name="budget.manage::0" value="ok">符合</label>
+    <label><input type="radio" name="budget.manage::0" value="wrong">不符</label>
+    <label><input type="radio" name="budget.manage::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.manage::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【暂未设置分类预算 +】 → 进入「添加分类预算」页
+      <div class="tech">id: budget.addCategory.open | 来源: IMG_9158 | 优先级: P1</div></td>
+  <td class="verdict" data-key="budget.manage::1">
+    <label><input type="radio" name="budget.manage::1" value="ok">符合</label>
+    <label><input type="radio" name="budget.manage::1" value="wrong">不符</label>
+    <label><input type="radio" name="budget.manage::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.manage::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【动态日预算 日期格】 → 点按查看当日预算
+      <div class="tech">id: budget.day.select.date | 来源: IMG_9157 | 优先级: P2</div></td>
+  <td class="verdict" data-key="budget.manage::2">
+    <label><input type="radio" name="budget.manage::2" value="ok">符合</label>
+    <label><input type="radio" name="budget.manage::2" value="wrong">不符</label>
+    <label><input type="radio" name="budget.manage::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.manage::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">longpress【动态日预算 日期格】 → 进入「编辑日预算」页
+      <div class="tech">id: budget.editDay.open | 来源: IMG_9199 | 优先级: P1</div></td>
+  <td class="verdict" data-key="budget.manage::3">
+    <label><input type="radio" name="budget.manage::3" value="ok">符合</label>
+    <label><input type="radio" name="budget.manage::3" value="wrong">不符</label>
+    <label><input type="radio" name="budget.manage::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.manage::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【眼睛图标】 → 隐藏/显示金额
+      <div class="tech">id: budget.amount.toggle.visible | 来源: IMG_9157 | 优先级: P2</div></td>
+  <td class="verdict" data-key="budget.manage::4">
+    <label><input type="radio" name="budget.manage::4" value="ok">符合</label>
+    <label><input type="radio" name="budget.manage::4" value="wrong">不符</label>
+    <label><input type="radio" name="budget.manage::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.manage::4">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="budget.manage"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="budget.addCategory">
+  <details >
+  <summary><b>添加分类预算</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">budget.addCategory · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9158.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9158.PNG" loading="lazy" title="IMG_9158"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【选择分类】 → 进入「分类选择弹层」页
+      <div class="tech">id: budgetAdd.category.open | 来源: IMG_9158 | 优先级: P2</div></td>
+  <td class="verdict" data-key="budget.addCategory::0">
+    <label><input type="radio" name="budget.addCategory::0" value="ok">符合</label>
+    <label><input type="radio" name="budget.addCategory::0" value="wrong">不符</label>
+    <label><input type="radio" name="budget.addCategory::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.addCategory::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【预算金额/确认】 → 保存分类预算
+      <div class="tech">id: budgetAdd.amount.input.value | 来源: IMG_9158 | 优先级: P1</div></td>
+  <td class="verdict" data-key="budget.addCategory::1">
+    <label><input type="radio" name="budget.addCategory::1" value="ok">符合</label>
+    <label><input type="radio" name="budget.addCategory::1" value="wrong">不符</label>
+    <label><input type="radio" name="budget.addCategory::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.addCategory::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="budget.addCategory"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="budget.editDay">
+  <details >
+  <summary><b>编辑日预算</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">budget.editDay · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9199.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9199.PNG" loading="lazy" title="IMG_9199"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【日预算金额输入/确认】 → 修改该日预算并确认
+      <div class="tech">id: editDay.amount.input.value | 来源: IMG_9199 | 优先级: P1</div></td>
+  <td class="verdict" data-key="budget.editDay::0">
+    <label><input type="radio" name="budget.editDay::0" value="ok">符合</label>
+    <label><input type="radio" name="budget.editDay::0" value="wrong">不符</label>
+    <label><input type="radio" name="budget.editDay::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="budget.editDay::0">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="budget.editDay"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="asset.main">
+  <details >
+  <summary><b>资产</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">asset.main · /asset</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9189.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9189.PNG" loading="lazy" title="IMG_9189"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【净资产 眼睛图标】 → 隐藏/显示金额
+      <div class="tech">id: asset.amount.toggle.visible | 来源: IMG_9189 | 优先级: P2</div></td>
+  <td class="verdict" data-key="asset.main::0">
+    <label><input type="radio" name="asset.main::0" value="ok">符合</label>
+    <label><input type="radio" name="asset.main::0" value="wrong">不符</label>
+    <label><input type="radio" name="asset.main::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="asset.main::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【+添加账户】 → 进入「添加账户·类型选择」页
+      <div class="tech">id: asset.addAccount.open | 来源: IMG_9194 | 优先级: P1</div></td>
+  <td class="verdict" data-key="asset.main::1">
+    <label><input type="radio" name="asset.main::1" value="ok">符合</label>
+    <label><input type="radio" name="asset.main::1" value="wrong">不符</label>
+    <label><input type="radio" name="asset.main::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="asset.main::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="asset.main"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="asset.addAccount">
+  <details >
+  <summary><b>添加账户·类型选择</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">asset.addAccount · /asset/add</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9194.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9194.PNG" loading="lazy" title="IMG_9194"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【账户类型项】 → 进入「账户表单」页
+      <div class="tech">id: addAccount.type.open | 来源: IMG_9194 | 优先级: P1</div></td>
+  <td class="verdict" data-key="asset.addAccount::0">
+    <label><input type="radio" name="asset.addAccount::0" value="ok">符合</label>
+    <label><input type="radio" name="asset.addAccount::0" value="wrong">不符</label>
+    <label><input type="radio" name="asset.addAccount::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="asset.addAccount::0">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="asset.addAccount"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="asset.accountForm">
+  <details >
+  <summary><b>账户表单</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">asset.accountForm · /asset/form</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9195.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9195.PNG" loading="lazy" title="IMG_9195"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【表单字段(银行/余额/时间/卡号/备注)】 → 录入字段
+      <div class="tech">id: accountForm.field.input.value | 来源: IMG_9195 | 优先级: P1</div></td>
+  <td class="verdict" data-key="asset.accountForm::0">
+    <label><input type="radio" name="asset.accountForm::0" value="ok">符合</label>
+    <label><input type="radio" name="asset.accountForm::0" value="wrong">不符</label>
+    <label><input type="radio" name="asset.accountForm::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="asset.accountForm::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【开关(计入总资产/特别关注/默认收支)】 → 切换开关
+      <div class="tech">id: accountForm.flag.toggle.option | 来源: IMG_9195 | 优先级: P2</div></td>
+  <td class="verdict" data-key="asset.accountForm::1">
+    <label><input type="radio" name="asset.accountForm::1" value="ok">符合</label>
+    <label><input type="radio" name="asset.accountForm::1" value="wrong">不符</label>
+    <label><input type="radio" name="asset.accountForm::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="asset.accountForm::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【保存】 → 校验必填后保存账户,返回资产页
+      <div class="tech">id: accountForm.submit.confirm.save | 来源: IMG_9195 | 优先级: P1</div></td>
+  <td class="verdict" data-key="asset.accountForm::2">
+    <label><input type="radio" name="asset.accountForm::2" value="ok">符合</label>
+    <label><input type="radio" name="asset.accountForm::2" value="wrong">不符</label>
+    <label><input type="radio" name="asset.accountForm::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="asset.accountForm::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="asset.accountForm"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="ledger.switch">
+  <details open>
+  <summary><b>账本切换</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">ledger.switch · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9156.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9156.PNG" loading="lazy" title="IMG_9156"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【账本项】 → 切换当前账本,刷新首页/统计数据
+      <div class="tech">id: ledger.item.select.ledger | 来源: IMG_9156 | 优先级: P0</div></td>
+  <td class="verdict" data-key="ledger.switch::0">
+    <label><input type="radio" name="ledger.switch::0" value="ok">符合</label>
+    <label><input type="radio" name="ledger.switch::0" value="wrong">不符</label>
+    <label><input type="radio" name="ledger.switch::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ledger.switch::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【+添加账本】 → 进入「新建账本」页
+      <div class="tech">id: ledger.create.open | 来源: IMG_9196 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ledger.switch::1">
+    <label><input type="radio" name="ledger.switch::1" value="ok">符合</label>
+    <label><input type="radio" name="ledger.switch::1" value="wrong">不符</label>
+    <label><input type="radio" name="ledger.switch::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ledger.switch::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="ledger.switch"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="ledger.create">
+  <details >
+  <summary><b>新建账本</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">ledger.create · </span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9196.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9196.PNG" loading="lazy" title="IMG_9196"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9197.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9197.PNG" loading="lazy" title="IMG_9197"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【个人/共享 Tab】 → 切换 personal/shared
+      <div class="tech">id: ledgerCreate.type.select.tab | 来源: IMG_9197 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ledger.create::0">
+    <label><input type="radio" name="ledger.create::0" value="ok">符合</label>
+    <label><input type="radio" name="ledger.create::0" value="wrong">不符</label>
+    <label><input type="radio" name="ledger.create::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ledger.create::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【账本名称/封面/分类】 → 录入账本属性
+      <div class="tech">id: ledgerCreate.field.input.value | 来源: IMG_9196 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ledger.create::1">
+    <label><input type="radio" name="ledger.create::1" value="ok">符合</label>
+    <label><input type="radio" name="ledger.create::1" value="wrong">不符</label>
+    <label><input type="radio" name="ledger.create::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ledger.create::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【账本成员 添加(共享)】 → 无响应(暂不实现)
+      <div class="tech">id: ledgerCreate.member.noop | 来源: IMG_9197 | 优先级: P2</div></td>
+  <td class="verdict" data-key="ledger.create::2">
+    <label><input type="radio" name="ledger.create::2" value="ok">符合</label>
+    <label><input type="radio" name="ledger.create::2" value="wrong">不符</label>
+    <label><input type="radio" name="ledger.create::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ledger.create::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【确认】 → 创建账本→返回,可在切换列表选中
+      <div class="tech">id: ledgerCreate.submit.confirm.create | 来源: IMG_9196 | 优先级: P1</div></td>
+  <td class="verdict" data-key="ledger.create::3">
+    <label><input type="radio" name="ledger.create::3" value="ok">符合</label>
+    <label><input type="radio" name="ledger.create::3" value="wrong">不符</label>
+    <label><input type="radio" name="ledger.create::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="ledger.create::3">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="ledger.create"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="search.landing">
+  <details >
+  <summary><b>账单搜索</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">search.landing · /search</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9141.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9141.PNG" loading="lazy" title="IMG_9141"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【搜索输入框】 → 输入关键词,实时出结果
+      <div class="tech">id: search.query.input.value | 来源: IMG_9141 | 优先级: P1</div></td>
+  <td class="verdict" data-key="search.landing::0">
+    <label><input type="radio" name="search.landing::0" value="ok">符合</label>
+    <label><input type="radio" name="search.landing::0" value="wrong">不符</label>
+    <label><input type="radio" name="search.landing::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="search.landing::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【关闭 ×】 → 进入「首页/记录」页
+      <div class="tech">id: search.close | 来源: IMG_9141 | 优先级: P2</div></td>
+  <td class="verdict" data-key="search.landing::1">
+    <label><input type="radio" name="search.landing::1" value="ok">符合</label>
+    <label><input type="radio" name="search.landing::1" value="wrong">不符</label>
+    <label><input type="radio" name="search.landing::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="search.landing::1">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="search.landing"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="search.result">
+  <details >
+  <summary><b>搜索结果</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">search.result · /search/result</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9142.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9142.PNG" loading="lazy" title="IMG_9142"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【结果账单行】 → 进入「账单详情」页
+      <div class="tech">id: searchResult.bill.open | 来源: IMG_9142 | 优先级: P1</div></td>
+  <td class="verdict" data-key="search.result::0">
+    <label><input type="radio" name="search.result::0" value="ok">符合</label>
+    <label><input type="radio" name="search.result::0" value="wrong">不符</label>
+    <label><input type="radio" name="search.result::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="search.result::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【排序图标】 → 切换排序
+      <div class="tech">id: searchResult.sort.select.order | 来源: IMG_9142 | 优先级: P2</div></td>
+  <td class="verdict" data-key="search.result::1">
+    <label><input type="radio" name="search.result::1" value="ok">符合</label>
+    <label><input type="radio" name="search.result::1" value="wrong">不符</label>
+    <label><input type="radio" name="search.result::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="search.result::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【清除 ×】 → 清空关键词回搜索空态
+      <div class="tech">id: searchResult.clear.input.reset | 来源: IMG_9142 | 优先级: P2</div></td>
+  <td class="verdict" data-key="search.result::2">
+    <label><input type="radio" name="search.result::2" value="ok">符合</label>
+    <label><input type="radio" name="search.result::2" value="wrong">不符</label>
+    <label><input type="radio" name="search.result::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="search.result::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="search.result"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P0" id="more.drawer">
+  <details open>
+  <summary><b>侧拉抽屉·全部功能</b>
+      <span class="badge">P0</span>
+      
+      <span class="tech">more.drawer · </span></summary>
+  <p class="note-line">📌 用户决策:攒钱计划/小组件/标签管理页/导入导出/自动记账页/定时记账/问卷/活动提现 已从抽屉移除,不渲染入口。</p>
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9140.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9140.PNG" loading="lazy" title="IMG_9140"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【头像/昵称】 → 进入「关于你」页
+      <div class="tech">id: drawer.profile.open | 来源: IMG_9185 | 优先级: P1</div></td>
+  <td class="verdict" data-key="more.drawer::0">
+    <label><input type="radio" name="more.drawer::0" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::0" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【图表统计】 → 进入「统计」页
+      <div class="tech">id: drawer.stats.open | 来源: qa:Q13 | 优先级: P1</div></td>
+  <td class="verdict" data-key="more.drawer::1">
+    <label><input type="radio" name="more.drawer::1" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::1" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【资产管理】 → 进入「资产」页
+      <div class="tech">id: drawer.asset.open | 来源: qa:Q13 | 优先级: P1</div></td>
+  <td class="verdict" data-key="more.drawer::2">
+    <label><input type="radio" name="more.drawer::2" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::2" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【账本管理】 → 进入「账本切换」页
+      <div class="tech">id: drawer.ledger.open | 来源: qa:Q13 | 优先级: P2</div></td>
+  <td class="verdict" data-key="more.drawer::3">
+    <label><input type="radio" name="more.drawer::3" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::3" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【预算管理】 → 进入「预算管理」页
+      <div class="tech">id: drawer.budget.open | 来源: qa:Q13 | 优先级: P1</div></td>
+  <td class="verdict" data-key="more.drawer::4">
+    <label><input type="radio" name="more.drawer::4" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::4" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::4">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">6</td>
+  <td class="sent">点击【分类管理】 → 进入「分类方案管理」页
+      <div class="tech">id: drawer.category.open | 来源: qa:Q13 | 优先级: P2</div></td>
+  <td class="verdict" data-key="more.drawer::5">
+    <label><input type="radio" name="more.drawer::5" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::5" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::5" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::5">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">7</td>
+  <td class="sent">点击【设置】 → 进入「设置」页
+      <div class="tech">id: drawer.settings.open | 来源: IMG_9187 | 优先级: P1</div></td>
+  <td class="verdict" data-key="more.drawer::6">
+    <label><input type="radio" name="more.drawer::6" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::6" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::6" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::6">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">8</td>
+  <td class="sent">点击【打卡日历/三栏统计】 → 无响应(暂不实现)
+      <div class="tech">id: drawer.stats.noop | 来源: IMG_9140 | 优先级: P2</div></td>
+  <td class="verdict" data-key="more.drawer::7">
+    <label><input type="radio" name="more.drawer::7" value="ok">符合</label>
+    <label><input type="radio" name="more.drawer::7" value="wrong">不符</label>
+    <label><input type="radio" name="more.drawer::7" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="more.drawer::7">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="more.drawer"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="profile.about">
+  <details >
+  <summary><b>关于你</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">profile.about · /profile</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9185.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9185.PNG" loading="lazy" title="IMG_9185"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【昵称/性别/手机 编辑】 → 编辑资料字段
+      <div class="tech">id: profile.field.input.value | 来源: IMG_9185 | 优先级: P2</div></td>
+  <td class="verdict" data-key="profile.about::0">
+    <label><input type="radio" name="profile.about::0" value="ok">符合</label>
+    <label><input type="radio" name="profile.about::0" value="wrong">不符</label>
+    <label><input type="radio" name="profile.about::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="profile.about::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【权益条 查看详情】 → 无响应(暂不实现)
+      <div class="tech">id: profile.benefit.noop | 来源: IMG_9185 | 优先级: P2</div></td>
+  <td class="verdict" data-key="profile.about::1">
+    <label><input type="radio" name="profile.about::1" value="ok">符合</label>
+    <label><input type="radio" name="profile.about::1" value="wrong">不符</label>
+    <label><input type="radio" name="profile.about::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="profile.about::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【微信 去绑定】 → 无响应(暂不实现)
+      <div class="tech">id: profile.wechat.noop | 来源: IMG_9185 | 优先级: P2</div></td>
+  <td class="verdict" data-key="profile.about::2">
+    <label><input type="radio" name="profile.about::2" value="ok">符合</label>
+    <label><input type="radio" name="profile.about::2" value="wrong">不符</label>
+    <label><input type="radio" name="profile.about::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="profile.about::2">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="profile.about"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<section class="card prio-P1" id="settings.main">
+  <details >
+  <summary><b>设置</b>
+      <span class="badge">P1</span>
+      
+      <span class="tech">settings.main · /settings</span></summary>
+  
+  <div class="body">
+    <div class="shots"><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9187.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9187.PNG" loading="lazy" title="IMG_9187"></a><a href="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9188.PNG" target="_blank"><img src="../../kapi_images/iPhone18,1的相册/最近项目/2026-06/IMG_9188.PNG" loading="lazy" title="IMG_9188"></a></div>
+    <div class="right">
+      <table><tbody>
+<tr class="">
+  <td class="num">1</td>
+  <td class="sent">点击【月统计起始日/胖咔回复/货币单位/应用图标】 → 无响应(暂不实现)
+      <div class="tech">id: settings.entry.noop | 来源: IMG_9187 | 优先级: P2</div></td>
+  <td class="verdict" data-key="settings.main::0">
+    <label><input type="radio" name="settings.main::0" value="ok">符合</label>
+    <label><input type="radio" name="settings.main::0" value="wrong">不符</label>
+    <label><input type="radio" name="settings.main::0" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="settings.main::0">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">2</td>
+  <td class="sent">点击【开关(自动记账截图/地点/优惠/推送)】 → 切换开关
+      <div class="tech">id: settings.flag.toggle.option | 来源: IMG_9187 | 优先级: P2</div></td>
+  <td class="verdict" data-key="settings.main::1">
+    <label><input type="radio" name="settings.main::1" value="ok">符合</label>
+    <label><input type="radio" name="settings.main::1" value="wrong">不符</label>
+    <label><input type="radio" name="settings.main::1" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="settings.main::1">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">3</td>
+  <td class="sent">点击【推送子项勾选】 → 切换推送子项
+      <div class="tech">id: settings.pushItem.toggle.option | 来源: IMG_9187 | 优先级: P2</div></td>
+  <td class="verdict" data-key="settings.main::2">
+    <label><input type="radio" name="settings.main::2" value="ok">符合</label>
+    <label><input type="radio" name="settings.main::2" value="wrong">不符</label>
+    <label><input type="radio" name="settings.main::2" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="settings.main::2">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">4</td>
+  <td class="sent">点击【帮助与反馈/关于App】 → 无响应(暂不实现)
+      <div class="tech">id: settings.help.noop | 来源: IMG_9188 | 优先级: P2</div></td>
+  <td class="verdict" data-key="settings.main::3">
+    <label><input type="radio" name="settings.main::3" value="ok">符合</label>
+    <label><input type="radio" name="settings.main::3" value="wrong">不符</label>
+    <label><input type="radio" name="settings.main::3" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="settings.main::3">
+  </td>
+</tr>
+<tr class="">
+  <td class="num">5</td>
+  <td class="sent">点击【删除所有历史账单数据】 → 二次确认后清空所有账单
+      <div class="tech">id: settings.purge.confirm.delete | 来源: IMG_9188 | 优先级: P2</div></td>
+  <td class="verdict" data-key="settings.main::4">
+    <label><input type="radio" name="settings.main::4" value="ok">符合</label>
+    <label><input type="radio" name="settings.main::4" value="wrong">不符</label>
+    <label><input type="radio" name="settings.main::4" value="unsure">没用过/不确定</label>
+    <input type="text" class="note" placeholder="不符的话,真实是怎样?" data-note="settings.main::4">
+  </td>
+</tr></tbody></table>
+      <div class="missing">
+        <label>这一页真实淘宝还有什么重要操作是上面没写的?(没有就留空)</label>
+        <textarea data-missing="settings.main"></textarea>
+      </div>
+    </div>
+  </div>
+  </details>
+</section>
+<script>
+const LS='specReview::kapi';
+const state=JSON.parse(localStorage.getItem(LS)||'{}');
+function save(){localStorage.setItem(LS,JSON.stringify(state));prog();}
+document.querySelectorAll('input[type=radio]').forEach(r=>{
+  const k=r.name;if(state[k]&&state[k].v===r.value)r.checked=true;
+  r.addEventListener('change',()=>{state[k]=state[k]||{};state[k].v=r.value;save();});});
+document.querySelectorAll('input.note').forEach(n=>{
+  const k=n.dataset.note;if(state[k]&&state[k].n)n.value=state[k].n;
+  n.addEventListener('input',()=>{state[k]=state[k]||{};state[k].n=n.value;save();});});
+document.querySelectorAll('textarea[data-missing]').forEach(t=>{
+  const k='missing::'+t.dataset.missing;if(state[k])t.value=state[k];
+  t.addEventListener('input',()=>{state[k]=t.value;save();});});
+function prog(){
+  const total=document.querySelectorAll('td.verdict').length;
+  const done=Object.keys(state).filter(k=>!k.startsWith('missing::')&&state[k].v).length;
+  document.getElementById('prog').textContent=`已核对 ${done} / ${total}`;}
+prog();
+document.getElementById('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='review-verdicts.json';a.click();};
+document.getElementById('expandAll').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);
+document.getElementById('techToggle').onclick=()=>document.body.classList.toggle('showtech');
+</script></body></html>

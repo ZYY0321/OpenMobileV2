@@ -1,0 +1,746 @@
+{
+  "user": {
+    "wxid": "xiaoming001",
+    "name": "小明",
+    "phone": "173****6695",
+    "avatar": "/@app-assets/WechatV2/avatars/xiaoming.jpg",
+    "gender": "male",
+    "region": "中国大陆 北京",
+    "signature": "生活不止眼前的苟且，还有诗和远方。",
+    "pat": "",
+    "steps": 3842,
+    "wxidChangedCount": 0,
+    "beans": 0,
+    "addresses": [],
+    "invoices": []
+  },
+  "auth": {
+    "session": {
+      "loggedIn": true,
+      "userId": "xiaoming001"
+    },
+    "registeredPhone": null,
+    "pendingVerification": null,
+    "trustedDevices": []
+  },
+  "contacts": [
+    {
+      "wxid": "wxid_boss_007",
+      "name": "张老板",
+      "nickname": "Boss",
+      "avatar": "/@app-assets/WechatV2/avatars/boss.jpg",
+      "phone": "138****0001",
+      "gender": "male",
+      "region": "中国大陆 上海",
+      "signature": "专注、极致、口碑、快",
+      "category": "Z",
+      "steps": 1200,
+      "isStarred": true,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "工作"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个严格但公平的老板，说话简洁，重视效率"
+      }
+    },
+    {
+      "wxid": "wxid_zhangwei_888",
+      "name": "张伟",
+      "nickname": null,
+      "avatar": "/@app-assets/WechatV2/avatars/zhangwei.jpg",
+      "phone": "139****0002",
+      "gender": "male",
+      "region": "中国大陆 北京",
+      "signature": "篮球 | 健身 | 代码",
+      "category": "Z",
+      "steps": 8800,
+      "isStarred": false,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "同学",
+        "朋友"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个爱运动的程序员，话不多但有意思"
+      }
+    },
+    {
+      "wxid": "wxid_wangfang_123",
+      "name": "王芳",
+      "nickname": "芳芳",
+      "avatar": "/@app-assets/WechatV2/avatars/wangfang.jpg",
+      "phone": "137****0003",
+      "gender": "female",
+      "region": "中国大陆 北京",
+      "signature": "喜欢烘焙和旅行🌸",
+      "category": "W",
+      "steps": 5200,
+      "isStarred": true,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "朋友"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个活泼可爱的女生，喜欢分享生活"
+      }
+    },
+    {
+      "wxid": "wxid_lina_456",
+      "name": "李娜",
+      "nickname": null,
+      "avatar": "/@app-assets/WechatV2/avatars/lina.jpg",
+      "phone": "136****0004",
+      "gender": "female",
+      "region": "中国大陆 成都",
+      "signature": "健身爱好者，吃货一枚",
+      "category": "L",
+      "steps": 12000,
+      "isStarred": false,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "朋友"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个热爱生活的运动达人"
+      }
+    },
+    {
+      "wxid": "wxid_zhaomin_999",
+      "name": "赵敏",
+      "nickname": null,
+      "avatar": "/@app-assets/WechatV2/avatars/zhaomin.jpg",
+      "phone": "135****0005",
+      "gender": "female",
+      "region": "中国大陆 杭州",
+      "signature": "UI/UX 设计师",
+      "category": "Z",
+      "steps": 4100,
+      "isStarred": false,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "同事"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个有审美的设计师，关注用户体验"
+      }
+    },
+    {
+      "wxid": "wxid_chengjing_321",
+      "name": "陈静",
+      "nickname": "静静",
+      "avatar": "/@app-assets/WechatV2/avatars/chenjing.jpg",
+      "phone": "134****0006",
+      "gender": "female",
+      "region": "中国大陆 北京",
+      "signature": "专注产品，用心生活",
+      "category": "C",
+      "steps": 6300,
+      "isStarred": false,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "同事"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个理性认真的产品经理"
+      }
+    },
+    {
+      "wxid": "wxid_yangjie_777",
+      "name": "杨杰",
+      "nickname": null,
+      "avatar": "/@app-assets/WechatV2/avatars/yangjie.jpg",
+      "phone": "133****0007",
+      "gender": "male",
+      "region": "中国大陆 深圳",
+      "signature": "代码改变世界",
+      "category": "Y",
+      "steps": 2000,
+      "isStarred": false,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "同事",
+        "技术"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个技术宅，喜欢讨论新技术"
+      }
+    },
+    {
+      "wxid": "wxid_maguang_555",
+      "name": "马光",
+      "nickname": "老马",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=MG",
+      "phone": "132****0008",
+      "gender": "male",
+      "region": "中国大陆 广州",
+      "signature": "吃遍广州",
+      "category": "M",
+      "steps": 7500,
+      "isStarred": false,
+      "isBlacklisted": false,
+      "momentsMuted": false,
+      "shieldedFromMyMoments": false,
+      "permissionMode": "default",
+      "friendStatus": "friend",
+      "tags": [
+        "朋友"
+      ],
+      "aiConfig": {
+        "enabled": true,
+        "persona": "你是一个地道广州人，热爱粤菜和早茶"
+      }
+    }
+  ],
+  "chats": [
+    {
+      "id": "wxid_boss_007",
+      "type": "private",
+      "contactId": "wxid_boss_007",
+      "isSticky": true,
+      "isMuted": false,
+      "isAlert": false,
+      "messages": [
+        {
+          "id": "m001",
+          "type": "time",
+          "sender": "system",
+          "content": "上周三",
+          "timestamp": 1749369600000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m002",
+          "type": "text",
+          "sender": "wxid_boss_007",
+          "content": "小明，今天下午3点开产品评审会，记得准备PPT",
+          "timestamp": 1749371400000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m003",
+          "type": "text",
+          "sender": "me",
+          "content": "好的Boss，我已经准备好了",
+          "timestamp": 1749371700000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m004",
+          "type": "text",
+          "sender": "wxid_boss_007",
+          "content": "重点讲Q2的数据增长部分",
+          "timestamp": 1749371760000,
+          "isRead": true,
+          "isRevoked": false
+        }
+      ]
+    },
+    {
+      "id": "wxid_wangfang_123",
+      "type": "private",
+      "contactId": "wxid_wangfang_123",
+      "isSticky": false,
+      "isMuted": false,
+      "isAlert": false,
+      "messages": [
+        {
+          "id": "m010",
+          "type": "time",
+          "sender": "system",
+          "content": "上周三",
+          "timestamp": 1749373200000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m011",
+          "type": "text",
+          "sender": "wxid_wangfang_123",
+          "content": "今天午饭去哪里吃？",
+          "timestamp": 1749373920000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m012",
+          "type": "text",
+          "sender": "me",
+          "content": "楼下那家沙县？",
+          "timestamp": 1749374040000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m013",
+          "type": "text",
+          "sender": "wxid_wangfang_123",
+          "content": "好的，十二点楼下见！",
+          "timestamp": 1749374100000,
+          "isRead": true,
+          "isRevoked": false
+        }
+      ]
+    },
+    {
+      "id": "wxid_zhangwei_888",
+      "type": "private",
+      "contactId": "wxid_zhangwei_888",
+      "isSticky": false,
+      "isMuted": false,
+      "isAlert": false,
+      "messages": [
+        {
+          "id": "m020",
+          "type": "time",
+          "sender": "system",
+          "content": "昨天",
+          "timestamp": 1749283200000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m021",
+          "type": "text",
+          "sender": "wxid_zhangwei_888",
+          "content": "兄弟周末打球不？",
+          "timestamp": 1749285000000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m022",
+          "type": "text",
+          "sender": "me",
+          "content": "可以啊，周六上午？",
+          "timestamp": 1749285900000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m023",
+          "type": "text",
+          "sender": "wxid_zhangwei_888",
+          "content": "行，老地方见",
+          "timestamp": 1749285960000,
+          "isRead": false,
+          "isRevoked": false
+        }
+      ]
+    },
+    {
+      "id": "wxid_lina_456",
+      "type": "private",
+      "contactId": "wxid_lina_456",
+      "isSticky": false,
+      "isMuted": true,
+      "isAlert": false,
+      "messages": [
+        {
+          "id": "m030",
+          "type": "time",
+          "sender": "system",
+          "content": "周一",
+          "timestamp": 1749225600000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m031",
+          "type": "text",
+          "sender": "wxid_lina_456",
+          "content": "刚去爬了青城山，美爆了！",
+          "timestamp": 1749226200000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m032",
+          "type": "text",
+          "sender": "me",
+          "content": "哇好羡慕！发几张照片看看",
+          "timestamp": 1749226500000,
+          "isRead": true,
+          "isRevoked": false
+        },
+        {
+          "id": "m033",
+          "type": "text",
+          "sender": "wxid_lina_456",
+          "content": "等我传到朋友圈你自己看😄",
+          "timestamp": 1749226560000,
+          "isRead": true,
+          "isRevoked": false
+        }
+      ]
+    },
+    {
+      "id": "wxid_yangjie_777",
+      "type": "private",
+      "contactId": "wxid_yangjie_777",
+      "isSticky": false,
+      "isMuted": false,
+      "isAlert": false,
+      "messages": [
+        {
+          "id": "m040",
+          "type": "text",
+          "sender": "wxid_yangjie_777",
+          "content": "那个 React 的 bug 修了吗？",
+          "timestamp": 1749348000000,
+          "isRead": false,
+          "isRevoked": false
+        },
+        {
+          "id": "m041",
+          "type": "text",
+          "sender": "wxid_yangjie_777",
+          "content": "我这边 CI 一直过不了",
+          "timestamp": 1749348120000,
+          "isRead": false,
+          "isRevoked": false
+        }
+      ]
+    }
+  ],
+  "moments": [
+    {
+      "id": "moment_001",
+      "authorWxid": "xiaoming001",
+      "type": "text",
+      "content": "今天又是元气满满的一天！准备冲冲冲 💪",
+      "images": [],
+      "location": {
+        "name": "北京市海淀区"
+      },
+      "visibility": "friends",
+      "timestamp": 1749367800000,
+      "likes": [
+        "wxid_wangfang_123",
+        "wxid_zhangwei_888"
+      ],
+      "comments": [
+        {
+          "id": "cmt001",
+          "authorWxid": "wxid_wangfang_123",
+          "content": "加油！",
+          "timestamp": 1749368700000
+        }
+      ]
+    },
+    {
+      "id": "moment_002",
+      "authorWxid": "wxid_lina_456",
+      "type": "photo",
+      "content": "成都火锅，人间值得🌶️ #吃货日记",
+      "images": [
+        "/@app-assets/WechatV2/moments/hotpot_1.jpg",
+        "/@app-assets/WechatV2/moments/hotpot_2.jpg",
+        "/@app-assets/WechatV2/moments/hotpot_3.jpg"
+      ],
+      "location": {
+        "name": "成都市锦江区"
+      },
+      "visibility": "friends",
+      "timestamp": 1749268800000,
+      "likes": [
+        "xiaoming001",
+        "wxid_maguang_555",
+        "wxid_zhangwei_888"
+      ],
+      "comments": [
+        {
+          "id": "cmt010",
+          "authorWxid": "xiaoming001",
+          "content": "好馋啊！下次带我！",
+          "timestamp": 1749274200000
+        },
+        {
+          "id": "cmt011",
+          "authorWxid": "wxid_maguang_555",
+          "content": "成都火锅yyds",
+          "timestamp": 1749272400000
+        }
+      ]
+    },
+    {
+      "id": "moment_003",
+      "authorWxid": "wxid_zhaomin_999",
+      "type": "photo",
+      "content": "杭州的日落真的绝了，心旷神怡 🌅",
+      "images": [
+        "/@app-assets/WechatV2/moments/sunset_hangzhou_1.jpg",
+        "/@app-assets/WechatV2/moments/sunset_hangzhou_2.jpg"
+      ],
+      "location": {
+        "name": "杭州市西湖区"
+      },
+      "visibility": "friends",
+      "timestamp": 1749240000000,
+      "likes": [
+        "xiaoming001",
+        "wxid_wangfang_123"
+      ],
+      "comments": [
+        {
+          "id": "cmt020",
+          "authorWxid": "wxid_wangfang_123",
+          "content": "太美了！周末去西湖！",
+          "timestamp": 1749243600000
+        }
+      ]
+    },
+    {
+      "id": "moment_004",
+      "authorWxid": "wxid_zhangwei_888",
+      "type": "text",
+      "content": "今天撸铁两小时，胸肌不要太爽 💪 还差100天就练出来了",
+      "images": [],
+      "location": {
+        "name": "健身房"
+      },
+      "visibility": "friends",
+      "timestamp": 1749254400000,
+      "likes": [
+        "xiaoming001"
+      ],
+      "comments": []
+    },
+    {
+      "id": "moment_005",
+      "authorWxid": "wxid_wangfang_123",
+      "type": "photo",
+      "content": "第一次做戚风蛋糕，成功啦！😊 空气感满满",
+      "images": [
+        "/@app-assets/WechatV2/moments/cake_1.jpg",
+        "/@app-assets/WechatV2/moments/cake_2.jpg"
+      ],
+      "location": {
+        "name": "北京市朝阳区"
+      },
+      "visibility": "friends",
+      "timestamp": 1749211200000,
+      "likes": [
+        "xiaoming001",
+        "wxid_chengjing_321",
+        "wxid_zhaomin_999"
+      ],
+      "comments": [
+        {
+          "id": "cmt030",
+          "authorWxid": "xiaoming001",
+          "content": "看起来好好吃！能分我一块吗哈哈",
+          "timestamp": 1749214800000
+        },
+        {
+          "id": "cmt031",
+          "authorWxid": "wxid_zhaomin_999",
+          "content": "手艺真棒，教我教我！",
+          "timestamp": 1749220200000
+        }
+      ]
+    },
+    {
+      "id": "moment_006",
+      "authorWxid": "wxid_chengjing_321",
+      "type": "text",
+      "content": "产品上线三天，DAU破10万了！感谢团队每个人的努力 🎉",
+      "images": [],
+      "location": null,
+      "visibility": "friends",
+      "timestamp": 1749196800000,
+      "likes": [
+        "xiaoming001",
+        "wxid_yangjie_777",
+        "wxid_boss_007"
+      ],
+      "comments": [
+        {
+          "id": "cmt040",
+          "authorWxid": "wxid_boss_007",
+          "content": "继续保持，下个目标100万！",
+          "timestamp": 1749200400000
+        }
+      ]
+    },
+    {
+      "id": "moment_007",
+      "authorWxid": "wxid_maguang_555",
+      "type": "photo",
+      "content": "广州早茶，一盅两件，神仙日子 ☕ 虾饺皇 >> 一切",
+      "images": [
+        "/@app-assets/WechatV2/moments/guangzhou_dimsum_1.jpg",
+        "/@app-assets/WechatV2/moments/guangzhou_dimsum_2.jpg",
+        "/@app-assets/WechatV2/moments/guangzhou_dimsum_3.jpg",
+        "/@app-assets/WechatV2/moments/guangzhou_dimsum_4.jpg"
+      ],
+      "location": {
+        "name": "广州市天河区"
+      },
+      "visibility": "friends",
+      "timestamp": 1749182400000,
+      "likes": [
+        "xiaoming001",
+        "wxid_lina_456"
+      ],
+      "comments": [
+        {
+          "id": "cmt050",
+          "authorWxid": "wxid_lina_456",
+          "content": "广州早茶我的最爱！",
+          "timestamp": 1749186000000
+        }
+      ]
+    }
+  ],
+  "authorizedApps": [
+    {
+      "id": "app_keep",
+      "name": "Keep",
+      "icon": "https://api.dicebear.com/7.x/identicon/svg?seed=keep",
+      "permissions": [
+        "获取微信绑定手机号",
+        "获取你的公开信息"
+      ],
+      "authorizedAt": 1749081600000
+    },
+    {
+      "id": "app_meituan",
+      "name": "美团",
+      "icon": "https://api.dicebear.com/7.x/identicon/svg?seed=meituan",
+      "permissions": [
+        "获取微信绑定手机号",
+        "获取你的公开信息",
+        "获取你的地理位置"
+      ],
+      "authorizedAt": 1748908800000
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "sub_vip",
+      "name": "微信超级会员",
+      "icon": "https://api.dicebear.com/7.x/identicon/svg?seed=wxvip",
+      "amount": 3000,
+      "cycle": "monthly",
+      "nextBillingDate": "2026-07-08",
+      "status": "active"
+    }
+  ],
+  "settings": {
+    "security": {
+      "loginProtection": false
+    },
+    "privacy": {
+      "addMeMethods": {
+        "searchByWxid": true,
+        "searchByPhone": true,
+        "fromGroup": true,
+        "fromCard": true,
+        "fromNearby": false,
+        "fromMoments": false,
+        "fromShake": false
+      },
+      "momentsRange": "全部",
+      "momentsStrangerTen": false,
+      "friendConfirmation": false,
+      "displayPhoneInProfile": false
+    },
+    "notifications": {
+      "showDetail": true,
+      "sound": true,
+      "vibration": true
+    },
+    "chat": {
+      "fontSize": "medium"
+    },
+    "general": {
+      "darkMode": false,
+      "followSystem": true,
+      "mobileAutoPlay": false,
+      "discover": {
+        "moments": true,
+        "nearbyPeople": true,
+        "shake": true,
+        "games": true,
+        "miniPrograms": true,
+        "shopping": true,
+        "live": true
+      },
+      "accessibility": {
+        "wechatSports": {
+          "enabled": true,
+          "joinLeaderboard": true,
+          "showSteps": true
+        },
+        "tencentNews": {
+          "enabled": true
+        },
+        "broadcast": {
+          "enabled": false
+        },
+        "qqMail": {
+          "enabled": true
+        },
+        "wechatPay": {
+          "enabled": true
+        },
+        "wechatGames": {
+          "enabled": false
+        }
+      }
+    },
+    "modes": {
+      "minorMode": false,
+      "careMode": false
+    }
+  },
+  "momentDraft": {
+    "content": "",
+    "location": null,
+    "selectedImages": []
+  },
+  "textMomentDraft": {
+    "content": "",
+    "location": null
+  },
+  "_temp": {}
+}
